@@ -1,0 +1,3263 @@
+[
+ {
+  "id": "ALG-LOOP-001",
+  "title": "Les valeurs de range",
+  "module_id": "loops",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Que produit range(0, 20, 3) et combien de tours fait-il ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "0, 3, 6, 9, 12, 15, 18 : 7 tours"
+    },
+    {
+     "id": "B",
+     "text": "0, 3, 6, ..., 20 : 7 tours"
+    },
+    {
+     "id": "C",
+     "text": "3, 6, 9, 12, 15, 18, 21 : 7 tours"
+    },
+    {
+     "id": "D",
+     "text": "0 à 19 : 20 tours"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "range(début, fin, pas) s'arrête strictement avant fin : le dernier multiple de 3 sous 20 est 18. Il y a 7 valeurs, donc 7 tours.",
+   "common_mistakes": [
+    "Inclure la borne finale.",
+    "Compter les tours sans lister les valeurs."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "range"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-002",
+  "title": "Choisir for ou while",
+  "module_id": "loops",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Dans quelle situation la boucle while est-elle préférable à la boucle for ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "quand on connaît à l'avance le nombre de répétitions"
+    },
+    {
+     "id": "B",
+     "text": "quand la répétition dépend d'une condition sur les données saisies"
+    },
+    {
+     "id": "C",
+     "text": "quand on veut parcourir les éléments d'une liste"
+    },
+    {
+     "id": "D",
+     "text": "quand on veut compter de 1 à 100"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "B"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "for gère les répétitions connues (bornes fixes) ; while tourne tant qu'une condition reste vraie : c'est la boucle des saisies à répétition et des algorithmes à arrêt imprévisible.",
+   "common_mistakes": [
+    "Utiliser while pour un simple comptage 1 à n.",
+    "Oublier la mise à jour dans un while."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "while"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-003",
+  "title": "Les trois parties d'un for en C",
+  "module_id": "loops",
+  "type": "mcq",
+  "language": "c",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Dans for (int i = 1; i <= 4; i++), où se trouvent l'initialisation, la condition d'arrêt et la mise à jour ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "i = 1 ; i <= 4 ; i++"
+    },
+    {
+     "id": "B",
+     "text": "i <= 4 ; i = 1 ; i++"
+    },
+    {
+     "id": "C",
+     "text": "i++ ; i = 1 ; i <= 4"
+    },
+    {
+     "id": "D",
+     "text": "i = 1 ; i++ ; i <= 4"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Ordre du for C : initialisation (exécutée une fois), condition (testée avant chaque tour), mise à jour (exécutée après chaque tour).",
+   "common_mistakes": [
+    "Confondre l'ordre des trois zones.",
+    "Croire que la mise à jour s'exécute avant le corps."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "c",
+   "for"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-004",
+  "title": "Syntaxe du pour en pseudo-code",
+  "module_id": "loops",
+  "type": "mcq",
+  "language": "algorithmique",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Quelle écriture pseudo-code (conventions du cours) est correcte ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "pour i ← 1 à n faire s ← s + i fin pour"
+    },
+    {
+     "id": "B",
+     "text": "pour i de 1 jusqu'à n alors s ← s + i"
+    },
+    {
+     "id": "C",
+     "text": "pour i = 1; i <= n; i++ faire s ← s + i"
+    },
+    {
+     "id": "D",
+     "text": "pour i ← 1 à n faire s ← s + i fin tant que"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Le cours écrit : pour i ← 1 à n faire … fin pour. Le for C (i = 1; i <= n; i++) se traduit mais ne s'écrit pas en pseudo-code ; fin tant que ferme un tant que.",
+   "common_mistakes": [
+    "Mélanger les syntaxes C et pseudo-code.",
+    "Fermer un pour par fin tant que."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "pseudo-code"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-005",
+  "title": "Boucles imbriquées : compter les tours",
+  "module_id": "loops",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Quelles paires de boucles imbriquées affichent exactement 6 étoiles (une par print(\"*\")) ?",
+  "instructions": [
+   "Choisir une ou plusieurs réponses."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "for i in range(2) et for j in range(3)"
+    },
+    {
+     "id": "B",
+     "text": "for i in range(6) et for j in range(1)"
+    },
+    {
+     "id": "C",
+     "text": "for i in range(3) et for j in range(4)"
+    },
+    {
+     "id": "D",
+     "text": "for i in range(1) et for j in range(6)"
+    }
+   ],
+   "multiple": true
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A",
+    "B",
+    "D"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Le nombre de tours d'une double boucle est le produit des nombres de tours : 2×3 = 6, 6×1 = 6, 1×6 = 6, mais 3×4 = 12.",
+   "common_mistakes": [
+    "Additionner au lieu de multiplier.",
+    "Oublier qu'un range(n) fait n tours."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "imbriquées"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-006",
+  "title": "La boucle do-while en C",
+  "module_id": "loops",
+  "type": "mcq",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Quelle affirmation sur do { … } while (condition); est correcte ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "la condition est testée avant le premier tour"
+    },
+    {
+     "id": "B",
+     "text": "le corps s'exécute au moins une fois, la condition est testée après"
+    },
+    {
+     "id": "C",
+     "text": "le corps ne s'exécute jamais si la condition est fausse"
+    },
+    {
+     "id": "D",
+     "text": "elle n'existe pas en C"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "B"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "do-while exécute d'abord, teste ensuite : le corps est garanti au moins une fois — utile pour une saisie répétée jusqu'à une valeur acceptable.",
+   "common_mistakes": [
+    "Confondre avec while (test avant).",
+    "Oublier le ; final après while (condition);"
+   ]
+  },
+  "tags": [
+   "qcm",
+   "c",
+   "do-while"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-007",
+  "title": "Tracer une boucle POUR : la somme 1 à 4",
+  "module_id": "loops",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer : s = 0\nfor i in range(1, 5):\n    s = s + i\nprint(s)",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "s = 0\nfor i in range(1, 5):\n    s = s + i\nprint(s)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut s après le tour i = 1 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut s après le tour i = 2 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut s après le tour i = 3 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Qu'affiche le programme ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "Combien de tours fait la boucle ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ],
+   "expected_table": [
+    {
+     "tour_i": "—",
+     "s_apres": "0"
+    },
+    {
+     "tour_i": "1",
+     "s_apres": "1"
+    },
+    {
+     "tour_i": "2",
+     "s_apres": "3"
+    },
+    {
+     "tour_i": "3",
+     "s_apres": "6"
+    },
+    {
+     "tour_i": "4",
+     "s_apres": "10"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "1"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "3"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "6"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "10"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "4"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "1",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "3",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "6",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "10",
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": "4",
+      "explanation": ""
+     }
+    ],
+    "Table de suivi complète": [
+     {
+      "tour_i": "—",
+      "s_apres": "0"
+     },
+     {
+      "tour_i": "1",
+      "s_apres": "1"
+     },
+     {
+      "tour_i": "2",
+      "s_apres": "3"
+     },
+     {
+      "tour_i": "3",
+      "s_apres": "6"
+     },
+     {
+      "tour_i": "4",
+      "s_apres": "10"
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Accumulateur : s part de 0 et reçoit 1, 2, 3, 4 → 10. Pour sommer jusqu'à 100, il suffit de changer la borne : range(1, 101). Pour sommer de 3 à 7 : range(3, 8) → 25.",
+   "common_mistakes": [
+    "Croire que range(1, 5) va jusqu'à 5.",
+    "Oublier l'initialisation s = 0."
+   ]
+  },
+  "tags": [
+   "trace",
+   "accumulateur"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-008",
+  "title": "Boucle while : combien de tours ?",
+  "module_id": "loops",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer le programme et répondre :\nx = 2\nwhile x < 20:\n    print(x)\n    x += 3",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "x = 2\nwhile x < 20:\n    print(x)\n    x += 3",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quelles valeurs sont affichées (séparées par des espaces) ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Combien de tours fait la boucle ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Si on supprime la ligne x += 3, que se passe-t-il ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "boucle infinie : la mise à jour du compteur manque"
+      },
+      {
+       "id": "B",
+       "text": "un seul tour"
+      },
+      {
+       "id": "C",
+       "text": "erreur de syntaxe"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Quelle valeur initiale de x arrêterait la boucle immédiatement ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "2 5 8 11 14 17"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "6"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "20",
+      "21"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "2 5 8 11 14 17",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "6",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "20",
+       "21"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "x prend 2, 5, 8, 11, 14, 17 puis 20 qui n'est pas < 20 : 6 tours. Une boucle while a trois éléments : initialisation, condition, mise à jour — ici la mise à jour est x += 3.",
+   "common_mistakes": [
+    "Afficher 20 en fin de liste.",
+    "Oublier que la condition est testée avant chaque tour."
+   ]
+  },
+  "tags": [
+   "trace",
+   "while"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-009",
+  "title": "Boucle for en C : les carrés",
+  "module_id": "loops",
+  "type": "trace",
+  "language": "c",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Donner l'affichage exact (attention à l'espace dans le format) :\nfor (int i = 1; i <= 4; i++) {\n    printf(\"%d \", i * i);\n}",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "for (int i = 1; i <= 4; i++) {\n    printf(\"%d \", i * i);\n}",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quelle est la sortie exacte ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Combien de tours ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Que faut-il écrire pour afficher les entiers pairs de 2 à 10 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Où se trouve la mise à jour du compteur ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "dans la troisième zone du for (après le corps, à chaque tour)"
+      },
+      {
+       "id": "B",
+       "text": "au début du corps"
+      },
+      {
+       "id": "C",
+       "text": "nulle part"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "1 4 9 16"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "4"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "for (int i = 2; i <= 10; i += 2)",
+      "for(int i = 2; i <= 10; i += 2)"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "1 4 9 16",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "4",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "for (int i = 2; i <= 10; i += 2)",
+       "for(int i = 2; i <= 10; i += 2)"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "i prend 1, 2, 3, 4 et printf affiche i*i suivi d'un espace : 1 4 9 16. Les pairs s'obtiennent avec i = 2 initial, i <= 10 et la mise à jour i += 2.",
+   "common_mistakes": [
+    "Oublier l'espace dans le format (affichage collé).",
+    "Commencer à 0 pour les carrés."
+   ]
+  },
+  "tags": [
+   "trace",
+   "c",
+   "for"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-010",
+  "title": "La pyramide d'étoiles",
+  "module_id": "loops",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer la double boucle :\nfor i in range(1, 4):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "for i in range(1, 4):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Combien d'étoiles affiche la boucle intérieure pour i = 1 ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Combien d'étoiles pour i = 3 ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Quel est l'affichage complet (3 lignes, séparées par des espaces dans la réponse) ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Que faut-il changer pour avoir 5 lignes ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "remplacer range(1, 4) par range(1, 6)"
+      },
+      {
+       "id": "B",
+       "text": "remplacer range(i) par range(5)"
+      },
+      {
+       "id": "C",
+       "text": "ajouter un troisième print"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "1"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "3"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "* ** ***"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "1",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "3",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "* ** ***",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "La boucle intérieure tourne i fois (range(i)) : ligne i affiche i étoiles. Le print() final passe à la ligne. Pour 5 lignes : i de 1 à 5, donc range(1, 6).",
+   "common_mistakes": [
+    "Confondre le nombre de lignes et le nombre d'étoiles par ligne.",
+    "Oublier le print() final (tout sur une ligne)."
+   ]
+  },
+  "tags": [
+   "trace",
+   "imbriquées"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-011",
+  "title": "Compter à rebours avec while",
+  "module_id": "loops",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Deux programmes à comparer :\nW1 : i = 10 ; while i > 0 : print(i) ; i -= 2\nW2 : i = 10 ; while i > 0 : print(i) ; i -= 3",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "i = 10\nwhile i > 0:\n    print(i)\n    i -= 2\n\ni = 10\nwhile i > 0:\n    print(i)\n    i -= 3",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quelles valeurs affiche W1 (espaces) ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Combien de tours pour W1 ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelles valeurs affiche W2 (espaces) ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Pourquoi W2 s'arrête-t-il après 1 ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "le suivant serait -2, et -2 > 0 est faux"
+      },
+      {
+       "id": "B",
+       "text": "1 n'est pas affichable"
+      },
+      {
+       "id": "C",
+       "text": "la boucle est infinie"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "10 8 6 4 2"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "5"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "10 7 4 1"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "10 8 6 4 2",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "5",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "10 7 4 1",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Le pas détermine les valeurs traversées : de 2 en 2 on touche 2 ; de 3 en 3 on saute de 4 à 1 puis à -2 (sortie). La condition est testée avant chaque tour.",
+   "common_mistakes": [
+    "Afficher 0 en fin de W1 (0 > 0 est faux).",
+    "Oublier les valeurs sautées dans W2."
+   ]
+  },
+  "tags": [
+   "trace",
+   "while"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-012",
+  "title": "Sommer un tableau en C",
+  "module_id": "loops",
+  "type": "trace",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer le parcours du tableau {4, 1, 8, 2, 6} :\nint T[5] = {4, 1, 8, 2, 6};\nint s = 0;\nfor (int i = 0; i < 5; i++) {\n    s = s + T[i];\n}\nprintf(\"%d\", s);",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "int T[5] = {4, 1, 8, 2, 6};\nint s = 0;\nfor (int i = 0; i < 5; i++) {\n    s = s + T[i];\n}\nprintf(\"%d\", s);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut s après le tour i = 0 ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut s après le tour i = 2 ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Que s'affiche-t-il ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Pour compter les éléments strictement plus grands que 3, quel test ajoute-t-on dans la boucle ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "4"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "13"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "21"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "if (T[i] > 3)",
+      "if(T[i] > 3)"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "4",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "13",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "21",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "if (T[i] > 3)",
+       "if(T[i] > 3)"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Accumulation : 4 → 5 → 13 → 15 → 21. Pour compter au lieu de sommer, on remplace s par un compteur c incrémenté dans un if (T[i] > 3) : il y a 4 valeurs > 3 (4, 8, 2? non — 4, 8, 6 = 3 valeurs).",
+   "common_mistakes": [
+    "Commencer la boucle à 1 (T[0] oublié).",
+    "Condition i <= 5 qui lit T[5] hors du tableau."
+   ]
+  },
+  "tags": [
+   "trace",
+   "c",
+   "tableaux"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-013",
+  "title": "Boucle infinie : mise à jour oubliée",
+  "module_id": "loops",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce programme devrait afficher les entiers de 1 à 5 puis s'arrêter :\ni = 1\nwhile i <= 5:\n    print(i)",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "i = 1\nwhile i <= 5:\n    print(i)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que se passe-t-il à l'exécution ?",
+     "kind": "choice",
+     "points": 4,
+     "options": [
+      {
+       "id": "A",
+       "text": "il affiche 1 indéfiniment (boucle infinie)"
+      },
+      {
+       "id": "B",
+       "text": "il affiche 1 à 5 puis s'arrête"
+      },
+      {
+       "id": "C",
+       "text": "erreur de syntaxe"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Quel élément de la boucle manque ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "la mise à jour du compteur (i += 1)"
+      },
+      {
+       "id": "B",
+       "text": "la condition"
+      },
+      {
+       "id": "C",
+       "text": "l'initialisation"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "ajouter i += 1 dans le corps, indenté sous le print"
+      },
+      {
+       "id": "B",
+       "text": "remplacer while par if"
+      },
+      {
+       "id": "C",
+       "text": "changer la condition en i < 5"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Trois éléments présents : initialisation, condition, mise à jour.",
+    "Affichage 1 à 5."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "i = 1\nwhile i <= 5:\n    print(i)\n    i += 1",
+   "explanation": "Un while a trois éléments : initialisation, condition, mise à jour. Sans mise à jour, la condition reste vraie pour toujours : boucle infinie.",
+   "common_mistakes": [
+    "Placer i += 1 hors de l'indentation du while.",
+    "Utiliser while True sans condition de sortie."
+   ]
+  },
+  "tags": [
+   "debug",
+   "while",
+   "infinie"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-014",
+  "title": "Borne de range : un de trop ou un de moins",
+  "module_id": "loops",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce programme devrait afficher la somme des entiers de 1 à 5 :\ns = 0\nfor i in range(1, 5):\n    s = s + i\nprint(s)",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "s = 0\nfor i in range(1, 5):\n    s = s + i\nprint(s)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qu'affiche le programme ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "Pourquoi ce résultat ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "range(1, 5) s'arrête à 4 : la borne finale est exclue"
+      },
+      {
+       "id": "B",
+       "text": "s démarre à 1"
+      },
+      {
+       "id": "C",
+       "text": "la boucle ne tourne pas"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "range(1, 6)"
+      },
+      {
+       "id": "B",
+       "text": "range(0, 5)"
+      },
+      {
+       "id": "C",
+       "text": "range(5)"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "10"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "range(1, 6) pour sommer 1 à 5.",
+    "Sortie 15."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "10",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "s = 0\nfor i in range(1, 6):\n    s = s + i\nprint(s)",
+   "explanation": "range(1, 5) produit 1, 2, 3, 4 → somme 10. La borne finale est exclue : pour inclure 5 on écrit range(1, 6). Sommer de 3 à 7 : range(3, 8) → 25.",
+   "common_mistakes": [
+    "Écrire range(1, 5) pour « de 1 à 5 ».",
+    "Écrire range(5) qui commence à 0."
+   ]
+  },
+  "tags": [
+   "debug",
+   "range"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-015",
+  "title": "s = i au lieu de s += i",
+  "module_id": "loops",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce programme devrait afficher la somme des entiers de 1 à 4 :\ns = 0\nfor i in range(1, 5):\n    s = i\nprint(s)",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "s = 0\nfor i in range(1, 5):\n    s = i\nprint(s)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qu'affiche le programme ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut s à chaque tour (valeurs séparées par des espaces) ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle est l'erreur ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "s = i remplace la somme par i au lieu d'accumuler"
+      },
+      {
+       "id": "B",
+       "text": "range est faux"
+      },
+      {
+       "id": "C",
+       "text": "print est mal placé"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Quelle correction d'un seul caractère ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "s += i"
+      },
+      {
+       "id": "B",
+       "text": "s =+ i"
+      },
+      {
+       "id": "C",
+       "text": "s == i"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "4"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "1 2 3 4"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "Accumulation s += i.",
+    "Sortie 10."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "4",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "1 2 3 4",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "s = 0\nfor i in range(1, 5):\n    s += i\nprint(s)",
+   "explanation": "s = i écrase la somme à chaque tour : s vaut 1, puis 2, 3, 4. Il faut accumuler : s += i (signe + avant =).",
+   "common_mistakes": [
+    "Écrire s =+ i (erreur de frappe : affecte +i).",
+    "Placer le print dans la boucle."
+   ]
+  },
+  "tags": [
+   "debug",
+   "accumulateur"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-016",
+  "title": "Mise à jour manquante dans un while (C)",
+  "module_id": "loops",
+  "type": "debug",
+  "language": "c",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce programme devrait afficher les entiers de 0 à 4 :\nint i = 0;\nwhile (i < 5) {\n    printf(\"%d \", i);\n}",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "int i = 0;\nwhile (i < 5) {\n    printf(\"%d \", i);\n}",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que se passe-t-il à l'exécution ?",
+     "kind": "choice",
+     "points": 4,
+     "options": [
+      {
+       "id": "A",
+       "text": "il affiche 0 indéfiniment (boucle infinie)"
+      },
+      {
+       "id": "B",
+       "text": "il affiche 0 1 2 3 4"
+      },
+      {
+       "id": "C",
+       "text": "erreur de compilation"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Quel élément de la boucle est oublié ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "la mise à jour du compteur (i++;)"
+      },
+      {
+       "id": "B",
+       "text": "la condition d'arrêt"
+      },
+      {
+       "id": "C",
+       "text": "l'accolade fermante"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "ajouter i++; dans le corps de la boucle"
+      },
+      {
+       "id": "B",
+       "text": "remplacer while par if"
+      },
+      {
+       "id": "C",
+       "text": "initialiser i à 5"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Trois éléments présents : initialisation, condition, mise à jour.",
+    "Affichage 0 1 2 3 4."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "int i = 0;\nwhile (i < 5) {\n    printf(\"%d \", i);\n    i++;\n}",
+   "explanation": "Comme en Python, une boucle C a trois éléments : initialisation, condition, mise à jour. Sans i++, la condition i < 5 reste vraie pour toujours.",
+   "common_mistakes": [
+    "Oublier le point-virgule après i++.",
+    "Décrémenter au lieu d'incrémenter."
+   ]
+  },
+  "tags": [
+   "debug",
+   "c",
+   "while"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-017",
+  "title": "Borne exclue dans un for (C)",
+  "module_id": "loops",
+  "type": "debug",
+  "language": "c",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce programme devrait afficher la somme des entiers pairs de 2 à 10 :\nint s = 0;\nfor (int i = 2; i < 10; i += 2) {\n    s += i;\n}\nprintf(\"%d\\n\", s);",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "int s = 0;\nfor (int i = 2; i < 10; i += 2) {\n    s += i;\n}\nprintf(\"%d\\n\", s);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qu'affiche le programme fautif ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "Pourquoi ce résultat ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "i < 10 exclut la valeur 10 de la boucle"
+      },
+      {
+       "id": "B",
+       "text": "le pas 2 saute 10"
+      },
+      {
+       "id": "C",
+       "text": "s n'est pas initialisée"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "remplacer i < 10 par i <= 10"
+      },
+      {
+       "id": "B",
+       "text": "remplacer par i < 11 et pas 3"
+      },
+      {
+       "id": "C",
+       "text": "initialiser s à 2"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "20"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Condition i <= 10.",
+    "Sortie 30 (2+4+6+8+10)."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "20",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "int s = 0;\nfor (int i = 2; i <= 10; i += 2) {\n    s += i;\n}\nprintf(\"%d\\n\", s);",
+   "explanation": "2 + 4 + 6 + 8 = 20 : la valeur 10 n'est jamais traitée car la condition est i < 10. Avec i <= 10, la somme devient 30.",
+   "common_mistakes": [
+    "Corriger avec i < 11 (fonctionne mais reste trompeur).",
+    "Confondre condition du for et du while."
+   ]
+  },
+  "tags": [
+   "debug",
+   "c",
+   "for"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-018",
+  "title": "Dépassement de tableau dans la boucle",
+  "module_id": "loops",
+  "type": "debug",
+  "language": "c",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce programme devrait sommer les 5 éléments du tableau :\nint T[5] = {4, 1, 8, 2, 6};\nint s = 0;\nfor (int i = 0; i <= 5; i++) {\n    s = s + T[i];\n}\nprintf(\"%d\\n\", s);",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "int T[5] = {4, 1, 8, 2, 6};\nint s = 0;\nfor (int i = 0; i <= 5; i++) {\n    s = s + T[i];\n}\nprintf(\"%d\\n\", s);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel est le problème ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "au dernier tour, i = 5 : T[5] est hors du tableau (indices valides 0 à 4)"
+      },
+      {
+       "id": "B",
+       "text": "s n'est pas initialisée"
+      },
+      {
+       "id": "C",
+       "text": "le tableau est trop grand"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Quel type d'erreur est-ce ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "logique : elle ne provoque pas toujours d'erreur visible, mais le résultat est faux"
+      },
+      {
+       "id": "B",
+       "text": "syntaxe : le compilateur refuse"
+      },
+      {
+       "id": "C",
+       "text": "aucune"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "remplacer i <= 5 par i < 5"
+      },
+      {
+       "id": "B",
+       "text": "remplacer par i < 6"
+      },
+      {
+       "id": "C",
+       "text": "ajouter un 6e élément"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Quelle modification pour un tableau de 8 éléments ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "i < 8",
+      "i<=7",
+      "i <= 7"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "Condition i < taille.",
+    "Somme exacte 21 pour {4, 1, 8, 2, 6}."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "i < 8",
+       "i<=7",
+       "i <= 7"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "int T[5] = {4, 1, 8, 2, 6};\nint s = 0;\nfor (int i = 0; i < 5; i++) {\n    s = s + T[i];\n}\nprintf(\"%d\\n\", s);",
+   "explanation": "Un tableau de 5 éléments a des indices 0 à 4 : la condition correcte est i < 5 (ou i <= 4). Lire T[5] est un comportement indéfini : le résultat peut sembler juste et être faux.",
+   "common_mistakes": [
+    "Écrire i <= n avec n la taille.",
+    "Modifier la taille sans modifier la boucle."
+   ]
+  },
+  "tags": [
+   "debug",
+   "c",
+   "bornes"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-019",
+  "title": "Table de multiplication : squelette",
+  "module_id": "loops",
+  "type": "code_completion",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les trois trous pour afficher « n x i = p » de 1 à 10.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "n = int(input())\nfor i in range(____, ____):\n    print(n, \"x\", i, \"=\", ____)",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "borne de départ",
+     "accepted": [
+      "1"
+     ],
+     "points": 4
+    },
+    {
+     "id": "b2",
+     "hint": "borne d'arrêt (exclue) pour aller jusqu'à 10",
+     "accepted": [
+      "11"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "hint": "expression du produit",
+     "accepted": [
+      "n * i",
+      "i * n"
+     ],
+     "points": 3
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "1"
+     ],
+     "points": 4
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "11"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "accepted": [
+      "n * i",
+      "i * n"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Entrée 7 → 10 lignes de « 7 x 1 = 7 » à « 7 x 10 = 70 »."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\nfor i in range(1, 11):\n    print(n, \"x\", i, \"=\", n * i)",
+   "explanation": "range(1, 11) va de 1 à 10 inclus ; le produit s'écrit n * i. print avec plusieurs arguments insère les espaces automatiquement.",
+   "common_mistakes": [
+    "range(1, 10) qui s'arrête à 9.",
+    "Écrire \"n * i\" entre guillemets (affiche le texte)."
+   ]
+  },
+  "tags": [
+   "completion",
+   "for"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-020",
+  "title": "Rectangle et pyramide d'étoiles",
+  "module_id": "loops",
+  "type": "code_completion",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les deux trous : un rectangle de 3 lignes × 5 étoiles, puis une pyramide de 5 lignes (1, 2, 3, 4, 5 étoiles).",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "# rectangle 3 x 5\nfor i in range(3):\n    for j in range(____):\n        print(\"*\", end=\"\")\n    print()\n\n# pyramide 5 lignes\nfor i in range(1, ____):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "nombre d'étoiles par ligne du rectangle",
+     "accepted": [
+      "5"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "hint": "borne d'arrêt (exclue) de la pyramide à 5 lignes",
+     "accepted": [
+      "6"
+     ],
+     "points": 5
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "5"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "6"
+     ],
+     "points": 5
+    }
+   ],
+   "criteria": [
+    "Rectangle : 3 lignes de ***** ; pyramide : lignes de * à *****."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "# rectangle 3 x 5\nfor i in range(3):\n    for j in range(5):\n        print(\"*\", end=\"\")\n    print()\n\n# pyramide 5 lignes\nfor i in range(1, 6):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()",
+   "explanation": "Le rectangle a un nombre d'étoiles fixe (range(5)) ; la pyramide a un nombre d'étoiles qui suit i : range(1, 6) fait i = 1..5.",
+   "common_mistakes": [
+    "Inverser les deux ranges.",
+    "range(1, 5) qui donne 4 lignes."
+   ]
+  },
+  "tags": [
+   "completion",
+   "imbriquées"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-021",
+  "title": "Moyenne de 5 notes en C",
+  "module_id": "loops",
+  "type": "code_completion",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les quatre trous pour lire 5 notes dans un tableau et afficher leur moyenne.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "int main() {\n    double notes[5];\n    double s = ____;\n    for (int i = 0; i ____; i++) {\n        printf(\"Note %d : \", i + 1);\n        scanf(\"%lf\", ____);\n        s = s + notes[i];\n    }\n    printf(\"Moyenne = %____\", s / 5);\n    return 0;\n}",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "valeur initiale de l'accumulateur",
+     "accepted": [
+      "0",
+      "0.0"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b2",
+     "hint": "condition de parcours pour 5 éléments",
+     "accepted": [
+      "< 5",
+      "<5"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "hint": "adresse de la case lue",
+     "accepted": [
+      "&notes[i]"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b4",
+     "hint": "format d'affichage du réel",
+     "accepted": [
+      ".2f"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "0",
+      "0.0"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "< 5",
+      "<5"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "accepted": [
+      "&notes[i]"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b4",
+     "accepted": [
+      ".2f"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "Notes 10, 12, 8, 14, 16 → Moyenne = 12.00."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "int main() {\n    double notes[5];\n    double s = 0;\n    for (int i = 0; i < 5; i++) {\n        printf(\"Note %d : \", i + 1);\n        scanf(\"%lf\", &notes[i]);\n        s = s + notes[i];\n    }\n    printf(\"Moyenne = %.2f\", s / 5);\n    return 0;\n}",
+   "explanation": "L'accumulateur démarre à 0 ; la boucle parcourt les indices 0 à 4 (i < 5) ; scanf a besoin de l'adresse &notes[i] ; la moyenne s'affiche avec %.2f.",
+   "common_mistakes": [
+    "Oublier & devant notes[i] (plantage).",
+    "Boucle i <= 5 (dépassement).",
+    "Lire les notes avec %d."
+   ]
+  },
+  "tags": [
+   "completion",
+   "c",
+   "tableaux"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-022",
+  "title": "Somme d'une suite terminée par un négatif",
+  "module_id": "loops",
+  "type": "code_completion",
+  "language": "c",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les deux trous : on lit des entiers jusqu'à la saisie d'un nombre négatif (qui n'est pas compté), puis on affiche la somme des nombres lus.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "int n, s = 0;\nscanf(\"%d\", &n);\n____ (n >= 0) {\n    s = s + n;\n    scanf(____, &n);\n}\nprintf(\"Somme = %d\\n\", s);",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "mot-clé de la boucle à condition",
+     "accepted": [
+      "while"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "hint": "format de lecture d'un entier",
+     "accepted": [
+      "\"%d\"",
+      "%d"
+     ],
+     "points": 5
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "while"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "\"%d\"",
+      "%d"
+     ],
+     "points": 5
+    }
+   ],
+   "criteria": [
+    "Suite 10, 20, -1 → Somme = 30 ; première valeur négative → Somme = 0."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "int n, s = 0;\nscanf(\"%d\", &n);\nwhile (n >= 0) {\n    s = s + n;\n    scanf(\"%d\", &n);\n}\nprintf(\"Somme = %d\\n\", s);",
+   "explanation": "Modèle « lecture précodée puis boucle tant que » : la première lecture se fait avant la boucle pour que la condition puisse être testée, et la lecture suivante se fait à la fin du corps.",
+   "common_mistakes": [
+    "Lire seulement dans la boucle (la première valeur n'est jamais testée).",
+    "Oublier & dans scanf."
+   ]
+  },
+  "tags": [
+   "completion",
+   "c",
+   "sentinelle"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-023",
+  "title": "Table de multiplication affichée",
+  "module_id": "loops",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Lire un entier n et afficher sa table de multiplication de 1 à 10, au format « n x i = p ».",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : l'entier n.",
+   "output_format": "10 lignes : n x i = p pour i de 1 à 10 (espaces autour de x et de =)."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "7\n",
+     "expected_output": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "0\n",
+     "expected_output": "0 x 1 = 0\n0 x 2 = 0\n0 x 3 = 0\n0 x 4 = 0\n0 x 5 = 0\n0 x 6 = 0\n0 x 7 = 0\n0 x 8 = 0\n0 x 9 = 0\n0 x 10 = 0"
+    },
+    {
+     "input": "12\n",
+     "expected_output": "12 x 1 = 12\n12 x 2 = 24\n12 x 3 = 36\n12 x 4 = 48\n12 x 5 = 60\n12 x 6 = 72\n12 x 7 = 84\n12 x 8 = 96\n12 x 9 = 108\n12 x 10 = 120"
+    },
+    {
+     "input": "-3\n",
+     "expected_output": "-3 x 1 = -3\n-3 x 2 = -6\n-3 x 3 = -9\n-3 x 4 = -12\n-3 x 5 = -15\n-3 x 6 = -18\n-3 x 7 = -21\n-3 x 8 = -24\n-3 x 9 = -27\n-3 x 10 = -30"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\nfor i in range(1, 11):\n    print(n, \"x\", i, \"=\", n * i)",
+   "explanation": "Une seule boucle for de 1 à 10 : la borne range(1, 11) inclut 10. Le print avec plusieurs arguments gère les espaces.",
+   "common_mistakes": [
+    "range(1, 10) (s'arrête à 9).",
+    "Concaténer des chaînes au lieu de laisser print séparer."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-024",
+  "title": "Factorielle",
+  "module_id": "loops",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Lire un entier n ≥ 0 et afficher n! (n factorielle), avec 0! = 1.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : l'entier n (n ≥ 0).",
+   "output_format": "1 ligne : n! (entier)."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "5\n",
+     "expected_output": "120"
+    },
+    {
+     "input": "0\n",
+     "expected_output": "1"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "1\n",
+     "expected_output": "1"
+    },
+    {
+     "input": "10\n",
+     "expected_output": "3628800"
+    },
+    {
+     "input": "7\n",
+     "expected_output": "5040"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\nf = 1\nfor i in range(2, n + 1):\n    f = f * i\nprint(f)",
+   "explanation": "L'accumulateur démarre à 1 (élément neutre du produit) et la boucle multiplie par 2, 3, …, n. Pour n = 0 ou 1, la boucle ne tourne pas : le résultat reste 1.",
+   "common_mistakes": [
+    "Initialiser f à 0 (tout reste à 0).",
+    "range(2, n) qui oublie n.",
+    "Utiliser une somme au lieu d'un produit."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "accumulateur"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-025",
+  "title": "Nombre premier",
+  "module_id": "loops",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Lire un entier n et indiquer s'il est premier ou non. Un entier n ≥ 2 est premier s'il n'a aucun diviseur entre 2 et n-1.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : l'entier n (0 ≤ n ≤ 10000).",
+   "output_format": "1 ligne : premier ou non premier."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "7\n",
+     "expected_output": "premier"
+    },
+    {
+     "input": "10\n",
+     "expected_output": "non premier"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "2\n",
+     "expected_output": "premier"
+    },
+    {
+     "input": "1\n",
+     "expected_output": "non premier"
+    },
+    {
+     "input": "97\n",
+     "expected_output": "premier"
+    },
+    {
+     "input": "9973\n",
+     "expected_output": "premier"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\nif n < 2:\n    print(\"non premier\")\nelse:\n    premier = True\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            premier = False\n        d += 1\n    if premier:\n        print(\"premier\")\n    else:\n        print(\"non premier\")",
+   "explanation": "On teste les diviseurs jusqu'à √n (d*d <= n suffit) : si aucun ne divise n, il est premier. Les cas 0 et 1 sont écartés d'entrée ; 2 est premier (la boucle ne tourne pas car 2*2 > 2).",
+   "common_mistakes": [
+    "Tester seulement jusqu'à n-1 (lent mais correct) ou oublier le cas n < 2.",
+    "Oublier la mise à jour d += 1 (boucle infinie)."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "td1"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-026",
+  "title": "Algorithme d'Euclide",
+  "module_id": "loops",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Remettre dans l'ordre les étapes de l'algorithme d'Euclide qui calcule le PGCD de deux entiers positifs a et b.",
+  "instructions": [
+   "Remettre les étapes dans l'ordre logique de l'algorithme.",
+   "Aucun intrus : toutes les étapes sont utilisées."
+  ],
+  "content": {
+   "steps": [
+    {
+     "id": "A",
+     "text": "Lire(a, b)"
+    },
+    {
+     "id": "B",
+     "text": "tant que b ≠ 0 faire"
+    },
+    {
+     "id": "C",
+     "text": "r ← a mod b"
+    },
+    {
+     "id": "D",
+     "text": "a ← b"
+    },
+    {
+     "id": "E",
+     "text": "b ← r"
+    },
+    {
+     "id": "F",
+     "text": "fin tant que"
+    },
+    {
+     "id": "G",
+     "text": "Écrire(a)"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "order_match",
+   "correct_answer": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "sub_answers": [
+    {
+     "id": "order",
+     "accepted": [
+      "A>B>C>D>E>F>G"
+     ],
+     "points": 10
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Ordre correct": "A → B → C → D → E → F → G",
+    "Corrigé": null,
+    "Intrus à écarter": null
+   },
+   "code": null,
+   "explanation": "À chaque tour, r reçoit le reste de la division de a par b, puis a prend la valeur de b et b celle de r. Quand b devient 0, a contient le PGCD. Terminaison : b décroît strictement.",
+   "common_mistakes": [
+    "Échanger a ← b et b ← r.",
+    "Calculer r après la mise à jour de a (il faut l'ancien a)."
+   ]
+  },
+  "tags": [
+   "construction",
+   "euclide",
+   "td1"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-027",
+  "title": "Somme des cubes de 1 à n",
+  "module_id": "loops",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Lire n et calculer 1³ + 2³ + … + n³ (interprétation du TD : « les cubes de 1 à n »). Concevoir l'algorithme.",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Avec quelle valeur initialiser l'accumulateur s ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelles sont les bornes de la boucle ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle mise à jour effectuer à chaque tour ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Que vaut la somme pour n = 3 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "Combien de tours fait la boucle pour n = 10 ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "0"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "1 a n",
+      "de 1 a n",
+      "1 à n",
+      "de 1 à n",
+      "1..n"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "s ← s + i*i*i",
+      "s ← s + i^3",
+      "s ← s + i**3",
+      "s ← s + i × i × i"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "36"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "10"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": [
+       "0"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": [
+       "1 a n",
+       "de 1 a n",
+       "1 à n",
+       "de 1 à n",
+       "1..n"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "s ← s + i*i*i",
+       "s ← s + i^3",
+       "s ← s + i**3",
+       "s ← s + i × i × i"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "36"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": [
+       "10"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Modèle accumulateur : s ← 0, pour i de 1 à n faire s ← s + i³. Pour n = 3 : 1 + 8 + 27 = 36. Le nombre de tours est n (i prend n valeurs).",
+   "common_mistakes": [
+    "Initialiser s à 1 (résultat trop grand de 1).",
+    "Boucle de 0 à n-1 (cube de 0 inutile, n exclu)."
+   ]
+  },
+  "tags": [
+   "construction",
+   "accumulateur",
+   "td1"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-028",
+  "title": "Afficher un entier en inversant ses chiffres",
+  "module_id": "loops",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Lire un entier n et l'afficher avec ses chiffres en ordre inversé, sans utiliser de tableau (TD n°1, exercice 13). Indication : à chaque tour, extraire le dernier chiffre et l'écrire, puis éliminer ce chiffre de n.",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quelle instruction extrait le dernier chiffre ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle instruction élimine ce chiffre de n ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "prompt": "Combien de tours pour n = 3407 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Que vaut n à la fin de la boucle ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "Qu'affiche l'algorithme pour n = 3407 ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "unite ← n mod 10",
+      "n mod 10",
+      "unite←n mod 10"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "n ← n div 10",
+      "n div 10",
+      "n←n div 10"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "4"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "0"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "7043"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": [
+       "unite ← n mod 10",
+       "n mod 10",
+       "unite←n mod 10"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": [
+       "n ← n div 10",
+       "n div 10",
+       "n←n div 10"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "4"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "0"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": [
+       "7043"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "tant que n ≠ 0 faire : d ← n mod 10 ; Écrire(d) ; n ← n div 10 ; fin tant que. Pour 3407 : chiffres extraits 7, 0, 4, 3 → affichage « 7043 » ; n vaut 0 à la sortie. Le zéro interne (3407) est bien affiché car on écrit à chaque tour.",
+   "common_mistakes": [
+    "S'arrêter quand n = 0 mais tester avant d'écrire (le dernier chiffre manque).",
+    "Accumuler dans un entier au lieu d'écrire (le 0 du milieu serait perdu)."
+   ]
+  },
+  "tags": [
+   "construction",
+   "td1",
+   "chiffres"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-029",
+  "title": "Moyenne d'une suite avec marqueur de fin",
+  "module_id": "loops",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "On lit des nombres terminés par deux nombres négatifs consécutifs ; les deux derniers ne font pas partie de la suite (TD n°1, exercice 14, cas 1). Concevoir l'algorithme qui calcule la moyenne des nombres lus.",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quelle boucle faut-il utiliser ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "tant que (le nombre de tours n'est pas connu)"
+      },
+      {
+       "id": "B",
+       "text": "pour (bornes connues)"
+      },
+      {
+       "id": "C",
+       "text": "répéter exactement 5 fois"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "La lecture s'arrête quand…",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "deux nombres négatifs consécutifs ont été lus"
+      },
+      {
+       "id": "B",
+       "text": "un seul nombre négatif a été lu"
+      },
+      {
+       "id": "C",
+       "text": "la moyenne dépasse 20"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Combien d'accumulateurs faut-il (somme + compteur) ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Que vaut la moyenne pour les lectures 10, 12, 8, -1, -5 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "Pourquoi garder un compteur de valeurs ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "pour diviser la somme par le bon nombre de valeurs"
+      },
+      {
+       "id": "B",
+       "text": "pour afficher les valeurs"
+      },
+      {
+       "id": "C",
+       "text": "aucune raison"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "2",
+      "deux"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "10"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "2",
+       "deux"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "10"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Deux négatifs consécutifs sont nécessaires : un seul négatif doit être traité comme un nombre de la suite (l'énoncé suppose qu'il peut y avoir des négatifs dans les données du cas 2). Pour 10, 12, 8 puis -1, -5 : somme = 30 sur 3 valeurs → moyenne 10.",
+   "common_mistakes": [
+    "S'arrêter au premier négatif.",
+    "Diviser par un nombre de tours supposé (10 par exemple)."
+   ]
+  },
+  "tags": [
+   "construction",
+   "sentinelle",
+   "td1"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-LOOP-030",
+  "title": "Pour ↔ tant que : la correspondance",
+  "module_id": "loops",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Une boucle pour et une boucle tant que décrivent les mêmes répétitions. Vérifier la correspondance exacte.",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quels sont les trois éléments d'une boucle de comptage ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "initialisation, condition d'arrêt, mise à jour"
+      },
+      {
+       "id": "B",
+       "text": "déclaration, affichage, lecture"
+      },
+      {
+       "id": "C",
+       "text": "entrée, traitement, sortie"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "À quoi correspond for i in range(1, 6) ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "i ← 1 ; tant que i ≤ 5 faire … ; i ← i + 1 ; fin tant que"
+      },
+      {
+       "id": "B",
+       "text": "i ← 0 ; tant que i < 6 faire … ; i ← i + 1 ; fin tant que"
+      },
+      {
+       "id": "C",
+       "text": "i ← 1 ; tant que i < 6 faire … ; i ← i + 2 ; fin tant que"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle boucle C garantit au moins une exécution du corps ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Combien de tours fait « pour i ← 3 à 7 faire » ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "do-while",
+      "do while",
+      "do...while",
+      "do ... while"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "5"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "do-while",
+       "do while",
+       "do...while",
+       "do ... while"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "5"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Un pour déplace l'initialisation avant la boucle et la mise à jour après le corps : c'est un tant que encadré. range(1, 6) fait i = 1..5 (5 tours) ; « pour i ← 3 à 7 » fait aussi 5 tours. do-while teste après le corps : au moins un tour.",
+   "common_mistakes": [
+    "Oublier la mise à jour dans la traduction en tant que.",
+    "Confondre nombre de tours et dernière valeur."
+   ]
+  },
+  "tags": [
+   "construction",
+   "while",
+   "for"
+  ],
+  "status": "validated"
+ }
+]

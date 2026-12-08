@@ -1,0 +1,2546 @@
+[
+ {
+  "id": "CHAL-001",
+  "title": "La facture du marché",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 20,
+  "estimated_time_minutes": 15,
+  "statement": "Au marché central, un client achète un produit au kilo. Lire le nom du produit, le prix au kg (réel, FCFA) et la quantité en kg (réel). Afficher le nom puis le total à payer.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "3 lignes : nom (chaîne), prix au kg (réel), quantité (réel).",
+   "output_format": "2 lignes : « Article : <nom> » puis « Total : <montant> FCFA » (2 décimales)."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "Gombo\n500\n2.5\n",
+     "expected_output": "Article : Gombo\nTotal : 1250.00 FCFA"
+    },
+    {
+     "input": "Plantain\n250\n3\n",
+     "expected_output": "Article : Plantain\nTotal : 750.00 FCFA"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "Avocat\n1000\n0\n",
+     "expected_output": "Article : Avocat\nTotal : 0.00 FCFA"
+    },
+    {
+     "input": "Arachide\n750\n1.2\n",
+     "expected_output": "Article : Arachide\nTotal : 900.00 FCFA"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "nom = input()\nprix = float(input())\nkg = float(input())\ntotal = prix * kg\nprint(f\"Article : {nom}\")\nprint(f\"Total : {total:.2f} FCFA\")",
+   "explanation": "Le modèle entrée–traitement–sortie appliqué à une situation réelle : une multiplication et un affichage formaté. Le cas quantité nulle donne une facture à zéro.",
+   "common_mistakes": [
+    "Lire le prix avec int() (les prix ont des décimales).",
+    "Oublier le format :.2f."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-002",
+  "title": "Rendre la monnaie en billets",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 20,
+  "estimated_time_minutes": 15,
+  "statement": "Un commerçant rend un montant en billets de 10000, 5000, 1000 et 500 FCFA, du plus gros au plus petit. Lire le montant (entier) et afficher le nombre de billets de chaque coupure puis le reste non rendu.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : le montant (entier ≥ 0).",
+   "output_format": "5 lignes : nombre de billets par coupure puis « Reste : <r> »."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "47500\n",
+     "expected_output": "10000 : 4\n5000 : 1\n1000 : 2\n500 : 1\nReste : 0"
+    },
+    {
+     "input": "7800\n",
+     "expected_output": "10000 : 0\n5000 : 1\n1000 : 2\n500 : 1\nReste : 300"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "0\n",
+     "expected_output": "10000 : 0\n5000 : 0\n1000 : 0\n500 : 0\nReste : 0"
+    },
+    {
+     "input": "500\n",
+     "expected_output": "10000 : 0\n5000 : 0\n1000 : 0\n500 : 1\nReste : 0"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "montant = int(input())\nb10 = montant // 10000\nmontant = montant % 10000\nb5 = montant // 5000\nmontant = montant % 5000\nb1 = montant // 1000\nmontant = montant % 1000\nbc = montant // 500\nreste = montant % 500\nprint(f\"10000 : {b10}\")\nprint(f\"5000 : {b5}\")\nprint(f\"1000 : {b1}\")\nprint(f\"500 : {bc}\")\nprint(f\"Reste : {reste}\")",
+   "explanation": "Pour chaque coupure, par ordre décroissant : nombre = montant // coupure puis montant = montant % coupure. Pour 47500 : 4 billets de 10000, reste 7500 → 1 de 5000, reste 2500 → 2 de 1000, reste 500 → 1 de 500, reste 0.",
+   "common_mistakes": [
+    "Traiter les petites coupures d'abord.",
+    "Utiliser / au lieu de //."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-003",
+  "title": "Moyenne et mention d'un étudiant",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 20,
+  "estimated_time_minutes": 15,
+  "statement": "Lire 5 notes (réels sur 20) d'un étudiant, afficher sa moyenne (2 décimales) et sa mention : ≥ 16 Très bien, ≥ 14 Bien, ≥ 12 Assez bien, ≥ 10 Passable, sinon Ajourné.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "5 lignes : les notes (réels).",
+   "output_format": "2 lignes : « Moyenne : <m> » (2 décimales) puis « Mention : <mention> »."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "12\n15\n10\n14\n16\n",
+     "expected_output": "Moyenne : 13.40\nMention : Assez bien"
+    },
+    {
+     "input": "10\n10\n10\n10\n10\n",
+     "expected_output": "Moyenne : 10.00\nMention : Passable"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "18\n17\n16\n15\n20\n",
+     "expected_output": "Moyenne : 17.20\nMention : Tres bien"
+    },
+    {
+     "input": "8\n9\n7\n6\n10\n",
+     "expected_output": "Moyenne : 8.00\nMention : Ajourne"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "s = 0\nfor i in range(5):\n    s += float(input())\nmoy = s / 5\nprint(f\"Moyenne : {moy:.2f}\")\nif moy >= 16:\n    print(\"Mention : Tres bien\")\nelif moy >= 14:\n    print(\"Mention : Bien\")\nelif moy >= 12:\n    print(\"Mention : Assez bien\")\nelif moy >= 10:\n    print(\"Mention : Passable\")\nelse:\n    print(\"Mention : Ajourne\")",
+   "explanation": "Accumulateur pour la moyenne, puis chaîne de tests des seuils en ordre décroissant. 13.40 est « Assez bien » (13.40 < 14) : c'est le test des bornes qui décide.",
+   "common_mistakes": [
+    "Tester les seuils en ordre croissant.",
+    "Oublier la conversion float(input())."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-004",
+  "title": "Convertisseur FCFA → euros",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 20,
+  "estimated_time_minutes": 15,
+  "statement": "La parité fixe avec l'euro est de 655,957 FCFA. Lire un montant en FCFA (réel) et afficher sa valeur en euros avec 2 décimales (constante TAUX = 655.957).",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : le montant en FCFA (réel ≥ 0).",
+   "output_format": "1 ligne : le montant en euros (2 décimales)."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "100000\n",
+     "expected_output": "152.45"
+    },
+    {
+     "input": "655957\n",
+     "expected_output": "1000.00"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "0\n",
+     "expected_output": "0.00"
+    },
+    {
+     "input": "1500.5\n",
+     "expected_output": "2.29"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "TAUX = 655.957\nfcfa = float(input())\neuros = fcfa / TAUX\nprint(f\"{euros:.2f}\")",
+   "explanation": "Constante nommée et division réelle. Le cas 655957 FCFA → 1000,00 € sert de vérification officielle. Dans le code, le taux s'écrit avec un point : 655.957.",
+   "common_mistakes": [
+    "Écrire 655,957 avec une virgule (erreur de syntaxe).",
+    "Multiplier au lieu de diviser."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-005",
+  "title": "Les dépenses de la semaine",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 20,
+  "estimated_time_minutes": 15,
+  "statement": "Une ménagère note ses dépenses de 7 jours. Lire les 7 montants (réels) et afficher le total, la moyenne et le jour le plus cher (numéro de 1 à 7 ; en cas d'égalité, le premier).",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "7 lignes : les dépenses (réels ≥ 0).",
+   "output_format": "3 lignes : total, moyenne (2 décimales), jour le plus cher (1 à 7)."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "1000\n2000\n1500\n3000\n2500\n500\n2000\n",
+     "expected_output": "Total : 12500.00 FCFA\nMoyenne : 1785.71 FCFA\nJour le plus cher : 4"
+    },
+    {
+     "input": "500\n500\n500\n500\n500\n500\n500\n",
+     "expected_output": "Total : 3500.00 FCFA\nMoyenne : 500.00 FCFA\nJour le plus cher : 1"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "0\n0\n0\n0\n0\n0\n0\n",
+     "expected_output": "Total : 0.00 FCFA\nMoyenne : 0.00 FCFA\nJour le plus cher : 1"
+    },
+    {
+     "input": "100\n300\n200\n300\n100\n100\n100\n",
+     "expected_output": "Total : 1200.00 FCFA\nMoyenne : 171.43 FCFA\nJour le plus cher : 2"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "t = 0.0\nmaxi = None\njour = 0\nfor i in range(7):\n    d = float(input())\n    t += d\n    if maxi is None or d > maxi:\n        maxi = d\n        jour = i + 1\nprint(f\"Total : {t:.2f} FCFA\")\nprint(f\"Moyenne : {t / 7:.2f} FCFA\")\nprint(f\"Jour le plus cher : {jour}\")",
+   "explanation": "Accumulateur + suivi du maximum avec son numéro de jour. En cas d'égalité, la comparaison stricte (>) garde le premier jour rencontré.",
+   "common_mistakes": [
+    "Initialiser le maximum à 0.",
+    "Renvoyer l'indice 0-based au lieu du numéro de jour."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-006",
+  "title": "Tarif du bus interurbain",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 20,
+  "estimated_time_minutes": 15,
+  "statement": "Une agence de transport applique : classe 1 (VIP) = 150 FCFA/km, classe 2 (standard) = 100 FCFA/km. Les enfants (moins de 12 ans) paient la moitié. Lire l'âge (entier), la distance en km (entier) et la classe (1 ou 2), puis afficher le tarif (entier).",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "3 lignes : âge (entier), distance (entier), classe (1 ou 2).",
+   "output_format": "1 ligne : « Tarif : <t> FCFA » (entier)."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "30\n250\n2\n",
+     "expected_output": "Tarif : 25000 FCFA"
+    },
+    {
+     "input": "10\n250\n2\n",
+     "expected_output": "Tarif : 12500 FCFA"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "30\n100\n1\n",
+     "expected_output": "Tarif : 15000 FCFA"
+    },
+    {
+     "input": "8\n300\n1\n",
+     "expected_output": "Tarif : 22500 FCFA"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "age = int(input())\ndistance = int(input())\nclasse = int(input())\n\nif classe == 1:\n    tarif = distance * 150\nelse:\n    tarif = distance * 100\nif age < 12:\n    tarif = tarif // 2\nprint(f\"Tarif : {tarif} FCFA\")",
+   "explanation": "Structure de décision à deux niveaux : d'abord la classe, ensuite la réduction enfant. La moitié d'un entier impair reste entière avec //.",
+   "common_mistakes": [
+    "Oublier la réduction enfant.",
+    "Appliquer la réduction avant le calcul du tarif."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-007",
+  "title": "L'inventaire du stock",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 20,
+  "estimated_time_minutes": 20,
+  "statement": "Une boutique contrôle son stock : lire n puis les n quantités en stock. Afficher le total d'articles, le numéro (1 à n) de l'article le plus stocké (premier en cas d'égalité) et le nombre d'articles à réapprovisionner (quantité strictement inférieure à 10).",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : n ; puis n lignes : les quantités (entiers ≥ 0).",
+   "output_format": "3 lignes : total, article le plus stocké, nombre à réapprovisionner."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "5\n12\n8\n45\n3\n10\n",
+     "expected_output": "Total : 78\nArticle le plus stocke : 3\nA reapprovisionner : 2"
+    },
+    {
+     "input": "3\n10\n10\n10\n",
+     "expected_output": "Total : 30\nArticle le plus stocke : 1\nA reapprovisionner : 0"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "1\n9\n",
+     "expected_output": "Total : 9\nArticle le plus stocke : 1\nA reapprovisionner : 1"
+    },
+    {
+     "input": "4\n0\n15\n7\n15\n",
+     "expected_output": "Total : 37\nArticle le plus stocke : 2\nA reapprovisionner : 2"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\ntotal = 0\nmaxi = None\nimax = 0\na_cmd = 0\nfor i in range(n):\n    q = int(input())\n    total += q\n    if maxi is None or q > maxi:\n        maxi = q\n        imax = i + 1\n    if q < 10:\n        a_cmd += 1\nprint(f\"Total : {total}\")\nprint(f\"Article le plus stocke : {imax}\")\nprint(f\"A reapprovisionner : {a_cmd}\")",
+   "explanation": "Trois traitements en un seul parcours : somme, maximum avec sa position, comptage sous condition. Le seuil « strictement inférieur à 10 » laisse les articles à 10 hors réapprovisionnement.",
+   "common_mistakes": [
+    "Compter les articles à 10 comme à réapprovisionner.",
+    "Renvoyer un indice 0-based."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-008",
+  "title": "Le bilan d'un contrôle",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 20,
+  "estimated_time_minutes": 20,
+  "statement": "Un enseignant analyse les notes d'un contrôle : lire n puis les n notes (réels). Afficher la moyenne (2 décimales), la note minimale et la maximale (2 décimales), et le taux de réussite (pourcentage de notes ≥ 10, 1 décimale).",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : n ; puis n lignes : les notes.",
+   "output_format": "4 lignes : moyenne, minimum, maximum (2 décimales), taux de réussite (1 décimale, suivi de « % »)."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "5\n12\n8\n18\n15\n9\n",
+     "expected_output": "Moyenne : 12.40\nMinimum : 8.00\nMaximum : 18.00\nTaux de reussite : 60.0 %"
+    },
+    {
+     "input": "1\n10\n",
+     "expected_output": "Moyenne : 10.00\nMinimum : 10.00\nMaximum : 10.00\nTaux de reussite : 100.0 %"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "4\n5\n6\n7\n8\n",
+     "expected_output": "Moyenne : 6.50\nMinimum : 5.00\nMaximum : 8.00\nTaux de reussite : 0.0 %"
+    },
+    {
+     "input": "3\n20\n10\n15\n",
+     "expected_output": "Moyenne : 15.00\nMinimum : 10.00\nMaximum : 20.00\nTaux de reussite : 100.0 %"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\ns = 0.0\nmini = None\nmaxi = None\nadmis = 0\nfor i in range(n):\n    note = float(input())\n    s += note\n    if mini is None or note < mini:\n        mini = note\n    if maxi is None or note > maxi:\n        maxi = note\n    if note >= 10:\n        admis += 1\nprint(f\"Moyenne : {s / n:.2f}\")\nprint(f\"Minimum : {mini:.2f}\")\nprint(f\"Maximum : {maxi:.2f}\")\nprint(f\"Taux de reussite : {admis * 100 / n:.1f} %\")",
+   "explanation": "Quatre statistiques calculées dans un seul parcours : accumulateur, candidats min/max, compteur des admis. Le taux est admis × 100 / n.",
+   "common_mistakes": [
+    "Initialiser min/max à 0.",
+    "Arrondir le taux avant de multiplier par 100."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-009",
+  "title": "Le jeu de devinette",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 20,
+  "estimated_time_minutes": 20,
+  "statement": "Le programme choisit le nombre secret 7. Lire les propositions de l'utilisateur (une par ligne) jusqu'à ce qu'il trouve 7, puis afficher le nombre d'essais (proposition gagnante incluse).",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "Lignes : les propositions (entiers), la dernière étant 7.",
+   "output_format": "1 ligne : « Bravo ! Trouve en <k> essais »."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "10\n5\n7\n",
+     "expected_output": "Bravo ! Trouve en 3 essais"
+    },
+    {
+     "input": "7\n",
+     "expected_output": "Bravo ! Trouve en 1 essais"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "1\n2\n3\n4\n5\n6\n7\n",
+     "expected_output": "Bravo ! Trouve en 7 essais"
+    },
+    {
+     "input": "9\n7\n",
+     "expected_output": "Bravo ! Trouve en 2 essais"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "SECRET = 7\nessais = 0\nproposition = int(input())\nessais += 1\nwhile proposition != SECRET:\n    proposition = int(input())\n    essais += 1\nprint(f\"Bravo ! Trouve en {essais} essais\")",
+   "explanation": "Le nombre de répétitions n'est pas connu à l'avance : boucle tant que. Le compteur inclut la proposition gagnante — d'où l'incrémentation dès la première lecture.",
+   "common_mistakes": [
+    "Compter seulement les propositions fausses.",
+    "Oublier d'incrémenter après la première lecture."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-010",
+  "title": "La remise de la rentrée",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 20,
+  "estimated_time_minutes": 20,
+  "statement": "Une librairie offre 10 % de remise pour tout achat d'au moins 25000 FCFA. La TVA de 19,25 % s'applique sur le net après remise. Lire le prix unitaire d'un cahier (réel) et la quantité (entier), puis afficher le brut, la remise et le TTC (2 décimales).",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "2 lignes : prix unitaire (réel), quantité (entier).",
+   "output_format": "3 lignes : brut, remise, TTC (2 décimales, « FCFA »)."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "500\n60\n",
+     "expected_output": "Brut : 30000.00 FCFA\nRemise : 3000.00 FCFA\nTTC : 32197.50 FCFA"
+    },
+    {
+     "input": "200\n50\n",
+     "expected_output": "Brut : 10000.00 FCFA\nRemise : 0.00 FCFA\nTTC : 11925.00 FCFA"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "100\n250\n",
+     "expected_output": "Brut : 25000.00 FCFA\nRemise : 2500.00 FCFA\nTTC : 26831.25 FCFA"
+    },
+    {
+     "input": "0\n10\n",
+     "expected_output": "Brut : 0.00 FCFA\nRemise : 0.00 FCFA\nTTC : 0.00 FCFA"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "prix = float(input())\nquantite = int(input())\nbrut = prix * quantite\nif brut >= 25000:\n    remise = brut * 10 / 100\nelse:\n    remise = 0.0\nnet = brut - remise\nttc = net * 1.1925\nprint(f\"Brut : {brut:.2f} FCFA\")\nprint(f\"Remise : {remise:.2f} FCFA\")\nprint(f\"TTC : {ttc:.2f} FCFA\")",
+   "explanation": "Une condition seuil (≥ 25000) puis deux calculs en chaîne. Le cas 100×250 = 25000 montre que la remise s'applique dès que le seuil est atteint exactement.",
+   "common_mistakes": [
+    "Appliquer la TVA sur le brut.",
+    "Utiliser > au lieu de >= (25000 sans remise)."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-011",
+  "title": "Le classement par sélection",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 20,
+  "estimated_time_minutes": 20,
+  "statement": "Lire n (impair) puis n entiers. Les trier par ordre croissant avec le tri par sélection, puis afficher la liste triée et la médiane (l'élément central).",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : n (impair) ; puis n lignes : les entiers.",
+   "output_format": "2 lignes : « Liste triee : ... » puis « Mediane : <v> »."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "5\n29\n10\n14\n37\n13\n",
+     "expected_output": "Liste triee : 10 13 14 29 37 \nMediane : 14"
+    },
+    {
+     "input": "3\n9\n8\n7\n",
+     "expected_output": "Liste triee : 7 8 9 \nMediane : 8"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "7\n20\n5\n15\n10\n25\n1\n30\n",
+     "expected_output": "Liste triee : 1 5 10 15 20 25 30 \nMediane : 15"
+    },
+    {
+     "input": "1\n42\n",
+     "expected_output": "Liste triee : 42 \nMediane : 42"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\nT = []\nfor i in range(n):\n    T.append(int(input()))\n\nfor i in range(n - 1):\n    m = i\n    for j in range(i + 1, n):\n        if T[j] < T[m]:\n            m = j\n    T[i], T[m] = T[m], T[i]\n\nprint(\"Liste triee :\", end=\" \")\nfor v in T:\n    print(v, end=\" \")\nprint()\nprint(f\"Mediane : {T[n // 2]}\")",
+   "explanation": "Le tri par sélection place les n-1 premiers éléments ; la médiane d'un tableau trié de n impair est T[n // 2] (élément central).",
+   "common_mistakes": [
+    "Utiliser T.sort() au lieu d'écrire le tri.",
+    "Prendre T[n // 2 + 1] pour la médiane."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-012",
+  "title": "Les bagages de l'aéroport",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 20,
+  "estimated_time_minutes": 20,
+  "statement": "Chaque bagage de plus de 23 kg paie 5000 FCFA par kilo d'excès. Lire n puis les n poids (entiers en kg), puis afficher le poids total et le total des frais d'excès.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : n ; puis n lignes : les poids (entiers kg).",
+   "output_format": "2 lignes : poids total puis frais d'excès (entiers)."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "3\n20\n25\n18\n",
+     "expected_output": "Poids total : 63 kg\nFrais d'exces : 10000 FCFA"
+    },
+    {
+     "input": "2\n23\n23\n",
+     "expected_output": "Poids total : 46 kg\nFrais d'exces : 0 FCFA"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "1\n30\n",
+     "expected_output": "Poids total : 30 kg\nFrais d'exces : 35000 FCFA"
+    },
+    {
+     "input": "4\n10\n12\n11\n9\n",
+     "expected_output": "Poids total : 42 kg\nFrais d'exces : 0 FCFA"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\ntotal = 0\nfrais = 0\nfor i in range(n):\n    p = int(input())\n    total += p\n    if p > 23:\n        frais += (p - 23) * 5000\nprint(f\"Poids total : {total} kg\")\nprint(f\"Frais d'exces : {frais} FCFA\")",
+   "explanation": "L'excès d'un bagage est max(0, poids − 23) : le si évite les poids légers. Les frais s'accumulent par bagage, pas sur le total.",
+   "common_mistakes": [
+    "Appliquer les frais dès 23 kg (strictement au-dessus).",
+    "Calculer l'excès sur le poids total au lieu de chaque bagage."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-013",
+  "title": "Le quiz de calcul mental",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 20,
+  "estimated_time_minutes": 15,
+  "statement": "Un quiz pose trois questions : 7×8, 6×9 et 12×5. Lire les trois réponses de l'élève (entiers, dans l'ordre) et afficher son score.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "3 lignes : les réponses aux questions 7×8, 6×9, 12×5 (dans cet ordre).",
+   "output_format": "1 ligne : « Score : <k>/3 »."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "56\n54\n60\n",
+     "expected_output": "Score : 3/3"
+    },
+    {
+     "input": "56\n50\n60\n",
+     "expected_output": "Score : 2/3"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "0\n0\n0\n",
+     "expected_output": "Score : 0/3"
+    },
+    {
+     "input": "55\n54\n59\n",
+     "expected_output": "Score : 1/3"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "reponses = [56, 54, 60]\nbonnes = 0\nfor i in range(3):\n    rep = int(input())\n    if rep == reponses[i]:\n        bonnes += 1\nprint(f\"Score : {bonnes}/3\")",
+   "explanation": "Les réponses attendues sont des données du problème : on les range dans une liste et on compare réponse par réponse. Chaque bonne réponse incrémente le compteur.",
+   "common_mistakes": [
+    "Confondre l'ordre des questions.",
+    "Compter aussi les réponses fausses."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-014",
+  "title": "La nature d'un terrain triangulaire",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 20,
+  "estimated_time_minutes": 15,
+  "statement": "Lire trois longueurs entières (côtés d'un terrain). Si le triangle est impossible (un côté ≥ somme des deux autres), afficher « invalide ». Sinon afficher « equilateral » (3 côtés égaux), « isocele » (exactement 2 égaux) ou « quelconque ».",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "3 lignes : les trois côtés (entiers > 0).",
+   "output_format": "1 ligne : invalide, equilateral, isocele ou quelconque."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "3\n3\n3\n",
+     "expected_output": "equilateral"
+    },
+    {
+     "input": "5\n5\n8\n",
+     "expected_output": "isocele"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "1\n2\n10\n",
+     "expected_output": "invalide"
+    },
+    {
+     "input": "3\n4\n5\n",
+     "expected_output": "quelconque"
+    },
+    {
+     "input": "4\n4\n4\n",
+     "expected_output": "equilateral"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "a = int(input())\nb = int(input())\nc = int(input())\n\nif a >= b + c or b >= a + c or c >= a + b:\n    print(\"invalide\")\nelif a == b and b == c:\n    print(\"equilateral\")\nelif a == b or b == c or a == c:\n    print(\"isocele\")\nelse:\n    print(\"quelconque\")",
+   "explanation": "L'inégalité triangulaire (chaque côté < somme des deux autres) se teste avant de classer : un triangle invalide ne peut pas être isocèle même si deux côtés sont égaux (1, 1, 5).",
+   "common_mistakes": [
+    "Tester l'égalité des côtés avant la validité.",
+    "Oublier un des trois tests d'inégalité."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-015",
+  "title": "La fiche d'un mot : palindrome et voyelles",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 20,
+  "estimated_time_minutes": 20,
+  "statement": "Lire un mot en minuscules et afficher sa fiche complète : longueur, nombre de voyelles (a, e, i, o, u, y) et statut palindrome (« Oui » si le mot se lit de la même façon dans les deux sens, « Non » sinon).",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : le mot en minuscules.",
+   "output_format": "3 lignes : longueur, voyelles, palindrome (Oui/Non)."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "kayak\n",
+     "expected_output": "Longueur : 5\nVoyelles : 3\nPalindrome : Oui"
+    },
+    {
+     "input": "kmer\n",
+     "expected_output": "Longueur : 4\nVoyelles : 1\nPalindrome : Non"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "radar\n",
+     "expected_output": "Longueur : 5\nVoyelles : 2\nPalindrome : Oui"
+    },
+    {
+     "input": "bcdfg\n",
+     "expected_output": "Longueur : 5\nVoyelles : 0\nPalindrome : Non"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "mot = input()\nv = 0\nfor ch in mot:\n    if ch in \"aeiouy\":\n        v += 1\nr = \"\"\nfor ch in mot:\n    r = ch + r\nprint(f\"Longueur : {len(mot)}\")\nprint(f\"Voyelles : {v}\")\nif r == mot:\n    print(\"Palindrome : Oui\")\nelse:\n    print(\"Palindrome : Non\")",
+   "explanation": "Deux parcours : comptage des voyelles, puis construction de l'inverse (r = ch + r ajoute chaque caractère au début). Le mot est palindrome si l'inverse est identique. Pour kayak : a, y, a voyelles → 3.",
+   "common_mistakes": [
+    "Construire l'inverse avec r + ch (l'ordre reste identique : le test ne servirait à rien).",
+    "Oublier le y côté voyelles."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-016",
+  "title": "Le mot de passe du portail étudiant",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 20,
+  "estimated_time_minutes": 20,
+  "statement": "Un mot de passe est valide s'il fait au moins 8 caractères, contient au moins un chiffre et au moins une lettre majuscule. Lire le mot de passe et afficher « valide » ou « invalide ».",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : le mot de passe (sans espaces).",
+   "output_format": "1 ligne : valide ou invalide."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "Algo2024\n",
+     "expected_output": "valide"
+    },
+    {
+     "input": "algo2024\n",
+     "expected_output": "invalide"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "ALGO\n",
+     "expected_output": "invalide"
+    },
+    {
+     "input": "algo2024x\n",
+     "expected_output": "invalide"
+    },
+    {
+     "input": "Abcdefg1\n",
+     "expected_output": "valide"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "mdp = input()\nlong_ok = len(mdp) >= 8\nchiffre_ok = False\nmaj_ok = False\nfor ch in mdp:\n    if ch >= \"0\" and ch <= \"9\":\n        chiffre_ok = True\n    if ch >= \"A\" and ch <= \"Z\":\n        maj_ok = True\nif long_ok and chiffre_ok and maj_ok:\n    print(\"valide\")\nelse:\n    print(\"invalide\")",
+   "explanation": "Trois critères, deux parcours en un seul (chaque caractère est comparé aux intervalles '0'-'9' et 'A'-'Z') ; les trois booléens sont reliés par and.",
+   "common_mistakes": [
+    "Oublier un des trois critères.",
+    "Confondre caractère et nombre (comparer avec 0 au lieu de '0')."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-017",
+  "title": "Les ventes de la semaine",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 20,
+  "estimated_time_minutes": 20,
+  "statement": "Un commerçant relève ses ventes de 7 jours. Lire les 7 montants (réels) et afficher la moyenne (2 décimales), le jour du meilleur chiffre d'affaires (1 à 7, premier en cas d'égalité) et le nombre de jours strictement au-dessus de la moyenne.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "7 lignes : les ventes (réels ≥ 0).",
+   "output_format": "3 lignes : moyenne (2 décimales), meilleur jour, nombre au-dessus de la moyenne."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "100\n200\n150\n300\n250\n50\n200\n",
+     "expected_output": "Moyenne : 178.57\nMeilleur jour : 4\nJours au-dessus de la moyenne : 4"
+    },
+    {
+     "input": "100\n100\n100\n100\n100\n100\n100\n",
+     "expected_output": "Moyenne : 100.00\nMeilleur jour : 1\nJours au-dessus de la moyenne : 0"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "0\n0\n0\n0\n0\n0\n0\n",
+     "expected_output": "Moyenne : 0.00\nMeilleur jour : 1\nJours au-dessus de la moyenne : 0"
+    },
+    {
+     "input": "10\n20\n30\n40\n50\n60\n70\n",
+     "expected_output": "Moyenne : 40.00\nMeilleur jour : 7\nJours au-dessus de la moyenne : 3"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "t = 0.0\nV = []\nfor i in range(7):\n    v = float(input())\n    V.append(v)\n    t += v\nmoy = t / 7\nimax = 0\nfor i in range(1, 7):\n    if V[i] > V[imax]:\n        imax = i\nau_dessus = 0\nfor v in V:\n    if v > moy:\n        au_dessus += 1\nprint(f\"Moyenne : {moy:.2f}\")\nprint(f\"Meilleur jour : {imax + 1}\")\nprint(f\"Jours au-dessus de la moyenne : {au_dessus}\")",
+   "explanation": "On mémorise les valeurs dans une liste : la moyenne ne peut être comparée qu'après le premier parcours, d'où un second parcours pour compter. Le maximum garde l'indice du premier maximum.",
+   "common_mistakes": [
+    "Comparer à la moyenne pendant la première boucle (incomplète).",
+    "Compter les jours égaux à la moyenne."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-018",
+  "title": "Le contrôle des températures",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 20,
+  "estimated_time_minutes": 20,
+  "statement": "Dans un centre de santé, on relève n températures (réels, °C). Lire n puis les températures, puis afficher la moyenne (1 décimale), le nombre de cas de fièvre (température strictement supérieure à 37.5) et la température maximale (1 décimale).",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : n ; puis n lignes : les températures.",
+   "output_format": "3 lignes : moyenne (1 décimale), nombre de fièvres, maximum (1 décimale)."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "4\n36.5\n37.0\n38.2\n39.1\n",
+     "expected_output": "Moyenne : 37.7\nFievre : 2\nMax : 39.1"
+    },
+    {
+     "input": "2\n37.4\n37.6\n",
+     "expected_output": "Moyenne : 37.5\nFievre : 1\nMax : 37.6"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "1\n36.0\n",
+     "expected_output": "Moyenne : 36.0\nFievre : 0\nMax : 36.0"
+    },
+    {
+     "input": "3\n37.5\n37.5\n40.0\n",
+     "expected_output": "Moyenne : 38.3\nFievre : 1\nMax : 40.0"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\ns = 0.0\nmaxi = None\nfievre = 0\nfor i in range(n):\n    t = float(input())\n    s += t\n    if maxi is None or t > maxi:\n        maxi = t\n    if t > 37.5:\n        fievre += 1\nprint(f\"Moyenne : {s / n:.1f}\")\nprint(f\"Fievre : {fievre}\")\nprint(f\"Max : {maxi:.1f}\")",
+   "explanation": "Statistiques en un parcours. Le seuil de fièvre est strict (> 37.5) : 37.5 exactement n'est pas une fièvre.",
+   "common_mistakes": [
+    "Utiliser >= pour la fièvre.",
+    "Formater la moyenne avec 2 décimales."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-019",
+  "title": "Les mots à l'envers",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "hard",
+  "points": 20,
+  "estimated_time_minutes": 25,
+  "statement": "Lire une phrase (mots séparés par des espaces simples) et afficher ses mots dans l'ordre inverse, séparés par des espaces.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : la phrase.",
+   "output_format": "1 ligne : les mots inversés, séparés par des espaces."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "je mange du plantain\n",
+     "expected_output": "plantain du mange je "
+    },
+    {
+     "input": "ALGO QUEST INF111\n",
+     "expected_output": "INF111 QUEST ALGO "
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "un\n",
+     "expected_output": "un "
+    },
+    {
+     "input": "aller a l ecole\n",
+     "expected_output": "ecole l a aller "
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "phrase = input()\nmots = phrase.split()\nresultat = \"\"\nfor i in range(len(mots) - 1, -1, -1):\n    resultat = resultat + mots[i] + \" \"\nprint(resultat)",
+   "explanation": "split() découpe la phrase en liste de mots ; le parcours des indices de la fin vers le début (range(len - 1, -1, -1)) reconstruit la phrase inversée. C'est l'inversion de tableau appliquée aux mots.",
+   "common_mistakes": [
+    "Inverser les lettres de chaque mot.",
+    "Parcourir de 0 à len - 1."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-020",
+  "title": "L'historique d'annulation (undo)",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "hard",
+  "points": 20,
+  "estimated_time_minutes": 25,
+  "statement": "Un éditeur reçoit n opérations : « ECRIT mot » ajoute un mot au texte, « ANNULE » retire le dernier mot écrit (sans effet si le texte est vide). Afficher à la fin le texte restant (mots séparés par des espaces) ou « VIDE ».",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : n ; puis n lignes : « ECRIT mot » ou « ANNULE ».",
+   "output_format": "1 ligne : les mots restants séparés par des espaces, ou « VIDE »."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "4\nECRIT Bonjour\nECRIT le\nECRIT monde\nANNULE\n",
+     "expected_output": "Bonjour le "
+    },
+    {
+     "input": "3\nECRIT a\nANNULE\nANNULE\n",
+     "expected_output": "VIDE"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "2\nANNULE\nECRIT X\n",
+     "expected_output": "X "
+    },
+    {
+     "input": "3\nECRIT Aller\nECRIT a\nECRIT l\n",
+     "expected_output": "Aller a l "
+    },
+    {
+     "input": "5\nECRIT un\nECRIT deux\nANNULE\nECRIT trois\nANNULE\n",
+     "expected_output": "un "
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\ntexte = []\nfor i in range(n):\n    ligne = input()\n    if ligne.startswith(\"ECRIT\"):\n        texte.append(ligne[6:])\n    elif ligne == \"ANNULE\" and len(texte) > 0:\n        texte.pop()\nif texte:\n    for mot in texte:\n        print(mot, end=\" \")\n    print()\nelse:\n    print(\"VIDE\")",
+   "explanation": "L'historique d'un éditeur est une pile : ECRIT empile, ANNULE dépile le sommet. Le test de vide protège l'annulation d'un texte vide.",
+   "common_mistakes": [
+    "Utiliser pop(0) (retire le premier mot).",
+    "ANNULE sur texte vide qui plante."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-021",
+  "title": "La conjecture de Syracuse",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "hard",
+  "points": 20,
+  "estimated_time_minutes": 25,
+  "statement": "Partant d'un entier n ≥ 1 : si n est pair, on le divise par 2 ; sinon on le remplace par 3n + 1. On répète jusqu'à atteindre 1. Lire n et afficher le nombre d'étapes nécessaires.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : l'entier n (≥ 1).",
+   "output_format": "1 ligne : le nombre d'étapes."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "6\n",
+     "expected_output": "8"
+    },
+    {
+     "input": "1\n",
+     "expected_output": "0"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "7\n",
+     "expected_output": "16"
+    },
+    {
+     "input": "27\n",
+     "expected_output": "111"
+    },
+    {
+     "input": "2\n",
+     "expected_output": "1"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\netapes = 0\nwhile n != 1:\n    if n % 2 == 0:\n        n = n // 2\n    else:\n        n = 3 * n + 1\n    etapes += 1\nprint(etapes)",
+   "explanation": "Suite de Collatz : boucle tant que n ≠ 1 avec les deux branches pair/impair. Pour 6 : 6→3→10→5→16→8→4→2→1, soit 8 étapes ; pour 27, il en faut 111.",
+   "common_mistakes": [
+    "Utiliser / (division réelle).",
+    "Oublier d'incrémenter le compteur d'étapes."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-022",
+  "title": "La tontine qui double",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "hard",
+  "points": 20,
+  "estimated_time_minutes": 25,
+  "statement": "Une tontine place un capital au taux annuel composé t (en %). Chaque année, le capital est multiplié par (1 + t/100). Lire le capital initial (réel) et le taux (réel), puis afficher le nombre d'années nécessaires pour que le capital atteigne ou dépasse le double, et le capital final (2 décimales).",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "2 lignes : capital initial (réel), taux annuel en % (réel).",
+   "output_format": "2 lignes : « Annees : <k> » puis « Capital final : <c> FCFA » (2 décimales)."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "100000\n10\n",
+     "expected_output": "Annees : 8\nCapital final : 214358.88 FCFA"
+    },
+    {
+     "input": "100000\n50\n",
+     "expected_output": "Annees : 2\nCapital final : 225000.00 FCFA"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "100000\n100\n",
+     "expected_output": "Annees : 1\nCapital final : 200000.00 FCFA"
+    },
+    {
+     "input": "50000\n10\n",
+     "expected_output": "Annees : 8\nCapital final : 107179.44 FCFA"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "capital = float(input())\ntaux = float(input())\nobjectif = capital * 2\nannees = 0\nwhile capital < objectif:\n    annees += 1\n    capital = capital * (1 + taux / 100)\nprint(f\"Annees : {annees}\")\nprint(f\"Capital final : {capital:.2f} FCFA\")",
+   "explanation": "La condition d'arrêt est définie avant la boucle (le double du capital initial) : boucle tant que. À 10 %, 100000 FCFA atteignent 214358.88 FCFA en 8 ans (1,1 puissance 8 ≈ 2,14).",
+   "common_mistakes": [
+    "Tester capital != objectif (risque de boucle infinie avec les réels).",
+    "Oublier de convertir le taux (10 % → 0.10)."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-023",
+  "title": "Le tableau des mentions",
+  "module_id": "challenges",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "hard",
+  "points": 20,
+  "estimated_time_minutes": 25,
+  "statement": "Lire n puis n notes entières (0 à 20). Compter les étudiants par mention : Très bien (≥ 16), Bien (14-15), Assez bien (12-13), Passable (10-11), Ajourné (< 10) et afficher les cinq compteurs.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : n ; puis n lignes : les notes (entiers 0-20).",
+   "output_format": "5 lignes : les compteurs des cinq mentions (dans l'ordre)."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "6\n18\n15\n12\n10\n8\n20\n",
+     "expected_output": "Tres bien : 2\nBien : 1\nAssez bien : 1\nPassable : 1\nAjournes : 1"
+    },
+    {
+     "input": "3\n16\n15\n14\n",
+     "expected_output": "Tres bien : 1\nBien : 2\nAssez bien : 0\nPassable : 0\nAjournes : 0"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "2\n0\n20\n",
+     "expected_output": "Tres bien : 1\nBien : 0\nAssez bien : 0\nPassable : 0\nAjournes : 1"
+    },
+    {
+     "input": "5\n10\n11\n12\n13\n9\n",
+     "expected_output": "Tres bien : 0\nBien : 0\nAssez bien : 2\nPassable : 2\nAjournes : 1"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\ntb = b = ab = p = a = 0\nfor i in range(n):\n    note = int(input())\n    if note >= 16:\n        tb += 1\n    elif note >= 14:\n        b += 1\n    elif note >= 12:\n        ab += 1\n    elif note >= 10:\n        p += 1\n    else:\n        a += 1\nprint(f\"Tres bien : {tb}\")\nprint(f\"Bien : {b}\")\nprint(f\"Assez bien : {ab}\")\nprint(f\"Passable : {p}\")\nprint(f\"Ajournes : {a}\")",
+   "explanation": "Cinq compteurs mis à jour par une chaîne if/elif : chaque note alimente exactement une mention. Les bornes 14-15, 12-13, 10-11 rendent les catégories disjointes.",
+   "common_mistakes": [
+    "Utiliser des if séparés (une note comptée deux fois).",
+    "Oublier une des bornes."
+   ]
+  },
+  "tags": [
+   "defi",
+   "python",
+   "pyodide"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-024",
+  "title": "Défi : tracer la moyenne pondérée",
+  "module_id": "challenges",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 20,
+  "estimated_time_minutes": 20,
+  "statement": "Un calcul de moyenne pondérée : notes = [12, 15, 8] avec coefficients [2, 1, 3]. Tracer le programme et donner chaque affichage.\ns = 0\nt = 0\nfor i in range(3): s += notes[i] * coefs[i] ; t += coefs[i]\nprint(s) ; print(t) ; print(s / t)",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "notes = [12, 15, 8]\ncoefs = [2, 1, 3]\ns = 0\nt = 0\nfor i in range(3):\n    s += notes[i] * coefs[i]\n    t += coefs[i]\nprint(s)\nprint(t)\nprint(s / t)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut s après le premier tour ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut t à la fin ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut s à la fin ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q4",
+     "prompt": "Qu'affiche le programme en dernier ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q5",
+     "prompt": "Que calcule ce programme ?",
+     "kind": "choice",
+     "points": 4,
+     "options": [
+      {
+       "id": "A",
+       "text": "la moyenne pondérée : somme(note × coef) divisée par la somme des coefficients"
+      },
+      {
+       "id": "B",
+       "text": "la moyenne simple des notes"
+      },
+      {
+       "id": "C",
+       "text": "le maximum des notes"
+      }
+     ]
+    }
+   ],
+   "expected_table": [
+    {
+     "tour_i": "0",
+     "s_apres": "24",
+     "t_apres": "2"
+    },
+    {
+     "tour_i": "1",
+     "s_apres": "39",
+     "t_apres": "3"
+    },
+    {
+     "tour_i": "2",
+     "s_apres": "63",
+     "t_apres": "6"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "24"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "6"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "63"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "10.5"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "A"
+     ],
+     "points": 4
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "24",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "6",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "63",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "10.5",
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": "A",
+      "explanation": ""
+     }
+    ],
+    "Table de suivi complète": [
+     {
+      "tour_i": "0",
+      "s_apres": "24",
+      "t_apres": "2"
+     },
+     {
+      "tour_i": "1",
+      "s_apres": "39",
+      "t_apres": "3"
+     },
+     {
+      "tour_i": "2",
+      "s_apres": "63",
+      "t_apres": "6"
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Deux accumulateurs en parallèle : s reçoit note × coefficient (24, 39, 63), t reçoit les coefficients (2, 3, 6). La moyenne pondérée est 63 / 6 = 10.5.",
+   "common_mistakes": [
+    "Diviser par le nombre de notes (3) au lieu de la somme des coefficients.",
+    "Oublier le coefficient dans l'accumulateur."
+   ]
+  },
+  "tags": [
+   "defi",
+   "trace",
+   "moyenne"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-025",
+  "title": "Défi : tracer les mouvements de stock",
+  "module_id": "challenges",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 20,
+  "estimated_time_minutes": 20,
+  "statement": "Tracer les mouvements d'un stock :\nstock = [10, 5, 8]\nstock.append(3)\nprint(stock)\nstock[0] = stock[0] - 4\nprint(stock)\nx = stock.pop()\nprint(stock)\nprint(x)\nprint(len(stock))",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "stock = [10, 5, 8]\nstock.append(3)\nprint(stock)\nstock[0] = stock[0] - 4\nprint(stock)\nx = stock.pop()\nprint(stock)\nprint(x)\nprint(len(stock))",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel est le contenu après l'ajout de 3 ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "Quel est le contenu après la diminution de stock[0] ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut x (élément retiré) ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q4",
+     "prompt": "Quel est l'affichage final du stock ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q5",
+     "prompt": "Que vaut len(stock) à la fin ?",
+     "kind": "exact",
+     "points": 4
+    }
+   ],
+   "expected_table": [
+    {
+     "operation": "stock = [10, 5, 8]",
+     "stock": "10 5 8"
+    },
+    {
+     "operation": "stock.append(3)",
+     "stock": "10 5 8 3"
+    },
+    {
+     "operation": "stock[0] = stock[0] - 4",
+     "stock": "6 5 8 3"
+    },
+    {
+     "operation": "x = stock.pop()",
+     "stock": "6 5 8 (x = 3)"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "10 5 8 3"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "6 5 8 3"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "3"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "6 5 8"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "3"
+     ],
+     "points": 4
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "10 5 8 3",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "6 5 8 3",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "3",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "6 5 8",
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": "3",
+      "explanation": ""
+     }
+    ],
+    "Table de suivi complète": [
+     {
+      "operation": "stock = [10, 5, 8]",
+      "stock": "10 5 8"
+     },
+     {
+      "operation": "stock.append(3)",
+      "stock": "10 5 8 3"
+     },
+     {
+      "operation": "stock[0] = stock[0] - 4",
+      "stock": "6 5 8 3"
+     },
+     {
+      "operation": "x = stock.pop()",
+      "stock": "6 5 8 (x = 3)"
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "append ajoute à la fin, l'affectation avec calcul modifie une case existante, pop() retire le dernier élément en le renvoyant. La liste passe de 3 à 4 puis à 3 éléments.",
+   "common_mistakes": [
+    "Croire que stock[0] - 4 crée une nouvelle liste.",
+    "Confondre pop() (dernier) et pop(0) (premier)."
+   ]
+  },
+  "tags": [
+   "defi",
+   "trace",
+   "listes"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-026",
+  "title": "Défi : tracer la croissance de la tontine",
+  "module_id": "challenges",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "hard",
+  "points": 20,
+  "estimated_time_minutes": 25,
+  "statement": "Simulation en entiers d'une tontine à 10 % (capital = capital × 11 // 10 chaque année) :\ncapital = 100000 ; annee = 0 ; tant que capital < 200000 : annee += 1 ; capital = capital * 11 // 10",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "capital = 100000\nannee = 0\nwhile capital < 200000:\n    annee += 1\n    capital = capital * 11 // 10\nprint(annee)\nprint(capital)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel est le capital après la première année ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "Quel est le capital après la deuxième année ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut annee à la fin ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q4",
+     "prompt": "Que vaut capital à la fin ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q5",
+     "prompt": "Pourquoi la boucle s'arrête-t-elle ?",
+     "kind": "choice",
+     "points": 4,
+     "options": [
+      {
+       "id": "A",
+       "text": "le capital a atteint ou dépassé 200000 (l'objectif : le double)"
+      },
+      {
+       "id": "B",
+       "text": "huit tours maximum"
+      },
+      {
+       "id": "C",
+       "text": "le capital devient nul"
+      }
+     ]
+    }
+   ],
+   "expected_table": [
+    {
+     "annee": "1",
+     "capital": "110000"
+    },
+    {
+     "annee": "2",
+     "capital": "121000"
+    },
+    {
+     "annee": "3",
+     "capital": "133100"
+    },
+    {
+     "annee": "4",
+     "capital": "146410"
+    },
+    {
+     "annee": "5",
+     "capital": "161051"
+    },
+    {
+     "annee": "6",
+     "capital": "177156"
+    },
+    {
+     "annee": "7",
+     "capital": "194871"
+    },
+    {
+     "annee": "8",
+     "capital": "214358"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "110000"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "121000"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "8"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "214358"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "A"
+     ],
+     "points": 4
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "110000",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "121000",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "8",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "214358",
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": "A",
+      "explanation": ""
+     }
+    ],
+    "Table de suivi complète": [
+     {
+      "annee": "1",
+      "capital": "110000"
+     },
+     {
+      "annee": "2",
+      "capital": "121000"
+     },
+     {
+      "annee": "3",
+      "capital": "133100"
+     },
+     {
+      "annee": "4",
+      "capital": "146410"
+     },
+     {
+      "annee": "5",
+      "capital": "161051"
+     },
+     {
+      "annee": "6",
+      "capital": "177156"
+     },
+     {
+      "annee": "7",
+      "capital": "194871"
+     },
+     {
+      "annee": "8",
+      "capital": "214358"
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Chaque année le capital est multiplié par 1,1 (×11 // 10 en entiers). Il dépasse le double (200000) à la 8e année : 100000 × 1,1⁸ ≈ 214358. La condition capital < 200000 devient fausse.",
+   "common_mistakes": [
+    "Compter 8 ans alors que le double est atteint la 8e année seulement.",
+    "Oublier que la condition est testée avant chaque tour."
+   ]
+  },
+  "tags": [
+   "defi",
+   "trace",
+   "boucle"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-027",
+  "title": "Défi : la facture qui déraille",
+  "module_id": "challenges",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 20,
+  "estimated_time_minutes": 20,
+  "statement": "Pour un prix de 500 et une quantité de 10, on attend « TTC : 5962.50 FCFA ». Le programme contient 3 erreurs :\nprix = input(\"Prix unitaire : \")\nquantite = int(input(\"Quantite : \"))\ntva = 0.1925\ntotal = prix * quantite\nttc = total * (1 - tva)\nprint(f\"TTC : {ttc:.0f} FCFA\")",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "prix = input(\"Prix unitaire : \")\nquantite = int(input(\"Quantite : \"))\ntva = 0.1925\ntotal = prix * quantite\nttc = total * (1 - tva)\nprint(f\"TTC : {ttc:.0f} FCFA\")",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quelle erreur se manifeste en premier ?",
+     "kind": "choice",
+     "points": 5,
+     "options": [
+      {
+       "id": "A",
+       "text": "TypeError : prix est une chaîne (input non convertie), la multiplication échoue"
+      },
+      {
+       "id": "B",
+       "text": "la constante tva est fausse"
+      },
+      {
+       "id": "C",
+       "text": "le print est faux"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle erreur est purement logique (sans plantage) ?",
+     "kind": "choice",
+     "points": 5,
+     "options": [
+      {
+       "id": "A",
+       "text": "(1 - tva) diminue le prix au lieu d'ajouter la TVA : il faut (1 + tva)"
+      },
+      {
+       "id": "B",
+       "text": "int(input()) pour la quantité"
+      },
+      {
+       "id": "C",
+       "text": "le nom total"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle erreur d'affichage reste après les corrections précédentes ?",
+     "kind": "choice",
+     "points": 5,
+     "options": [
+      {
+       "id": "A",
+       "text": "le format :.0f supprime les décimales : il faut :.2f"
+      },
+      {
+       "id": "B",
+       "text": "le mot FCFA"
+      },
+      {
+       "id": "C",
+       "text": "aucune"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Que vaut le TTC corrigé pour 500 × 10 ?",
+     "kind": "exact",
+     "points": 5
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 5
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 5
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 5
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "5962.50",
+      "5962,50"
+     ],
+     "points": 5
+    }
+   ],
+   "criteria": [
+    "float(input(...)) pour le prix.",
+    "(1 + tva) pour le TTC.",
+    "Format :.2f."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "5962.50",
+       "5962,50"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "prix = float(input(\"Prix unitaire : \"))\nquantite = int(input(\"Quantite : \"))\ntva = 0.1925\ntotal = prix * quantite\nttc = total * (1 + tva)\nprint(f\"TTC : {ttc:.2f} FCFA\")",
+   "explanation": "Les trois erreurs : conversion oubliée (exécution), signe de la TVA (logique), format d'affichage (présentation). Pour 500 × 10 : 5000 × 1,1925 = 5962,50 FCFA.",
+   "common_mistakes": [
+    "Corriger une seule erreur et déclarer le programme réparé.",
+    "Multiplier par tva au lieu de (1 + tva)."
+   ]
+  },
+  "tags": [
+   "defi",
+   "debug",
+   "facture"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-028",
+  "title": "Défi : la moyenne qui ment",
+  "module_id": "challenges",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "hard",
+  "points": 20,
+  "estimated_time_minutes": 25,
+  "statement": "Pour les notes 10, 12 et 14, on attend « Moyenne : 12.00 ». Le programme contient 3 erreurs :\nn = int(input())\ns = 1\nfor i in range(n - 1):\n    note = int(input())\n    s = note\nmoyenne = s / n\nprint(f\"Moyenne : {moyenne:.2f}\")",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "n = int(input())\ns = 1\nfor i in range(n - 1):\n    note = int(input())\n    s = note\nmoyenne = s / n\nprint(f\"Moyenne : {moyenne:.2f}\")",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Combien d'erreurs le programme contient-il ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut s avec le code fautif (pour 10, 12, 14) ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle erreur fait perdre une note ?",
+     "kind": "choice",
+     "points": 4,
+     "options": [
+      {
+       "id": "A",
+       "text": "range(n - 1) : la boucle lit n - 1 notes au lieu de n"
+      },
+      {
+       "id": "B",
+       "text": "int(input())"
+      },
+      {
+       "id": "C",
+       "text": "la division par n"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Quelle erreur écrase la somme ?",
+     "kind": "choice",
+     "points": 4,
+     "options": [
+      {
+       "id": "A",
+       "text": "s = note au lieu de s += note"
+      },
+      {
+       "id": "B",
+       "text": "l'initialisation s = 1"
+      },
+      {
+       "id": "C",
+       "text": "le print"
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "prompt": "Quelle est la troisième erreur ?",
+     "kind": "choice",
+     "points": 4,
+     "options": [
+      {
+       "id": "A",
+       "text": "l'accumulateur initialisé à 1 au lieu de 0"
+      },
+      {
+       "id": "B",
+       "text": "le format :.2f"
+      },
+      {
+       "id": "C",
+       "text": "le nom de la variable moyenne"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "3"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "12"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "A"
+     ],
+     "points": 4
+    }
+   ],
+   "criteria": [
+    "Accumulateur à 0.",
+    "Boucle sur n notes.",
+    "s += note.",
+    "Sortie 12.00 pour 10, 12, 14."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "3",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "12",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "n = int(input())\ns = 0\nfor i in range(n):\n    note = int(input())\n    s += note\nmoyenne = s / n\nprint(f\"Moyenne : {moyenne:.2f}\")",
+   "explanation": "Trois fautes classiques de l'accumulateur : mauvaise valeur de départ (1), mauvaise borne (n - 1) et affectation au lieu d'accumulation (s = note). Le code fautif donne 12 / 3 = 4.00.",
+   "common_mistakes": [
+    "Ne corriger que la borne.",
+    "Corriger s = note mais garder s = 1 (somme 37/3 = 12.33)."
+   ]
+  },
+  "tags": [
+   "defi",
+   "debug",
+   "accumulateur"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-029",
+  "title": "Défi : contrôler le stock d'une boutique",
+  "module_id": "challenges",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "medium",
+  "points": 20,
+  "estimated_time_minutes": 20,
+  "statement": "Remettre dans l'ordre les étapes de l'algorithme qui lit les quantités de N articles et calcule le total, l'article le plus stocké et le nombre d'articles en rupture (quantité < 10).",
+  "instructions": [
+   "Remettre les étapes dans l'ordre logique de l'algorithme.",
+   "Aucun intrus : toutes les étapes sont utilisées."
+  ],
+  "content": {
+   "steps": [
+    {
+     "id": "A",
+     "text": "Lire(N)"
+    },
+    {
+     "id": "B",
+     "text": "total ← 0 ; max ← 0 ; rupture ← 0"
+    },
+    {
+     "id": "C",
+     "text": "pour i ← 1 à N faire"
+    },
+    {
+     "id": "D",
+     "text": "Lire(q)"
+    },
+    {
+     "id": "E",
+     "text": "total ← total + q"
+    },
+    {
+     "id": "F",
+     "text": "si q > max alors max ← q fin si"
+    },
+    {
+     "id": "G",
+     "text": "si q < 10 alors rupture ← rupture + 1 fin si"
+    },
+    {
+     "id": "H",
+     "text": "fin pour"
+    },
+    {
+     "id": "I",
+     "text": "Écrire(total, max, rupture)"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "order_match",
+   "correct_answer": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I"
+   ],
+   "sub_answers": [
+    {
+     "id": "order",
+     "accepted": [
+      "A>B>C>D>E>F>G>H>I"
+     ],
+     "points": 10
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Ordre correct": "A → B → C → D → E → F → G → H → I",
+    "Corrigé": null,
+    "Intrus à écarter": null
+   },
+   "code": null,
+   "explanation": "Initialisations (B) avant la boucle ; à chaque tour : lecture (D), accumulation (E), maximum (F), comptage de rupture (G). Un seul parcours suffit pour les trois statistiques.",
+   "common_mistakes": [
+    "Initialiser les compteurs dans la boucle.",
+    "Mettre l'écriture des résultats dans la boucle."
+   ]
+  },
+  "tags": [
+   "defi",
+   "construction",
+   "stock"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "CHAL-030",
+  "title": "Défi : dépouiller un scrutin",
+  "module_id": "challenges",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "hard",
+  "points": 20,
+  "estimated_time_minutes": 25,
+  "statement": "Dans un bureau de vote, les bulletins portent un numéro de candidat de 1 à 5 ; le dépouillement s'arrête au premier bulletin −1 (fin de la pile). Un bulletin hors 1-5 est nul. Concevoir l'algorithme de comptage.",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quelle boucle convient (nombre de bulletins inconnu) ?",
+     "kind": "choice",
+     "points": 4,
+     "options": [
+      {
+       "id": "A",
+       "text": "tant que"
+      },
+      {
+       "id": "B",
+       "text": "pour"
+      },
+      {
+       "id": "C",
+       "text": "aucune"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle condition arrête la lecture ?",
+     "kind": "choice",
+     "points": 4,
+     "options": [
+      {
+       "id": "A",
+       "text": "vote = -1"
+      },
+      {
+       "id": "B",
+       "text": "vote = 0"
+      },
+      {
+       "id": "C",
+       "text": "cinq bulletins lus"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Combien de compteurs faut-il ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q4",
+     "prompt": "Que faire d'un bulletin portant 0 ou 7 ?",
+     "kind": "choice",
+     "points": 4,
+     "options": [
+      {
+       "id": "A",
+       "text": "compter un bulletin nul (compteur à part), sans arrêter"
+      },
+      {
+       "id": "B",
+       "text": "arrêter le dépouillement"
+      },
+      {
+       "id": "C",
+       "text": "le compter pour le candidat 1"
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "prompt": "Pour les bulletins 1, 3, 2, 1 puis -1 : combien de voix pour le candidat 1 ?",
+     "kind": "exact",
+     "points": 4
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "6",
+      "6 compteurs",
+      "5 plus un pour les nuls",
+      "5 compteurs et 1 pour les nuls"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "2"
+     ],
+     "points": 4
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "6",
+       "6 compteurs",
+       "5 plus un pour les nuls",
+       "5 compteurs et 1 pour les nuls"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": [
+       "2"
+      ],
+      "explanation": ""
+     }
+    ],
+    "Pseudo-code de référence": "compteurs[1..5] ← 0 ; nuls ← 0 ; total ← 0\nLire(vote)\ntant que vote ≠ -1 faire\n  si vote >= 1 et vote <= 5 alors compteurs[vote] ← compteurs[vote] + 1\n  sinon nuls ← nuls + 1 fin si\n  total ← total + 1\n  Lire(vote)\nfin tant que\nÉcrire(compteurs, nuls, total)"
+   },
+   "code": null,
+   "explanation": "Structure : vote ← lire ; tant que vote ≠ -1 faire : si 1 ≤ vote ≤ 5 alors compteurs[vote] += 1 sinon nuls += 1 ; vote ← lire ; fin tant que. Six compteurs : un par candidat (5) plus les nuls. Pour 1, 3, 2, 1 : le candidat 1 obtient 2 voix.",
+   "common_mistakes": [
+    "S'arrêter sur un bulletin nul.",
+    "Oublier la relecture en fin de boucle (boucle infinie)."
+   ]
+  },
+  "tags": [
+   "defi",
+   "construction",
+   "scrutin"
+  ],
+  "status": "validated"
+ }
+]

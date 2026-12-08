@@ -1,0 +1,2196 @@
+[
+ {
+  "id": "ALG-OP-001",
+  "title": "Division entière et modulo",
+  "module_id": "operators",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Que valent les expressions 17 // 5, 17 % 5 et 17 / 5 en Python ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "3, 2, 3.4"
+    },
+    {
+     "id": "B",
+     "text": "3.4, 2, 3"
+    },
+    {
+     "id": "C",
+     "text": "2, 3, 3.4"
+    },
+    {
+     "id": "D",
+     "text": "3, 2, 3"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "// est la division entière (17 = 5×3 + 2), % donne le reste, / donne toujours un réel (3.4).",
+   "common_mistakes": [
+    "Croire que / donne un entier.",
+    "Échanger quotient et reste."
+   ]
+  },
+  "tags": [
+   "division",
+   "modulo"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-OP-002",
+  "title": "Priorité des opérateurs",
+  "module_id": "operators",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Que valent 2 + 3 * 4 et (2 + 3) * 4 ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "20 et 14"
+    },
+    {
+     "id": "B",
+     "text": "14 et 20"
+    },
+    {
+     "id": "C",
+     "text": "14 et 14"
+    },
+    {
+     "id": "D",
+     "text": "20 et 20"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "B"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "La multiplication est prioritaire sur l'addition : 2 + 3*4 = 14. Les parenthèses forcent l'ordre : (2+3)*4 = 20.",
+   "common_mistakes": [
+    "Calculer de gauche à droite sans regarder les priorités.",
+    "Oublier les parenthèses quand on veut forcer l'ordre."
+   ]
+  },
+  "tags": [
+   "priorite",
+   "expressions"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-OP-003",
+  "title": "Division entière en C",
+  "module_id": "operators",
+  "type": "mcq",
+  "language": "c",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "En C, avec int x = 7; int y = 2;, que valent x / y et x % y ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "3.5 et 1"
+    },
+    {
+     "id": "B",
+     "text": "3 et 1"
+    },
+    {
+     "id": "C",
+     "text": "4 et 1"
+    },
+    {
+     "id": "D",
+     "text": "3 et 0"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "B"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Deux opérandes entiers → division entière : 7/2 = 3 (troncature), 7 % 2 = 1. Pour 3.5 il faut un cast : (double)x / y.",
+   "common_mistakes": [
+    "Attendre 3.5 avec deux entiers.",
+    "Utiliser % sur des réels (interdit en C)."
+   ]
+  },
+  "tags": [
+   "c",
+   "division"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-OP-004",
+  "title": "Opérateurs du pseudo-code",
+  "module_id": "operators",
+  "type": "mcq",
+  "language": "algorithmique",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "En pseudo-code (conventions du cours), quelles écritures sont correctes ?",
+  "instructions": [
+   "Choisir une ou plusieurs réponses."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "reste ← n mod 10"
+    },
+    {
+     "id": "B",
+     "text": "reste ← n % 10"
+    },
+    {
+     "id": "C",
+     "text": "quotient ← n div 10"
+    },
+    {
+     "id": "D",
+     "text": "quotient ← n / 10"
+    }
+   ],
+   "multiple": true
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A",
+    "C"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Le pseudo-code du cours utilise div (division entière) et mod (reste) ; % et // sont les opérateurs Python.",
+   "common_mistakes": [
+    "Mélanger les notations Python et pseudo-code.",
+    "Utiliser / (division réelle) pour un quotient entier."
+   ]
+  },
+  "tags": [
+   "pseudo-code",
+   "division"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-OP-005",
+  "title": "Table d'expressions Python",
+  "module_id": "operators",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Pour chaque expression, donner la valeur affichée par print(expression).",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "print(17 // 5)\nprint(17 % 5)\nprint(17 / 5)\nprint(2 ** 3)\nprint(2 + 3 * 4)\nprint((2 + 3) * 4)\nprint(7 == 7)\nprint(5 != 5)\nprint(10 % 2)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Valeur de 17 // 5 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "prompt": "Valeur de 17 % 5 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "prompt": "Valeur de 17 / 5 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Valeur de 2 + 3 * 4 ?",
+     "kind": "exact",
+     "points": 1
+    },
+    {
+     "id": "q5",
+     "prompt": "Valeur de (2 + 3) * 4 ?",
+     "kind": "exact",
+     "points": 1
+    },
+    {
+     "id": "q6",
+     "prompt": "Valeur de 7 == 7 ?",
+     "kind": "exact",
+     "points": 1
+    },
+    {
+     "id": "q7",
+     "prompt": "Valeur de 10 % 2 ?",
+     "kind": "exact",
+     "points": 1
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "3"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "2"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "3.4"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "14"
+     ],
+     "points": 1
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "20"
+     ],
+     "points": 1
+    },
+    {
+     "id": "q6",
+     "accepted": [
+      "True",
+      "true"
+     ],
+     "points": 1
+    },
+    {
+     "id": "q7",
+     "accepted": [
+      "0"
+     ],
+     "points": 1
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "3",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "2",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "3.4",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "14",
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": "20",
+      "explanation": ""
+     },
+     {
+      "id": "q6",
+      "expected": [
+       "True",
+       "true"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q7",
+      "expected": "0",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "17 = 5×3 + 2 donc // → 3 et % → 2 ; / donne 3.4 ; ** est la puissance ; % 2 vaut 0 pour un pair ; une comparaison renvoie un booléen True/False.",
+   "common_mistakes": [
+    "Écrire 3 pour 17/5.",
+    "Oublier les majuscules True/False."
+   ]
+  },
+  "tags": [
+   "trace",
+   "expressions"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-OP-006",
+  "title": "Expressions booléennes",
+  "module_id": "operators",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Avec a = 5 et b = 2, donner la valeur de chaque expression booléenne.",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "a = 5\nb = 2\nprint(a > b)\nprint(a == b)\nprint(not (a > b))\nprint(a > 0 and b > 0)\nprint(a < 0 or b > 0)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Valeur de a > b ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "prompt": "Valeur de a == b ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "prompt": "Valeur de not (a > b) ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Valeur de a > 0 and b > 0 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "Valeur de a < 0 or b > 0 ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "True",
+      "true"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "False",
+      "false"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "False",
+      "false"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "True",
+      "true"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "True",
+      "true"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": [
+       "True",
+       "true"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": [
+       "False",
+       "false"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "False",
+       "false"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "True",
+       "true"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": [
+       "True",
+       "true"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "and est vrai seulement si les deux conditions le sont ; or dès qu'une l'est ; not inverse. Une comparaison renvoie directement True ou False.",
+   "common_mistakes": [
+    "Croire que or exige que les deux conditions soient vraies.",
+    "Oublier que not inverse le résultat."
+   ]
+  },
+  "tags": [
+   "trace",
+   "booleens"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-OP-007",
+  "title": "Division et modulo en C",
+  "module_id": "operators",
+  "type": "trace",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Donner l'affichage exact du programme (avec x = 17 et y = 5) :\nint x = 17; int y = 5;\nprintf(\"%d\", x / y);\nprintf(\" et \");\nprintf(\"%d\", x % y);",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "int x = 17; int y = 5;\nprintf(\"%d\", x / y);\nprintf(\" et \");\nprintf(\"%d\", x % y);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut x / y ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut x % y ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle est la sortie exacte (les trois printf) ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Pourquoi x / y ne vaut pas 3.4 ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "en C, la division de deux entiers est entière"
+      },
+      {
+       "id": "B",
+       "text": "%d tronque l'affichage"
+      },
+      {
+       "id": "C",
+       "text": "y est trop petit"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "3"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "2"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "3 et 2"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "3",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "2",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "3 et 2",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "17 = 5×3 + 2 : quotient 3, reste 2. Les trois printf s'enchaînent sans saut de ligne : « 3 et 2 ». Le type du résultat dépend des opérandes, pas de %d.",
+   "common_mistakes": [
+    "Attendre 3.4 avec deux entiers.",
+    "Oublier que le \\n n'est pas présent ici."
+   ]
+  },
+  "tags": [
+   "trace",
+   "c",
+   "division"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-OP-008",
+  "title": "Affectations composées en C",
+  "module_id": "operators",
+  "type": "trace",
+  "language": "c",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer le programme ligne par ligne (a += 3 signifie a = a + 3) puis donner l'affichage.\nint a = 7;\na += 3;\na *= 2;\na -= 5;\nint b = a % 4;\nprintf(\"%d %d\\n\", a, b);",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "int a = 7;\na += 3;\na *= 2;\na -= 5;\nint b = a % 4;\nprintf(\"%d %d\\n\", a, b);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut a après « a += 3; » ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut a après « a *= 2; » ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut b ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Quelle est la sortie exacte ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "10"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "20"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "3"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "15 3"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "10",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "20",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "3",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "15 3",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "a : 7 → 10 → 20 → 15 ; b = 15 % 4 = 3. Les affectations composées (+=, *=, -=) existent aussi en C.",
+   "common_mistakes": [
+    "Lire a *= 2 comme a = 2.",
+    "Calculer le reste avant la dernière mise à jour de a."
+   ]
+  },
+  "tags": [
+   "trace",
+   "c",
+   "affectations-composees"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-OP-009",
+  "title": "Division entière au lieu de réelle",
+  "module_id": "operators",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "On veut le nombre de billets de 500 FCFA contenu dans un montant :\nmontant = 5000\nbillets = montant / 500\nprint(billets)",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "montant = 5000\nbillets = montant / 500\nprint(billets)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut billets avec ce code ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "Quel est le problème ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "on obtient un réel 10.0 au lieu de l'entier 10"
+      },
+      {
+       "id": "B",
+       "text": "le code plante"
+      },
+      {
+       "id": "C",
+       "text": "le calcul est faux"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quel opérateur corrige le code ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "//"
+      },
+      {
+       "id": "B",
+       "text": "%"
+      },
+      {
+       "id": "C",
+       "text": "**"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "10.0"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Opérateur // utilisé pour un nombre de billets entiers.",
+    "Sortie 10 pour 5000."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": [
+       "10.0"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "montant = 5000\nbillets = montant // 500\nprint(billets)",
+   "explanation": "/ renvoie toujours un réel (10.0) : pour un compteur entier on utilise // (division entière). Le % donnerait le reste (0), pas le nombre de billets.",
+   "common_mistakes": [
+    "Utiliser % au lieu de //.",
+    "Convertir avec int(montant / 500) : correct mais moins lisible."
+   ]
+  },
+  "tags": [
+   "debug",
+   "division"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-OP-010",
+  "title": "Moyenne sans parenthèses",
+  "module_id": "operators",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "On veut la moyenne de deux notes a = 12 et b = 16 :\na = 12\nb = 16\nmoyenne = a + b / 2\nprint(moyenne)",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "a = 12\nb = 16\nmoyenne = a + b / 2\nprint(moyenne)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut moyenne avec ce code ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "De quel type est l'erreur ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "logique : / est prioritaire sur +"
+      },
+      {
+       "id": "B",
+       "text": "syntaxe"
+      },
+      {
+       "id": "C",
+       "text": "exécution"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction est correcte ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "moyenne = (a + b) / 2"
+      },
+      {
+       "id": "B",
+       "text": "moyenne = (a + b) // 2"
+      },
+      {
+       "id": "C",
+       "text": "moyenne = a + (b / 2)"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "20.0",
+      "20"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Parenthèses autour de la somme.",
+    "Sortie 14.0 pour (12, 16)."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": [
+       "20.0",
+       "20"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "a = 12\nb = 16\nmoyenne = (a + b) / 2\nprint(moyenne)",
+   "explanation": "La division est prioritaire : a + b/2 = 12 + 8 = 20. Les parenthèses (a + b) / 2 donnent 14.0. La moyenne est un réel : garder / (pas //).",
+   "common_mistakes": [
+    "Corriger avec // (moyenne entière 14).",
+    "Placer la parenthèse au mauvais endroit."
+   ]
+  },
+  "tags": [
+   "debug",
+   "priorite"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-OP-011",
+  "title": "Formats et modulo en C",
+  "module_id": "operators",
+  "type": "debug",
+  "language": "c",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce programme C ne fonctionne pas :\ndouble prix = 3.5;\nint moitie = prix / 2;\nprintf(\"%d\\n\", prix);\nint r = 7 % 2.0;",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "double prix = 3.5;\nint moitie = prix / 2;\nprintf(\"%d\\n\", prix);\nint r = 7 % 2.0;",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel problème présente printf(\"%d\\n\", prix) ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "%d avec un double : affichage absurde, il faut %.1f"
+      },
+      {
+       "id": "B",
+       "text": "prix n'est pas initialisé"
+      },
+      {
+       "id": "C",
+       "text": "printf ne peut pas afficher de réel"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Quel problème présente « int r = 7 % 2.0; » ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "l'opérateur % exige deux entiers : erreur de compilation"
+      },
+      {
+       "id": "B",
+       "text": "7 est trop grand"
+      },
+      {
+       "id": "C",
+       "text": "r n'est pas initialisée"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut moitie après « int moitie = prix / 2; » ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Quel type d'erreur est l'affichage %d avec un double ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "exécution/logique (le compilateur ne l'interdit pas toujours)"
+      },
+      {
+       "id": "B",
+       "text": "syntaxe toujours signalée"
+      },
+      {
+       "id": "C",
+       "text": "aucune"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "1"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "%.1f (ou %f) pour afficher un double.",
+    "% appliqué à deux entiers.",
+    "Cast explicite pour tronquer volontairement."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "1",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "double prix = 3.5;\nint moitie = (int)(prix / 2);\nprintf(\"%.1f\\n\", prix);\nint r = 7 % 2;",
+   "explanation": "En C le type du format doit correspondre au type de la variable : %d avec un double affiche n'importe quoi. L'opérateur % n'existe que pour les entiers (7 % 2.0 ne compile pas). prix / 2 = 1.75 tronqué en 1 dans un int.",
+   "common_mistakes": [
+    "Utiliser %f pour lire un double dans scanf (c'est %lf).",
+    "Croire que %d est tolérant."
+   ]
+  },
+  "tags": [
+   "debug",
+   "c",
+   "formats"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-OP-012",
+  "title": "Affectation dans une condition (C)",
+  "module_id": "operators",
+  "type": "debug",
+  "language": "c",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "On veut afficher « Dix » seulement si x vaut 10. Le programme suivant est fautif :\nint x = 3;\nif (x = 10) {\n    printf(\"Dix\");\n}",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "int x = 3;\nif (x = 10) {\n    printf(\"Dix\");\n}",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qu'affiche le programme fautif pour x = 3 ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle est l'erreur ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "= affecte au lieu de comparer : la condition devient 10 (vraie)"
+      },
+      {
+       "id": "B",
+       "text": "les accolades sont mal placées"
+      },
+      {
+       "id": "C",
+       "text": "x n'est pas déclarée"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction est correcte ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "if (x == 10)"
+      },
+      {
+       "id": "B",
+       "text": "if (x := 10)"
+      },
+      {
+       "id": "C",
+       "text": "if (x eq 10)"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Pourquoi le compilateur n'alerte pas toujours ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "c'est une affectation valide, seule une comparaison int avec 0 est suspecte"
+      },
+      {
+       "id": "B",
+       "text": "le compilateur ne lit pas les if"
+      },
+      {
+       "id": "C",
+       "text": "= et == sont identiques en C"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "Dix"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "== utilisé pour la comparaison.",
+    "Aucun affichage pour x = 3."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "Dix",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "int x = 3;\nif (x == 10) {\n    printf(\"Dix\");\n}",
+   "explanation": "x = 10 met 10 dans x ; la valeur 10 (non nulle) est traitée comme vraie : « Dix » s'affiche à tort. Règle : == pour comparer, = pour affecter.",
+   "common_mistakes": [
+    "Confondre = et == aussi en Python (où if x = 10 est une SyntaxError).",
+    "Croire que le compilateur bloque ce code."
+   ]
+  },
+  "tags": [
+   "debug",
+   "c",
+   "comparaison"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-OP-013",
+  "title": "Tester la parité et extraire les chiffres",
+  "module_id": "operators",
+  "type": "code_completion",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les trois trous. Avec n = 375 : pair = False, unite = 5, dizaine = 7.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "n = int(input())\npair = n % 2 ____ 0\nunite = n ____ 10\ndizaine = n // ____ % 10\nprint(pair, unite, dizaine)",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "opérateur de comparaison pour tester l'égalité",
+     "accepted": [
+      "=="
+     ],
+     "points": 4
+    },
+    {
+     "id": "b2",
+     "hint": "opérateur qui donne le chiffre des unités",
+     "accepted": [
+      "%"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "hint": "diviseur qui donne le chiffre des dizaines",
+     "accepted": [
+      "10"
+     ],
+     "points": 3
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "=="
+     ],
+     "points": 4
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "%"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "accepted": [
+      "10"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Entrée 375 → False 5 7 ; entrée 250 → True 0 5."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\npair = n % 2 == 0\nunite = n % 10\ndizaine = n // 10 % 10\nprint(pair, unite, dizaine)",
+   "explanation": "n % 10 est le chiffre des unités ; n // 10 % 10 celui des dizaines ; n % 2 == 0 teste la parité. Une comparaison renvoie directement un booléen.",
+   "common_mistakes": [
+    "Utiliser / au lieu de // pour les dizaines.",
+    "Écrire = au lieu de == pour la parité."
+   ]
+  },
+  "tags": [
+   "completion",
+   "modulo",
+   "chiffres"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-OP-014",
+  "title": "Convertir des secondes en heures, minutes, secondes",
+  "module_id": "operators",
+  "type": "code_completion",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les quatre trous. Avec total = 7385 : « 2h 3m 5s ».",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "total = int(input())\nheures = total ____ 3600\nminutes = (total ____ 60) ____ 60\nrestant = total ____ 60\nprint(f\"{heures}h {minutes}m {restant}s\")",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "opérateur donnant le nombre d'heures",
+     "accepted": [
+      "//"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b2",
+     "hint": "opérateur isolant les secondes hors heures",
+     "accepted": [
+      "%"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "hint": "opérateur donnant les minutes complètes",
+     "accepted": [
+      "//"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b4",
+     "hint": "opérateur donnant les secondes restantes",
+     "accepted": [
+      "%"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "//"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "%"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "accepted": [
+      "//"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b4",
+     "accepted": [
+      "%"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "Entrée 7385 → 2h 3m 5s ; entrée 3600 → 1h 0m 0s."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "total = int(input())\nheures = total // 3600\nminutes = (total % 3600) // 60\nrestant = total % 60\nprint(f\"{heures}h {minutes}m {restant}s\")",
+   "explanation": "7385 // 3600 = 2 heures ; (7385 % 3600) // 60 = 3 minutes ; 7385 % 60 = 5 secondes. La chaîne total // 60 % 60 donne aussi les minutes : deux façons équivalentes.",
+   "common_mistakes": [
+    "Utiliser / (résultats réels 2.05...).",
+    "Oublier les parenthèses autour de total % 3600."
+   ]
+  },
+  "tags": [
+   "completion",
+   "modulo",
+   "conversion"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-OP-015",
+  "title": "Quotient, reste et division réelle en C",
+  "module_id": "operators",
+  "type": "code_completion",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les quatre trous pour a = 17, b = 5 :\nQuotient : 3\nReste : 2\nDivision reelle : 3.4",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "int a = 17, b = 5;\nprintf(\"Quotient : %____\\n\", a / b);\nprintf(\"Reste : %____\\n\", a % b);\ndouble r = ____ a / b;\nprintf(\"Division reelle : %____\\n\", r);",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "format pour un entier",
+     "accepted": [
+      "d"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b2",
+     "hint": "format pour un entier",
+     "accepted": [
+      "d"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "hint": "cast qui force la division réelle",
+     "accepted": [
+      "(double)"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b4",
+     "hint": "format du réel avec 1 décimale",
+     "accepted": [
+      ".1f"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "d"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "d"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "accepted": [
+      "(double)"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b4",
+     "accepted": [
+      ".1f"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "Sortie : Quotient : 3 / Reste : 2 / Division reelle : 3.4."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "int a = 17, b = 5;\nprintf(\"Quotient : %d\\n\", a / b);\nprintf(\"Reste : %d\\n\", a % b);\ndouble r = (double) a / b;\nprintf(\"Division reelle : %.1f\\n\", r);",
+   "explanation": "a / b et a % b entre entiers donnent 3 et 2 ; (double) a / b force la division réelle (3.4) ; %d pour les entiers, %.1f pour un réel avec une décimale.",
+   "common_mistakes": [
+    "Cast trop tard : (double)(a / b) donne 3.0.",
+    "%f pour un entier."
+   ]
+  },
+  "tags": [
+   "completion",
+   "c",
+   "division"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-OP-016",
+  "title": "Durée d'un film en heures, minutes, secondes",
+  "module_id": "operators",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Lire une durée totale en secondes (entier) et l'afficher sous la forme heures, minutes, secondes.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : durée totale en secondes (entier ≥ 0).",
+   "output_format": "1 ligne : <h>h <m>m <s>s avec h, m, s entiers."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "7385\n",
+     "expected_output": "2h 3m 5s"
+    },
+    {
+     "input": "3600\n",
+     "expected_output": "1h 0m 0s"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "59\n",
+     "expected_output": "0h 0m 59s"
+    },
+    {
+     "input": "0\n",
+     "expected_output": "0h 0m 0s"
+    },
+    {
+     "input": "86399\n",
+     "expected_output": "23h 59m 59s"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "total = int(input())\nheures = total // 3600\nminutes = (total % 3600) // 60\nrestant = total % 60\nprint(f\"{heures}h {minutes}m {restant}s\")",
+   "explanation": "Division entière pour les heures, modulo pour les restes : les opérateurs // et % suffisent, aucune boucle.",
+   "common_mistakes": [
+    "Utiliser / (affiche des réels).",
+    "Oublier le cas 0 secondes."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "modulo"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-OP-017",
+  "title": "Somme des chiffres d'un numéro de reçu",
+  "module_id": "operators",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Un reçu porte un numéro à 3 chiffres (100 à 999). Lire le numéro et afficher la somme de ses chiffres.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : le numéro (entier de 100 à 999).",
+   "output_format": "1 ligne : la somme des trois chiffres (entier)."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "375\n",
+     "expected_output": "15"
+    },
+    {
+     "input": "100\n",
+     "expected_output": "1"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "999\n",
+     "expected_output": "27"
+    },
+    {
+     "input": "250\n",
+     "expected_output": "7"
+    },
+    {
+     "input": "123\n",
+     "expected_output": "6"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\nunites = n % 10\ndizaines = n // 10 % 10\ncentaines = n // 100\nprint(unites + dizaines + centaines)",
+   "explanation": "Trois extractions par // et % : unités n % 10, dizaines n // 10 % 10, centaines n // 100. Pour 375 : 3 + 7 + 5 = 15.",
+   "common_mistakes": [
+    "Utiliser / (chiffres réels).",
+    "Inverser dizaines et centaines."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "chiffres"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-OP-018",
+  "title": "Extraire les chiffres d'un nombre",
+  "module_id": "operators",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Remettre dans l'ordre les étapes de l'algorithme qui lit un nombre à 3 chiffres et affiche ses chiffres (centaine, dizaine, unité) — conventions du cours : div et mod.",
+  "instructions": [
+   "Remettre les étapes dans l'ordre logique de l'algorithme.",
+   "Aucun intrus : toutes les étapes sont utilisées (une même instruction peut apparaître deux fois)."
+  ],
+  "content": {
+   "steps": [
+    {
+     "id": "A",
+     "text": "Écrire(centaine, dizaine, unite)"
+    },
+    {
+     "id": "B",
+     "text": "unite ← n mod 10"
+    },
+    {
+     "id": "C",
+     "text": "Lire(n)"
+    },
+    {
+     "id": "D",
+     "text": "n ← n div 10"
+    },
+    {
+     "id": "E",
+     "text": "dizaine ← n mod 10"
+    },
+    {
+     "id": "F",
+     "text": "centaine ← n div 10"
+    },
+    {
+     "id": "G",
+     "text": "n ← n div 10"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "order_match",
+   "correct_answer": [
+    "C",
+    "B",
+    "D",
+    "E",
+    "G",
+    "F",
+    "A"
+   ],
+   "sub_answers": [
+    {
+     "id": "order",
+     "accepted": [
+      "C>B>D>E>G>F>A"
+     ],
+     "points": 10
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Ordre correct": "C → B → D → E → G → F → A",
+    "Corrigé": null,
+    "Intrus à écarter": null
+   },
+   "code": null,
+   "explanation": "On lit n (C), on prend les unités (B), on élimine les unités (D), on prend les dizaines (E), on élimine encore les unités (G, la même instruction que D), la centaine est ce qui reste (F), puis on affiche (A). L'instruction « n ← n div 10 » est utilisée deux fois : D et G sont interchangeables.",
+   "common_mistakes": [
+    "Ne pas mettre à jour n entre les deux extractions.",
+    "Utiliser mod pour la centaine."
+   ]
+  },
+  "tags": [
+   "construction",
+   "modulo",
+   "pseudo-code"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-OP-019",
+  "title": "Quotient et reste par soustractions successives",
+  "module_id": "operators",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "On veut calculer le quotient q et le reste r de la division de n par d sans utiliser div ni mod : on soustrait d à n tant que c'est possible, en comptant. Concevoir l'algorithme.",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Avec quelles valeurs initialiser q et r avant la boucle ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle condition fait tourner la boucle tant que ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelles sont les deux mises à jour dans le corps de la boucle ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Que valent q et r pour n = 17, d = 5 ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "q ← 0 et r ← n",
+      "q=0, r=n",
+      "q ← 0 ; r ← n"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "r >= d",
+      "r≥d",
+      "r ≥ d",
+      "r > d-1"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "r ← r - d et q ← q + 1",
+      "q ← q + 1 et r ← r - d",
+      "r ← r − d ; q ← q + 1"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "3 et 2",
+      "q=3, r=2",
+      "3 2"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": [
+       "q ← 0 et r ← n",
+       "q=0, r=n",
+       "q ← 0 ; r ← n"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": [
+       "r >= d",
+       "r≥d",
+       "r ≥ d",
+       "r > d-1"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "r ← r - d et q ← q + 1",
+       "q ← q + 1 et r ← r - d",
+       "r ← r − d ; q ← q + 1"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "3 et 2",
+       "q=3, r=2",
+       "3 2"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Invariant : q × d + r ne change pas (il vaut n au départ). Quand on soustrait d, r diminue et q augmente. À la sortie, r < d : q = 3 et r = 2 pour 17 ÷ 5. Terminaison garantie car r décroît strictement.",
+   "common_mistakes": [
+    "Oublier d'incrémenter q.",
+    "Condition r > d qui laisse un reste trop grand (5 au lieu de 2)."
+   ]
+  },
+  "tags": [
+   "construction",
+   "invariant",
+   "boucle"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-OP-020",
+  "title": "Rendre la monnaie en billets",
+  "module_id": "operators",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Un caissier d'un marché de Douala rend un montant en billets de 10000, 5000 et 1000 FCFA, du plus gros au plus petit. Concevoir l'algorithme avec div et mod.",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Montant = 47500 : combien de billets de 10000 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "prompt": "Quel reste reste-t-il à traiter ensuite ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "prompt": "Combien de billets de 5000, puis de 1000 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Quel opérateur donne le nombre de billets de chaque coupure ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "la division entière (div)"
+      },
+      {
+       "id": "B",
+       "text": "le modulo (mod)"
+      },
+      {
+       "id": "C",
+       "text": "la division réelle (/)"
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "prompt": "Quel opérateur donne le reste à traiter après chaque coupure ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "le modulo (mod)"
+      },
+      {
+       "id": "B",
+       "text": "la division entière (div)"
+      },
+      {
+       "id": "C",
+       "text": "la soustraction seule"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "4",
+      "4 billets"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "7500",
+      "7500 FCFA"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "1 puis 2",
+      "1 et 2",
+      "1 puis 2 billets"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": [
+       "4",
+       "4 billets"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": [
+       "7500",
+       "7500 FCFA"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "1 puis 2",
+       "1 et 2",
+       "1 puis 2 billets"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": "A",
+      "explanation": ""
+     }
+    ],
+    "Pseudo-code de référence": "montant ← 47500\nnb10 ← montant div 10000 ; montant ← montant mod 10000\nnb5 ← montant div 5000 ; montant ← montant mod 5000\nnb1 ← montant div 1000\nÉcrire(nb10, nb5, nb1)   -- 4 1 2"
+   },
+   "code": null,
+   "explanation": "Pour chaque coupure : nb ← montant div coupure, puis montant ← montant mod coupure. 47500 → 4×10000 (reste 7500) → 1×5000 (reste 2500) → 2×1000 (reste 500, non traité ici). Toujours traiter les coupures par ordre décroissant.",
+   "common_mistakes": [
+    "Traiter les petites coupures d'abord.",
+    "Utiliser div pour le reste."
+   ]
+  },
+  "tags": [
+   "construction",
+   "modulo",
+   "contexte-camerounais"
+  ],
+  "status": "validated"
+ }
+]

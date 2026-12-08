@@ -1,0 +1,2070 @@
+[
+ {
+  "id": "ALG-STQ-001",
+  "title": "Pile et file : les deux principes",
+  "module_id": "stacks_queues",
+  "type": "mcq",
+  "language": "algorithmique",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Quelle structure retire en premier le DERNIER élément entré, et laquelle retire en premier le PREMIER entré ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "la pile (LIFO) pour le dernier ; la file (FIFO) pour le premier"
+    },
+    {
+     "id": "B",
+     "text": "la file (FIFO) pour le dernier ; la pile (LIFO) pour le premier"
+    },
+    {
+     "id": "C",
+     "text": "les deux retirent le premier entré"
+    },
+    {
+     "id": "D",
+     "text": "les deux retirent le dernier entré"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Pile = LIFO (Last In, First Out) : comme une pile d'assiettes, on retire le dernier posé. File = FIFO (First In, First Out) : comme une file d'attente, le premier arrivé est servi le premier.",
+   "common_mistakes": [
+    "Inverser LIFO et FIFO.",
+    "Confondre pile et tableau quelconque."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "pile",
+   "file"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STQ-002",
+  "title": "Une pile avec une liste Python",
+  "module_id": "stacks_queues",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "On exécute p = [] puis p.append(3) puis p.append(7) puis x = p.pop(). Que valent x et len(p) ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "7 et 1"
+    },
+    {
+     "id": "B",
+     "text": "3 et 1"
+    },
+    {
+     "id": "C",
+     "text": "7 et 2"
+    },
+    {
+     "id": "D",
+     "text": "3 et 2"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "append empile à la fin, pop() dépile depuis la fin : le dernier entré (7) sort en premier → x = 7, il reste 1 élément.",
+   "common_mistakes": [
+    "Croire que pop() retire le premier élément (c'est pop(0) pour une file).",
+    "Oublier que pop renvoie l'élément retiré."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "pile",
+   "python"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STQ-003",
+  "title": "Le sommet d'une pile en C",
+  "module_id": "stacks_queues",
+  "type": "mcq",
+  "language": "c",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Une pile est implémentée par un tableau P et un indice sommet (sommet = -1 pour une pile vide). Après l'empilement d'un premier élément, que vaut sommet ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "-1"
+    },
+    {
+     "id": "B",
+     "text": "0"
+    },
+    {
+     "id": "C",
+     "text": "1"
+    },
+    {
+     "id": "D",
+     "text": "5"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "B"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Empiler : sommet ← sommet + 1 puis P[sommet] ← x. Le premier élément occupe la case 0 : sommet vaut 0 (indice du dernier élément empilé).",
+   "common_mistakes": [
+    "Partir de sommet = 0 pour une pile vide (confusion avec le nombre d'éléments).",
+    "Incrémenter après l'écriture."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "c",
+   "pile"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STQ-004",
+  "title": "Choisir la bonne structure",
+  "module_id": "stacks_queues",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Quelle structure convient pour l'historique d'annulation (undo) d'un éditeur de texte, et laquelle pour une file d'attente au guichet d'une banque ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "une pile pour l'undo ; une file pour le guichet"
+    },
+    {
+     "id": "B",
+     "text": "une file pour l'undo ; une pile pour le guichet"
+    },
+    {
+     "id": "C",
+     "text": "une pile pour les deux"
+    },
+    {
+     "id": "D",
+     "text": "une file pour les deux"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Undo annule la dernière action (dernier entré, premier sorti) → pile. Le guichet sert les clients dans l'ordre d'arrivée → file.",
+   "common_mistakes": [
+    "Choisir au hasard sans raisonner sur l'ordre de sortie.",
+    "Confondre les deux acronymes."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "structures"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STQ-005",
+  "title": "Tracer des opérations sur une pile",
+  "module_id": "stacks_queues",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer la suite d'opérations :\np = []\np.append(\"A\")\np.append(\"B\")\np.append(\"C\")\nx = p.pop()\nprint(x)\nprint(len(p))\nprint(p[-1])",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "p = []\np.append(\"A\")\np.append(\"B\")\np.append(\"C\")\nx = p.pop()\nprint(x)\nprint(len(p))\nprint(p[-1])",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut x ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut len(p) ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut p[-1] (le sommet) ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Quel principe cette suite d'opérations illustre-t-elle ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "LIFO : le dernier entré (C) est le premier sorti"
+      },
+      {
+       "id": "B",
+       "text": "FIFO : le premier entré (A) est le premier sorti"
+      },
+      {
+       "id": "C",
+       "text": "ordre alphabétique"
+      }
+     ]
+    }
+   ],
+   "expected_table": [
+    {
+     "operation": "p.append(\"A\")",
+     "pile": "A"
+    },
+    {
+     "operation": "p.append(\"B\")",
+     "pile": "A B"
+    },
+    {
+     "operation": "p.append(\"C\")",
+     "pile": "A B C"
+    },
+    {
+     "operation": "x = p.pop()",
+     "pile": "A B (x = C)"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "C"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "2"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "B"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "C",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "2",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "B",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ],
+    "Table de suivi complète": [
+     {
+      "operation": "p.append(\"A\")",
+      "pile": "A"
+     },
+     {
+      "operation": "p.append(\"B\")",
+      "pile": "A B"
+     },
+     {
+      "operation": "p.append(\"C\")",
+      "pile": "A B C"
+     },
+     {
+      "operation": "x = p.pop()",
+      "pile": "A B (x = C)"
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Les trois éléments s'empilent dans l'ordre A, B, C ; pop() retire le sommet C. La pile contient alors A, B avec B au sommet.",
+   "common_mistakes": [
+    "Attendre A comme valeur dépilée.",
+    "Oublier que len diminue après pop."
+   ]
+  },
+  "tags": [
+   "trace",
+   "pile"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STQ-006",
+  "title": "Tracer des opérations sur une file",
+  "module_id": "stacks_queues",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer la suite d'opérations :\nf = []\nf.append(\"A\")\nf.append(\"B\")\nf.append(\"C\")\nx = f.pop(0)\nprint(x)\nprint(len(f))\nprint(f[0])",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "f = []\nf.append(\"A\")\nf.append(\"B\")\nf.append(\"C\")\nx = f.pop(0)\nprint(x)\nprint(len(f))\nprint(f[0])",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut x ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut len(f) ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut f[0] (la tête) ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Quel principe cette suite d'opérations illustre-t-elle ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "FIFO : le premier entré (A) est le premier sorti"
+      },
+      {
+       "id": "B",
+       "text": "LIFO : le dernier entré (C) est le premier sorti"
+      },
+      {
+       "id": "C",
+       "text": "aucun ordre"
+      }
+     ]
+    }
+   ],
+   "expected_table": [
+    {
+     "operation": "f.append(\"A\")",
+     "file": "A"
+    },
+    {
+     "operation": "f.append(\"B\")",
+     "file": "A B"
+    },
+    {
+     "operation": "f.append(\"C\")",
+     "file": "A B C"
+    },
+    {
+     "operation": "x = f.pop(0)",
+     "file": "B C (x = A)"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "2"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "B"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "2",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "B",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ],
+    "Table de suivi complète": [
+     {
+      "operation": "f.append(\"A\")",
+      "file": "A"
+     },
+     {
+      "operation": "f.append(\"B\")",
+      "file": "A B"
+     },
+     {
+      "operation": "f.append(\"C\")",
+      "file": "A B C"
+     },
+     {
+      "operation": "x = f.pop(0)",
+      "file": "B C (x = A)"
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "append ajoute à la queue, pop(0) retire à la tête : A sort en premier. C'est le comportement d'une file d'attente.",
+   "common_mistakes": [
+    "Utiliser pop() au lieu de pop(0).",
+    "Confondre tête et queue."
+   ]
+  },
+  "tags": [
+   "trace",
+   "file"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STQ-007",
+  "title": "Pile en C : empiler, dépiler",
+  "module_id": "stacks_queues",
+  "type": "trace",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer :\nint P[5];\nint sommet = -1;\nsommet = sommet + 1; P[sommet] = 10;\nsommet = sommet + 1; P[sommet] = 20;\nint x = P[sommet]; sommet = sommet - 1;\nprintf(\"%d %d\", x, sommet);",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "int P[5];\nint sommet = -1;\nsommet = sommet + 1; P[sommet] = 10;\nsommet = sommet + 1; P[sommet] = 20;\nint x = P[sommet]; sommet = sommet - 1;\nprintf(\"%d %d\", x, sommet);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut x (élément dépilé) ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut sommet à la fin ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut P[sommet] après le dépilement (nouveau sommet) ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Pourquoi démarrer avec sommet = -1 ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "pour représenter une pile vide : la première écriture se fera à l'indice 0"
+      },
+      {
+       "id": "B",
+       "text": "pour réserver une case"
+      },
+      {
+       "id": "C",
+       "text": "parce que les indices commencent à -1"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "20"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "0"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "10"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "20",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "0",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "10",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Empiler : sommet passe à 0 puis 1 (cases 10, 20). Dépiler : x = P[1] = 20, sommet revient à 0, le nouveau sommet est 10.",
+   "common_mistakes": [
+    "Dépiler avant de lire P[sommet].",
+    "Décrémenter avant de lire."
+   ]
+  },
+  "tags": [
+   "trace",
+   "c",
+   "pile"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STQ-008",
+  "title": "File en C : tête et queue",
+  "module_id": "stacks_queues",
+  "type": "trace",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Une file est gérée par un tableau F, la tête tete (prochain servi) et la queue queue (prochaine case libre) :\nint F[5];\nint tete = 0, queue = 0;\nF[queue] = 10; queue++;\nF[queue] = 20; queue++;\nint x = F[tete]; tete++;\nF[queue] = 30; queue++;\nprintf(\"%d %d %d\", x, tete, queue);",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "int F[5];\nint tete = 0, queue = 0;\nF[queue] = 10; queue++;\nF[queue] = 20; queue++;\nint x = F[tete]; tete++;\nF[queue] = 30; queue++;\nprintf(\"%d %d %d\", x, tete, queue);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut x (élément servi) ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut tete à la fin ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut queue à la fin ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Quel élément sera servi au prochain défilement ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "10"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "1"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "3"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "20"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "10",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "1",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "3",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "20",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Les arrivées se rangent en queue (10, 20 puis 30), les départs se font en tête (10). Après un départ et trois arrivées : tete = 1, queue = 3, le prochain servi est F[1] = 20.",
+   "common_mistakes": [
+    "Confondre les rôles de tête et de queue.",
+    "Incrémenter queue avant l'écriture."
+   ]
+  },
+  "tags": [
+   "trace",
+   "c",
+   "file"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STQ-009",
+  "title": "Dépiler une pile vide",
+  "module_id": "stacks_queues",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce code dépile une pile :\np = []\nx = p.pop()\nprint(x)",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "p = []\nx = p.pop()\nprint(x)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel type d'erreur se produit ?",
+     "kind": "choice",
+     "points": 4,
+     "options": [
+      {
+       "id": "A",
+       "text": "exécution : IndexError, on ne peut pas dépiler une pile vide"
+      },
+      {
+       "id": "B",
+       "text": "syntaxe"
+      },
+      {
+       "id": "C",
+       "text": "logique silencieuse"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle protection faut-il ajouter ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "tester if len(p) > 0: avant le pop"
+      },
+      {
+       "id": "B",
+       "text": "augmenter la taille de la pile"
+      },
+      {
+       "id": "C",
+       "text": "remplacer pop par append"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut len(p) avant le pop ?",
+     "kind": "exact",
+     "points": 3
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "0"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Test de vide avant le dépilement.",
+    "Message d'erreur clair."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "0",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "p = []\nif len(p) > 0:\n    x = p.pop()\n    print(x)\nelse:\n    print(\"erreur : pile vide\")",
+   "explanation": "Dépiler une pile vide n'a pas de sens : le pop() d'une liste vide lève IndexError. Toute opération de retrait doit être précédée du test « la structure n'est pas vide ».",
+   "common_mistakes": [
+    "Retirer sans tester.",
+    "Croire que pop() d'une liste vide renvoie None."
+   ]
+  },
+  "tags": [
+   "debug",
+   "pile"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STQ-010",
+  "title": "Une file programmée comme une pile",
+  "module_id": "stacks_queues",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce code gère une file d'attente mais le premier client n'est pas servi en premier :\nf = []\nf.append(\"A\")\nf.append(\"B\")\nf.append(\"C\")\nservi = f.pop()\nprint(servi)",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "f = []\nf.append(\"A\")\nf.append(\"B\")\nf.append(\"C\")\nservi = f.pop()\nprint(servi)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qui est servi ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle est l'erreur ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "pop() retire le dernier élément : comportement de pile (LIFO) au lieu de file (FIFO)"
+      },
+      {
+       "id": "B",
+       "text": "append ajoute au mauvais endroit"
+      },
+      {
+       "id": "C",
+       "text": "la file est trop courte"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "remplacer pop() par pop(0)"
+      },
+      {
+       "id": "B",
+       "text": "remplacer append par insert"
+      },
+      {
+       "id": "C",
+       "text": "inverser l'ordre des arrivées"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "C"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "pop(0) utilisé pour la file.",
+    "Le premier client (A) est servi."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "C",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "f = []\nf.append(\"A\")\nf.append(\"B\")\nf.append(\"C\")\nservi = f.pop(0)\nprint(servi)",
+   "explanation": "Pour une file, l'entrée se fait à la queue (append) et la sortie à la tête (pop(0)). pop() seul donne une pile : le dernier arrivé serait servi en premier.",
+   "common_mistakes": [
+    "Utiliser pop() par habitude.",
+    "Confondre insertion et retrait."
+   ]
+  },
+  "tags": [
+   "debug",
+   "file"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STQ-011",
+  "title": "Empilement sans mise à jour du sommet (C)",
+  "module_id": "stacks_queues",
+  "type": "debug",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce code empile la valeur 10 dans une pile vide :\nint P[5];\nint sommet = -1;\nP[sommet] = 10;\nprintf(\"%d\", P[sommet]);",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "int P[5];\nint sommet = -1;\nP[sommet] = 10;\nprintf(\"%d\", P[sommet]);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel est le problème ?",
+     "kind": "choice",
+     "points": 4,
+     "options": [
+      {
+       "id": "A",
+       "text": "on écrit à P[-1], hors du tableau : le sommet n'a pas été incrémenté avant l'écriture"
+      },
+      {
+       "id": "B",
+       "text": "la valeur 10 est trop grande"
+      },
+      {
+       "id": "C",
+       "text": "printf est mal utilisé"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "De quel type est l'erreur ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "exécution (comportement indéfini : écriture hors du tableau)"
+      },
+      {
+       "id": "B",
+       "text": "syntaxe"
+      },
+      {
+       "id": "C",
+       "text": "aucune"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "sommet = sommet + 1; P[sommet] = 10;"
+      },
+      {
+       "id": "B",
+       "text": "sommet = sommet - 1; P[sommet] = 10;"
+      },
+      {
+       "id": "C",
+       "text": "P[0] = 10; sans toucher au sommet"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "sommet incrémenté avant l'écriture.",
+    "Affichage 10."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "int P[5];\nint sommet = -1;\nsommet = sommet + 1;\nP[sommet] = 10;\nprintf(\"%d\", P[sommet]);",
+   "explanation": "La règle d'empilement est : sommet ← sommet + 1 PUIS P[sommet] ← x. Sans l'incrément, on écrit à l'indice -1 : comportement indéfini, la pile « perd » l'élément.",
+   "common_mistakes": [
+    "Incrémenter après l'écriture.",
+    "Confondre empilement et dépilement."
+   ]
+  },
+  "tags": [
+   "debug",
+   "c",
+   "pile"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STQ-012",
+  "title": "Test de pile vide après le retrait",
+  "module_id": "stacks_queues",
+  "type": "debug",
+  "language": "algorithmique",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "L'opération depiler est fautive :\ndepiler()\n  x ← P[sommet]\n  sommet ← sommet - 1\n  si sommet < 0 alors Écrire(\"Pile vide\") fin si\n  retourner x",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "depiler()\n  x ← P[sommet]\n  sommet ← sommet - 1\n  si sommet < 0 alors Écrire(\"Pile vide\") fin si\n  retourner x",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quelle est la faute ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "le test de vide se fait après le retrait : si la pile est vide, on lit P[sommet] avec sommet = -1"
+      },
+      {
+       "id": "B",
+       "text": "sommet ← sommet - 1 est faux"
+      },
+      {
+       "id": "C",
+       "text": "retourner x est interdit"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut sommet après le retrait fautif sur une pile vide ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "tester si sommet < 0 AVANT tout retrait, et renvoyer une erreur sans lire"
+      },
+      {
+       "id": "B",
+       "text": "incrémenter sommet avant de lire"
+      },
+      {
+       "id": "C",
+       "text": "supprimer le message d'erreur"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "De quel type est l'erreur ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "logique"
+      },
+      {
+       "id": "B",
+       "text": "syntaxe"
+      },
+      {
+       "id": "C",
+       "text": "aucune"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "-1"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "Test de vide avant le retrait.",
+    "Aucune lecture quand la pile est vide."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "-1",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "depiler()\n  si sommet < 0 alors Écrire(\"Pile vide\") ; retourner erreur fin si\n  x ← P[sommet]\n  sommet ← sommet - 1\n  retourner x",
+   "explanation": "Le test « la structure n'est pas vide » doit précéder toute opération de retrait : après coup, la lecture illégale a déjà eu lieu et le message arrive trop tard.",
+   "common_mistakes": [
+    "Placer le test après le retrait.",
+    "Lire quand même la case sommet."
+   ]
+  },
+  "tags": [
+   "debug",
+   "pile",
+   "pseudo-code"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STQ-013",
+  "title": "Compléter empiler et depiler",
+  "module_id": "stacks_queues",
+  "type": "code_completion",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les trois trous : empiler ajoute au sommet ; depiler retire le sommet ou signale une pile vide.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "def empiler(p, x):\n    p.____(x)\n\ndef depiler(p):\n    if ____:\n        return \"erreur : pile vide\"\n    return p.____()",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "méthode qui empile au sommet (fin de liste)",
+     "accepted": [
+      "append"
+     ],
+     "points": 4
+    },
+    {
+     "id": "b2",
+     "hint": "condition : la pile est vide",
+     "accepted": [
+      "len(p) == 0",
+      "len(p)==0",
+      "not p",
+      "p == []"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "hint": "méthode qui dépile le sommet",
+     "accepted": [
+      "pop",
+      "pop()"
+     ],
+     "points": 3
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "append"
+     ],
+     "points": 4
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "len(p) == 0",
+      "len(p)==0",
+      "not p",
+      "p == []"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "accepted": [
+      "pop",
+      "pop()"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Sur la pile vide : depiler renvoie « erreur : pile vide » ; après empilement de 3 puis 7, deux dépilements renvoient 7 puis 3."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "def empiler(p, x):\n    p.append(x)\n\ndef depiler(p):\n    if len(p) == 0:\n        return \"erreur : pile vide\"\n    return p.pop()",
+   "explanation": "Une pile utilise append (empiler) et pop() (dépiler). Avant de dépiler, on teste si la pile est vide. Les valeurs sortent dans l'ordre inverse : 7 puis 3.",
+   "common_mistakes": [
+    "Utiliser pop(0) (comportement de file).",
+    "Oublier le test de vide."
+   ]
+  },
+  "tags": [
+   "completion",
+   "pile"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STQ-014",
+  "title": "Compléter empiler/depiler en C",
+  "module_id": "stacks_queues",
+  "type": "code_completion",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les deux trous de la pile (sommet = indice du dernier élément, -1 si vide).",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "int P[5];\nint sommet = -1;\n\n____ empiler(int x) {\n    sommet = sommet + 1;\n    P[sommet] = x;\n}\n\nint depiler(void) {\n    int x = P[____];\n    sommet = sommet - 1;\n    return x;\n}",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "type de retour : la fonction ne renvoie rien",
+     "accepted": [
+      "void"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "hint": "case à lire : le sommet courant",
+     "accepted": [
+      "sommet"
+     ],
+     "points": 5
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "void"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "sommet"
+     ],
+     "points": 5
+    }
+   ],
+   "criteria": [
+    "empiler(10) puis empiler(20) : depiler() renvoie 20 et P[sommet] vaut 10."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "int P[5];\nint sommet = -1;\n\nvoid empiler(int x) {\n    sommet = sommet + 1;\n    P[sommet] = x;\n}\n\nint depiler(void) {\n    int x = P[sommet];\n    sommet = sommet - 1;\n    return x;\n}\n\nint main(void) {\n    empiler(10);\n    empiler(20);\n    int x = depiler();\n    printf(\"%d %d\", x, P[sommet]);\n    return 0;\n}",
+   "explanation": "empiler ne renvoie rien (void) : elle incrémente le sommet puis écrit. depiler lit la case sommet, décrémente, puis renvoie la valeur.",
+   "common_mistakes": [
+    "Déclarer empiler en int sans return.",
+    "Lire P[sommet] après la décrémentation."
+   ]
+  },
+  "tags": [
+   "completion",
+   "c",
+   "pile"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STQ-015",
+  "title": "Parenthèses équilibrées avec une pile",
+  "module_id": "stacks_queues",
+  "type": "code_completion",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les trois trous : chaque « ( » est empilé, chaque « ) » dépile ; l'expression est bien parenthésée si aucun « ) » ne dépile une pile vide et si la pile est vide à la fin.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "expr = input()\np = []\nequilibre = True\nfor ch in expr:\n    if ch == \"(\":\n        p.____(ch)\n    elif ch == \")\":\n        if ____:\n            equilibre = False\n        else:\n            p.pop()\nif ____:\n    print(\"bien parenthésée\")\nelse:\n    print(\"mal parenthésée\")",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "méthode d'empilement",
+     "accepted": [
+      "append"
+     ],
+     "points": 4
+    },
+    {
+     "id": "b2",
+     "hint": "condition : pas de « ( » à dépiler (pile vide)",
+     "accepted": [
+      "len(p) == 0",
+      "len(p)==0",
+      "not p"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "hint": "condition finale d'équilibre",
+     "accepted": [
+      "equilibre and len(p) == 0",
+      "equilibre and len(p)==0",
+      "len(p) == 0 and equilibre"
+     ],
+     "points": 3
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "append"
+     ],
+     "points": 4
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "len(p) == 0",
+      "len(p)==0",
+      "not p"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "accepted": [
+      "equilibre and len(p) == 0",
+      "equilibre and len(p)==0",
+      "len(p) == 0 and equilibre"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "(a+b)*(c-d) → bien parenthésée ; ) ( → mal parenthésée ; ((a) → mal parenthésée."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "expr = input()\np = []\nequilibre = True\nfor ch in expr:\n    if ch == \"(\":\n        p.append(ch)\n    elif ch == \")\":\n        if len(p) == 0:\n            equilibre = False\n        else:\n            p.pop()\nif equilibre and len(p) == 0:\n    print(\"bien parenthésée\")\nelse:\n    print(\"mal parenthésée\")",
+   "explanation": "La pile mémorise les « ( » en attente : un « ) » doit en dépiler un. Deux cas d'échec : un « ) » sans « ( » (pile vide au milieu) ou des « ( » restants (pile non vide à la fin).",
+   "common_mistakes": [
+    "Tester seulement la fin (la chaîne \")(\" passerait).",
+    "Oublier le test de vide avant le pop."
+   ]
+  },
+  "tags": [
+   "completion",
+   "pile",
+   "parentheses"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STQ-016",
+  "title": "Pile pleine et pile vide (C)",
+  "module_id": "stacks_queues",
+  "type": "code_completion",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les deux conditions de sécurité (tableau de 10 cases, indices 0 à 9) :\nempiler refuse si la pile est pleine ; depiler refuse si elle est vide.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "int P[10];\nint sommet = -1;\n\nvoid empiler(int x) {\n    if (sommet ____ 9) {\n        sommet = sommet + 1;\n        P[sommet] = x;\n    } else {\n        printf(\"Pile pleine\\n\");\n    }\n}\n\nvoid depiler(void) {\n    if (sommet ____ 0) {\n        printf(\"Pile vide\\n\");\n    } else {\n        sommet = sommet - 1;\n    }\n}",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "condition : il reste au moins une case libre",
+     "accepted": [
+      "<",
+      " <= 8"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "hint": "condition : la pile est vide",
+     "accepted": [
+      "<",
+      " <= -1"
+     ],
+     "points": 5
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "<",
+      " <= 8"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "<",
+      " <= -1"
+     ],
+     "points": 5
+    }
+   ],
+   "criteria": [
+    "11 empilements affichent « Pile pleine » au 11e ; 1 dépilement sur pile vide affiche « Pile vide »."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "int P[10];\nint sommet = -1;\n\nvoid empiler(int x) {\n    if (sommet < 9) {\n        sommet = sommet + 1;\n        P[sommet] = x;\n    } else {\n        printf(\"Pile pleine\\n\");\n    }\n}\n\nvoid depiler(void) {\n    if (sommet < 0) {\n        printf(\"Pile vide\\n\");\n    } else {\n        sommet = sommet - 1;\n    }\n}\n\nint main(void) {\n    int i;\n    for (i = 0; i < 11; i++) {\n        empiler(i);\n    }\n    for (i = 0; i < 11; i++) {\n        depiler();\n    }\n    return 0;\n}",
+   "explanation": "Une pile de 10 cases est pleine quand sommet = 9 (dernier indice) : on empile tant que sommet < 9. Elle est vide quand sommet < 0 : on dépile tant que sommet ≥ 0.",
+   "common_mistakes": [
+    "Condition sommet < 10 (écrit à P[10], hors du tableau).",
+    "Inverser les deux tests."
+   ]
+  },
+  "tags": [
+   "completion",
+   "c",
+   "pile"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STQ-017",
+  "title": "Simulateur de pile",
+  "module_id": "stacks_queues",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Lire n puis n opérations (une par ligne) : « PUSH v » empile la valeur v, « POP » dépile (sans effet si la pile est vide). Afficher à la fin la pile du bas vers le haut, séparée par des espaces, ou « VIDE ».",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : n ; puis n lignes : « PUSH v » ou « POP ».",
+   "output_format": "1 ligne : les valeurs de la pile du bas vers le haut séparées par des espaces, ou « VIDE »."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "4\nPUSH 3\nPUSH 7\nPUSH 1\nPOP\n",
+     "expected_output": "3 7 "
+    },
+    {
+     "input": "3\nPUSH 5\nPOP\nPOP\n",
+     "expected_output": "VIDE"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "2\nPOP\nPUSH 9\n",
+     "expected_output": "9 "
+    },
+    {
+     "input": "1\nPUSH 42\n",
+     "expected_output": "42 "
+    },
+    {
+     "input": "3\nPUSH 1\nPUSH 2\nPUSH 3\n",
+     "expected_output": "1 2 3 "
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\np = []\nfor i in range(n):\n    ligne = input()\n    if ligne.startswith(\"PUSH\"):\n        v = int(ligne[5:])\n        p.append(v)\n    elif ligne == \"POP\" and len(p) > 0:\n        p.pop()\nif p:\n    for v in p:\n        print(v, end=\" \")\n    print()\nelse:\n    print(\"VIDE\")",
+   "explanation": "La liste Python implémente la pile : append pour PUSH, pop() pour POP avec le test de vide. L'affichage du bas vers le haut suit l'ordre de la liste.",
+   "common_mistakes": [
+    "Utiliser pop(0) (file au lieu de pile).",
+    "Dépiler sans tester la pile vide."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "pile"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STQ-018",
+  "title": "Simulateur de guichet (file d'attente)",
+  "module_id": "stacks_queues",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Lire n puis n opérations : « ARRIVE nom » fait entrer un client en file, « DEPART » sert le premier client (afficher son nom, ou « Personne » si la file est vide). À la fin, afficher les clients restants (dans l'ordre d'arrivée, séparés par des espaces) ou « VIDE ».",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : n ; puis n lignes : « ARRIVE nom » ou « DEPART ».",
+   "output_format": "Une ligne par DEPART : le nom servi ou « Personne » ; puis 1 ligne : les restants ou « VIDE »."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "4\nARRIVE Ali\nARRIVE Bole\nDEPART\nDEPART\n",
+     "expected_output": "Ali\nBole\nVIDE"
+    },
+    {
+     "input": "3\nDEPART\nARRIVE Zoe\nDEPART\n",
+     "expected_output": "Personne\nZoe\nVIDE"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "2\nARRIVE Eva\nARRIVE Moise\n",
+     "expected_output": "Eva Moise "
+    },
+    {
+     "input": "1\nDEPART\n",
+     "expected_output": "Personne\nVIDE"
+    },
+    {
+     "input": "5\nARRIVE Ana\nDEPART\nARRIVE Kim\nDEPART\nDEPART\n",
+     "expected_output": "Ana\nKim\nPersonne\nVIDE"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\nf = []\nfor i in range(n):\n    ligne = input()\n    if ligne.startswith(\"ARRIVE\"):\n        f.append(ligne[7:])\n    elif ligne == \"DEPART\":\n        if len(f) > 0:\n            print(f.pop(0))\n        else:\n            print(\"Personne\")\nif f:\n    for nom in f:\n        print(nom, end=\" \")\n    print()\nelse:\n    print(\"VIDE\")",
+   "explanation": "La file d'attente du guichet est FIFO : append à l'arrivée, pop(0) au départ, avec le test de vide. Le message « Personne » protège le défilement d'une file vide.",
+   "common_mistakes": [
+    "Utiliser pop() (dernier arrivé servi premier).",
+    "Oublier « Personne » sur file vide."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "file",
+   "contexte-camerounais"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STQ-019",
+  "title": "Inverser un mot avec une pile",
+  "module_id": "stacks_queues",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Remettre dans l'ordre les étapes de l'algorithme qui affiche un mot à l'envers en utilisant une pile.",
+  "instructions": [
+   "Remettre les étapes dans l'ordre logique de l'algorithme.",
+   "Aucun intrus : toutes les étapes sont utilisées."
+  ],
+  "content": {
+   "steps": [
+    {
+     "id": "A",
+     "text": "Lire(mot)"
+    },
+    {
+     "id": "B",
+     "text": "pour chaque caractère ch de mot faire empiler(p, ch) fin pour"
+    },
+    {
+     "id": "C",
+     "text": "tant que la pile p n'est pas vide faire"
+    },
+    {
+     "id": "D",
+     "text": "Écrire(dépiler(p))"
+    },
+    {
+     "id": "E",
+     "text": "fin tant que"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "order_match",
+   "correct_answer": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "sub_answers": [
+    {
+     "id": "order",
+     "accepted": [
+      "A>B>C>D>E"
+     ],
+     "points": 10
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Ordre correct": "A → B → C → D → E",
+    "Corrigé": null,
+    "Intrus à écarter": null
+   },
+   "code": null,
+   "explanation": "On empile tous les caractères puis on les dépile : le LIFO renvoie les caractères dans l'ordre inverse. Pour « kmer » : empile k, m, e, r puis dépile r, e, m, k → « remk ».",
+   "common_mistakes": [
+    "Dépiler avant d'avoir tout empilé.",
+    "Utiliser une file (l'ordre resterait identique)."
+   ]
+  },
+  "tags": [
+   "construction",
+   "pile",
+   "inversion"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STQ-020",
+  "title": "Concevoir le vérificateur de parenthèses",
+  "module_id": "stacks_queues",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Concevoir l'algorithme qui vérifie si une expression est bien parenthésée à l'aide d'une pile.",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quelle structure de données faut-il utiliser ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "prompt": "Que fait-on en rencontrant « ( » ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "prompt": "Que fait-on en rencontrant « ) » ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "dépiler ; si la pile est vide, l'expression est mal parenthésée"
+      },
+      {
+       "id": "B",
+       "text": "empiler aussi"
+      },
+      {
+       "id": "C",
+       "text": "ignorer"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Que signifie une pile vide à la fin du parcours ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "Pour l'expression « (a+b) », combien d'empilements et de dépilements ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "pile",
+      "une pile"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "empiler",
+      "empiler le caractere",
+      "empiler(",
+      "on empile"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "bien parenthese",
+      "bien parenthésée",
+      "expression bien parenthese"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "1 et 1",
+      "1,1",
+      "un et un"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": [
+       "pile",
+       "une pile"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": [
+       "empiler",
+       "empiler le caractere",
+       "empiler(",
+       "on empile"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "bien parenthese",
+       "bien parenthésée",
+       "expression bien parenthese"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": [
+       "1 et 1",
+       "1,1",
+       "un et un"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Parcours caractère par caractère : « ( » → empiler ; « ) » → dépiler (erreur si pile vide) ; à la fin, la pile doit être vide. « (a+b) » : un empilement, un dépilement, pile vide → bien parenthésée. « )( » échoue dès le premier « ) » (pile vide) ; « ((a) » échoue à la fin (pile non vide).",
+   "common_mistakes": [
+    "Tester seulement à la fin.",
+    "Dépiler sans tester si la pile est vide."
+   ]
+  },
+  "tags": [
+   "construction",
+   "pile",
+   "parentheses"
+  ],
+  "status": "validated"
+ }
+]

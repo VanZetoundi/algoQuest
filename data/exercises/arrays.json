@@ -1,0 +1,4276 @@
+[
+ {
+  "id": "ALG-ARR-001",
+  "title": "Indices et slicing d'une liste",
+  "module_id": "arrays",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "On exécute T = [12, 7, 45, 3, 28]. Que valent T[0], T[-1] et T[1:3] ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "12, 28, [7, 45]"
+    },
+    {
+     "id": "B",
+     "text": "12, 28, [12, 7]"
+    },
+    {
+     "id": "C",
+     "text": "0, 5, [7, 45]"
+    },
+    {
+     "id": "D",
+     "text": "12, 3, [7, 45]"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "T[0] est le premier élément, T[-1] le dernier (indice négatif = compter depuis la fin), T[1:3] va de l'indice 1 inclus à l'indice 3 exclu.",
+   "common_mistakes": [
+    "Croire que T[5] existe (5 éléments → indices 0 à 4).",
+    "Inclure la borne finale du slicing."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "listes"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-002",
+  "title": "append et sort modifient la liste",
+  "module_id": "arrays",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "On exécute T = [12, 7, 45, 3, 28] puis T.append(10) puis T.sort(). Que valent T[0] et len(T) ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "3 et 6"
+    },
+    {
+     "id": "B",
+     "text": "3 et 5"
+    },
+    {
+     "id": "C",
+     "text": "10 et 6"
+    },
+    {
+     "id": "D",
+     "text": "12 et 6"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "append ajoute 10 à la fin (6 éléments), sort trie sur place : [3, 7, 10, 12, 28, 45]. T[0] devient 3 et len(T) vaut 6.",
+   "common_mistakes": [
+    "Oublier que sort modifie la liste elle-même.",
+    "Croire que append remplace le premier élément."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "listes"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-003",
+  "title": "Indices valides d'un tableau C",
+  "module_id": "arrays",
+  "type": "mcq",
+  "language": "c",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Avec int T[5] = {4, 1, 8, 2, 6};, quels sont les indices valides ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "0 à 5"
+    },
+    {
+     "id": "B",
+     "text": "1 à 5"
+    },
+    {
+     "id": "C",
+     "text": "0 à 4"
+    },
+    {
+     "id": "D",
+     "text": "1 à 4"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "C"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Un tableau de 5 éléments a des indices 0 à 4 : la case T[5] n'existe pas (lecture/écriture indéfinie).",
+   "common_mistakes": [
+    "Confondre taille et dernier indice.",
+    "Partir de 1 (convention d'un autre support)."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "c",
+   "tableaux"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-004",
+  "title": "Convention des indices en pseudo-code",
+  "module_id": "arrays",
+  "type": "mcq",
+  "language": "algorithmique",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "La banque suit la convention 0 (premier élément T[0]). Dans un tableau de n éléments, quel est l'indice du dernier ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "n"
+    },
+    {
+     "id": "B",
+     "text": "n - 1"
+    },
+    {
+     "id": "C",
+     "text": "n + 1"
+    },
+    {
+     "id": "D",
+     "text": "n / 2"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "B"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Avec les indices 0, 1, …, n-1, le dernier élément est T[n-1]. La boucle de parcours s'écrit donc pour i ← 0 à n-1 faire.",
+   "common_mistakes": [
+    "Écrire T[n] (hors du tableau).",
+    "Oublier d'ajuster les bornes de parcours."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "pseudo-code",
+   "indices"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-005",
+  "title": "Découpages équivalents",
+  "module_id": "arrays",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Avec T = [10, 20, 30, 40, 50], quelles expressions valent [20, 30] ?",
+  "instructions": [
+   "Choisir une ou plusieurs réponses."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "T[1:3]"
+    },
+    {
+     "id": "B",
+     "text": "T[1:2]"
+    },
+    {
+     "id": "C",
+     "text": "T[-4:-2]"
+    },
+    {
+     "id": "D",
+     "text": "T[2:4]"
+    }
+   ],
+   "multiple": true
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A",
+    "C"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "T[1:3] → indices 1 et 2 → [20, 30] ; T[-4:-2] → indices -4=1 et -3=2, -2 exclu → [20, 30]. T[1:2] ne contient que [20] et T[2:4] donne [30, 40].",
+   "common_mistakes": [
+    "Confondre indice de départ et valeur de départ.",
+    "Oublier que les indices négatifs comptent depuis la fin."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "slicing"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-006",
+  "title": "Accès hors bornes en C",
+  "module_id": "arrays",
+  "type": "mcq",
+  "language": "c",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Que se passe-t-il si un programme C lit T[5] alors que T a été déclarée int T[5] ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "le compilateur refuse toujours"
+    },
+    {
+     "id": "B",
+     "text": "la lecture est indéfinie : aucune erreur garantie, le résultat peut être absurde"
+    },
+    {
+     "id": "C",
+     "text": "une exception IndexError arrête le programme"
+    },
+    {
+     "id": "D",
+     "text": "T[5] vaut 0"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "B"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "En C, le compilateur ne contrôle pas les indices à l'exécution : lire hors du tableau est un comportement indéfini (contrairement à Python qui lève IndexError).",
+   "common_mistakes": [
+    "Attendre un message d'erreur du système.",
+    "Croire que la valeur vaut 0 par défaut."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "c",
+   "bornes"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-007",
+  "title": "in et max sur une liste",
+  "module_id": "arrays",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Avec T = [3, 8, 2, 9], quelles expressions donnent True ou 9 ?",
+  "instructions": [
+   "Choisir une ou plusieurs réponses."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "8 in T"
+    },
+    {
+     "id": "B",
+     "text": "max(T)"
+    },
+    {
+     "id": "C",
+     "text": "min(T)"
+    },
+    {
+     "id": "D",
+     "text": "len(T)"
+    }
+   ],
+   "multiple": true
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A",
+    "B"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "8 ∈ T → True ; max(T) → 9 ; min(T) → 2 ; len(T) → 4. in teste l'appartenance, max/min/len sont des fonctions natives.",
+   "common_mistakes": [
+    "Confondre max et min.",
+    "Utiliser in avec une valeur absente (renvoie False)."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "listes",
+   "natives"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-008",
+  "title": "pop retire le dernier élément",
+  "module_id": "arrays",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "On exécute T = [1, 2, 3] puis t = T.pop(). Que valent t et len(T) ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "3 et 2"
+    },
+    {
+     "id": "B",
+     "text": "3 et 3"
+    },
+    {
+     "id": "C",
+     "text": "1 et 2"
+    },
+    {
+     "id": "D",
+     "text": "2 et 2"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "pop retire le dernier élément et le renvoie : t = 3, T devient [1, 2], len(T) = 2. pop(0) retirerait le premier (utile pour les files).",
+   "common_mistakes": [
+    "Confondre pop et remove.",
+    "Oublier que pop renvoie l'élément retiré."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "listes"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-009",
+  "title": "Expressions sur une liste (trace complète)",
+  "module_id": "arrays",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "On exécute T = [12, 7, 45, 3, 28]. Donner le résultat de chaque expression (ou l'erreur produite).",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "T = [12, 7, 45, 3, 28]\nprint(len(T))\nprint(T[0])\nprint(T[4])\nprint(T[-1])\nprint(7 in T)\nprint(T[1:3])\nprint(T[0] + T[3])",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut len(T) ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut T[1:3] ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut T[0] + T[3] ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Que vaut 7 in T ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "Que se passe-t-il avec T[5] ?",
+     "kind": "choice",
+     "points": 1,
+     "options": [
+      {
+       "id": "A",
+       "text": "IndexError : l'indice 5 dépasse le tableau (0 à 4)"
+      },
+      {
+       "id": "B",
+       "text": "il affiche 0"
+      },
+      {
+       "id": "C",
+       "text": "il ajoute un élément"
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "prompt": "Pourquoi T[-1] est-il valide alors que T[5] ne l'est pas ?",
+     "kind": "choice",
+     "points": 1,
+     "options": [
+      {
+       "id": "A",
+       "text": "un indice négatif compte depuis la fin : -1 est le dernier élément"
+      },
+      {
+       "id": "B",
+       "text": "-1 est plus petit que 5"
+      },
+      {
+       "id": "C",
+       "text": "Python accepte tout indice"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "5"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "[7, 45]",
+      "[7,45]"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "15"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "True",
+      "true"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "A"
+     ],
+     "points": 1
+    },
+    {
+     "id": "q6",
+     "accepted": [
+      "A"
+     ],
+     "points": 1
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "5",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": [
+       "[7, 45]",
+       "[7,45]"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "15",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "True",
+       "true"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q6",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "5 éléments → indices 0 à 4 et indices négatifs -1 à -5. T[1:3] = éléments d'indices 1 et 2. T[0] + T[3] = 12 + 3 = 15.",
+   "common_mistakes": [
+    "Utiliser T[5] pour le dernier élément (c'est T[4] ou T[-1]).",
+    "Oublier que le slicing exclut la borne finale."
+   ]
+  },
+  "tags": [
+   "trace",
+   "listes"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-010",
+  "title": "Accumulateur sur une liste",
+  "module_id": "arrays",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer le parcours : T = [10, 12, 14]\ns = 0\nfor x in T:\n    s = s + x\nprint(s)",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "T = [10, 12, 14]\ns = 0\nfor x in T:\n    s = s + x\nprint(s)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut s après le premier tour ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut s après le deuxième tour ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Qu'affiche le programme ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Que parcourt for x in T ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "les éléments de T (10, 12, 14), pas les indices"
+      },
+      {
+       "id": "B",
+       "text": "les indices 0, 1, 2"
+      },
+      {
+       "id": "C",
+       "text": "les positions à partir de 1"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "10"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "22"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "36"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "10",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "22",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "36",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "for x in T donne directement les éléments : s prend 10, 22, 36. Pour parcourir par indices, on écrit for i in range(len(T)) : … T[i].",
+   "common_mistakes": [
+    "Écrire T[x] dans la boucle (x est déjà la valeur).",
+    "Oublier l'initialisation s = 0."
+   ]
+  },
+  "tags": [
+   "trace",
+   "accumulateur"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-011",
+  "title": "Compter les grands éléments en C",
+  "module_id": "arrays",
+  "type": "trace",
+  "language": "c",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer le parcours du tableau {4, 1, 8, 2, 6} qui compte les éléments strictement plus grands que 3 :\nint T[5] = {4, 1, 8, 2, 6};\nint c = 0;\nfor (int i = 0; i < 5; i++) {\n    if (T[i] > 3) c++;\n}\nprintf(\"%d\", c);",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "int T[5] = {4, 1, 8, 2, 6};\nint c = 0;\nfor (int i = 0; i < 5; i++) {\n    if (T[i] > 3) c++;\n}\nprintf(\"%d\", c);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut c après le tour i = 0 ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut c après le tour i = 2 ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Que s'affiche-t-il ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Quels éléments sont comptés (séparés par des espaces) ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "1"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "2"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "3"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "4 8 6"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "1",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "2",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "3",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "4 8 6",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "4, 8 et 6 sont > 3 → c = 3 ; 1 et 2 ne le sont pas. Le compteur remplace la somme : c++ au lieu de s += T[i].",
+   "common_mistakes": [
+    "Utiliser >= 3 (compterait aussi... ici rien ne change, mais sur d'autres données oui).",
+    "Oublier d'incrémenter le compteur."
+   ]
+  },
+  "tags": [
+   "trace",
+   "c",
+   "compteur"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-012",
+  "title": "Remplir puis afficher un tableau C",
+  "module_id": "arrays",
+  "type": "trace",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer le programme :\nint T[3];\nT[0] = 5; T[1] = 10; T[2] = 15;\nfor (int i = 0; i < 3; i++) {\n    printf(\"%d \", T[i]);\n}",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "int T[3];\nT[0] = 5; T[1] = 10; T[2] = 15;\nfor (int i = 0; i < 3; i++) {\n    printf(\"%d \", T[i]);\n}",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut T[1] ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle est la sortie exacte ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Pourquoi l'affichage tient-il sur une ligne ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "le format \"%d \" contient un espace mais pas de \\n"
+      },
+      {
+       "id": "B",
+       "text": "printf écrit toujours sur une ligne"
+      },
+      {
+       "id": "C",
+       "text": "le tableau est petit"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Que faut-il changer pour un tableau de 8 éléments ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "10"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "5 10 15"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "T[8] et i < 8",
+      "int T[8] et i < 8",
+      "T[8], i < 8"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "10",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "5 10 15",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "T[8] et i < 8",
+       "int T[8] et i < 8",
+       "T[8], i < 8"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Chaque case reçoit sa valeur, puis la boucle affiche toutes les cases sur une ligne grâce au format \"%d \" (espace, pas de saut de ligne).",
+   "common_mistakes": [
+    "Oublier l'espace dans le format (valeurs collées).",
+    "Confondre la taille et la borne du parcours."
+   ]
+  },
+  "tags": [
+   "trace",
+   "c",
+   "tableaux"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-013",
+  "title": "Inverser un tableau : trace des échanges",
+  "module_id": "arrays",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Ce code inverse T = [1, 2, 3, 4, 5] en échangeant chaque case avec sa symétrique :\nn = 5\nT = [1, 2, 3, 4, 5]\nfor i in range(n // 2):\n    j = n - 1 - i\n    T[i], T[j] = T[j], T[i]\n    print(T)",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "n = 5\nT = [1, 2, 3, 4, 5]\nfor i in range(n // 2):\n    j = n - 1 - i\n    T[i], T[j] = T[j], T[i]\n    print(T)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel est le symétrique de la case i = 0 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "prompt": "Quel est le symétrique de la case i = 1 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "prompt": "Quel est le contenu de T après le premier échange ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Quel est le contenu final ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "Combien de tours fait la boucle ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ],
+   "expected_table": [
+    {
+     "echange": "tour i = 0",
+     "T": "5 2 3 4 1"
+    },
+    {
+     "echange": "tour i = 1",
+     "T": "5 4 3 2 1"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "4"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "3"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "5 2 3 4 1"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "5 4 3 2 1"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "2"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "4",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "3",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "5 2 3 4 1",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "5 4 3 2 1",
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": "2",
+      "explanation": ""
+     }
+    ],
+    "Table de suivi complète": [
+     {
+      "echange": "tour i = 0",
+      "T": "5 2 3 4 1"
+     },
+     {
+      "echange": "tour i = 1",
+      "T": "5 4 3 2 1"
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Le symétrique de la case i dans un tableau de taille n est la case n-1-i. La boucle s'arrête à n // 2 : aller jusqu'à n-1 échangerait chaque paire deux fois (retour à l'état initial). La case centrale (T[2] = 3 pour n = 5) ne bouge pas.",
+   "common_mistakes": [
+    "Écrire j = n - i (T[5] hors du tableau).",
+    "Faire tourner la boucle jusqu'à n-1."
+   ]
+  },
+  "tags": [
+   "trace",
+   "inversion"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-014",
+  "title": "Décalage à droite en C",
+  "module_id": "arrays",
+  "type": "trace",
+  "language": "c",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Ce programme décale le tableau {10, 20, 30, 40} d'un cran vers la droite (le dernier devient premier) :\nint T[4] = {10, 20, 30, 40};\nint d = T[3];\nfor (int i = 3; i > 0; i--) {\n    T[i] = T[i-1];\n}\nT[0] = d;\nfor (int i = 0; i < 4; i++) printf(\"%d \", T[i]);",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "int T[4] = {10, 20, 30, 40};\nint d = T[3];\nfor (int i = 3; i > 0; i--) {\n    T[i] = T[i-1];\n}\nT[0] = d;\nfor (int i = 0; i < 4; i++) printf(\"%d \", T[i]);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut d ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "Pourquoi parcourir de droite à gauche (i de 3 à 1) ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "de gauche à droite, chaque valeur serait écrasée avant d'être recopiée"
+      },
+      {
+       "id": "B",
+       "text": "le for C ne marche que à rebours"
+      },
+      {
+       "id": "C",
+       "text": "pour afficher en ordre croissant"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle est la sortie exacte ?",
+     "kind": "exact",
+     "points": 3
+    }
+   ],
+   "expected_table": [
+    {
+     "etape": "départ",
+     "T": "10 20 30 40"
+    },
+    {
+     "etape": "sauvegarde de T[3]",
+     "T": "10 20 30 40 (d = 40)"
+    },
+    {
+     "etape": "T[3] ← T[2]",
+     "T": "10 20 30 30"
+    },
+    {
+     "etape": "T[2] ← T[1]",
+     "T": "10 20 20 30"
+    },
+    {
+     "etape": "T[1] ← T[0]",
+     "T": "10 10 20 30"
+    },
+    {
+     "etape": "T[0] ← d",
+     "T": "40 10 20 30"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "40"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "40 10 20 30"
+     ],
+     "points": 3
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "40",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "40 10 20 30",
+      "explanation": ""
+     }
+    ],
+    "Table de suivi complète": [
+     {
+      "etape": "départ",
+      "T": "10 20 30 40"
+     },
+     {
+      "etape": "sauvegarde de T[3]",
+      "T": "10 20 30 40 (d = 40)"
+     },
+     {
+      "etape": "T[3] ← T[2]",
+      "T": "10 20 30 30"
+     },
+     {
+      "etape": "T[2] ← T[1]",
+      "T": "10 20 20 30"
+     },
+     {
+      "etape": "T[1] ← T[0]",
+      "T": "10 10 20 30"
+     },
+     {
+      "etape": "T[0] ← d",
+      "T": "40 10 20 30"
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "On sauvegarde le dernier (d = 40), on décale les autres de droite à gauche pour ne rien écraser, puis on pose d en T[0]. Le décalage vers la gauche parcourrait de gauche à droite.",
+   "common_mistakes": [
+    "Décaler de gauche à droite (les valeurs sont écrasées).",
+    "Oublier de sauvegarder le dernier élément."
+   ]
+  },
+  "tags": [
+   "trace",
+   "c",
+   "decalage"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-015",
+  "title": "Parcours du tableau : somme des cases",
+  "module_id": "arrays",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "On exécute sur T = [12, 7, 45, 3, 28] (5 éléments, indices 0 à 4) :\ns = 0\nfor i in range(5):\n    s = s + T[i]\nprint(s)",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "T = [12, 7, 45, 3, 28]\ns = 0\nfor i in range(5):\n    s = s + T[i]\nprint(s)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut s après le tour i = 0 ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut s après le tour i = 2 ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut s après le tour i = 4 (affiché) ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Quelle borne faudrait-il écrire pour un tableau de n éléments ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "12"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "64"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "95"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "n - 1",
+      "n-1",
+      "de 0 a n-1",
+      "0 à n-1",
+      "range(n)"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "12",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "64",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "95",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "n - 1",
+       "n-1",
+       "de 0 a n-1",
+       "0 à n-1",
+       "range(n)"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "12 → 19 → 64 → 67 → 95. La borne supérieure du parcours est le dernier indice, n - 1 : range(n) fait exactement ce travail. Avec la convention 0, aucun élément n'est oublié.",
+   "common_mistakes": [
+    "Parcourir jusqu'à n (T[n] hors du tableau).",
+    "Commencer à 1 (T[0] oublié)."
+   ]
+  },
+  "tags": [
+   "trace",
+   "accumulateur"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-016",
+  "title": "Insertion avec décalage en C",
+  "module_id": "arrays",
+  "type": "trace",
+  "language": "c",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Ce programme insère la valeur 4 à la position 1 du tableau {1, 3, 5, 6} (5 cases réservées, 4 utilisées) :\nint T[5] = {1, 3, 5, 6, 0};\nint n = 4; int p = 1; int x = 4;\nfor (int i = n; i > p; i--) {\n    T[i] = T[i-1];\n}\nT[p] = x;\nn = n + 1;\nfor (int i = 0; i < n; i++) printf(\"%d \", T[i]);",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "int T[5] = {1, 3, 5, 6, 0};\nint n = 4; int p = 1; int x = 4;\nfor (int i = n; i > p; i--) {\n    T[i] = T[i-1];\n}\nT[p] = x;\nn = n + 1;\nfor (int i = 0; i < n; i++) printf(\"%d \", T[i]);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel est le contenu de T juste après le décalage (avant T[p] = x), cases utilisées séparées par des espaces ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle est la sortie exacte ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Pourquoi la boucle de décalage va-t-elle de droite à gauche ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "pour ne pas écraser les valeurs avant de les recopier"
+      },
+      {
+       "id": "B",
+       "text": "pour commencer par x"
+      },
+      {
+       "id": "C",
+       "text": "pour respecter l'ordre croissant"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Pourquoi mettre à jour n à la fin ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "le nombre d'éléments utilisés passe de 4 à 5"
+      },
+      {
+       "id": "B",
+       "text": "pour libérer de la mémoire"
+      },
+      {
+       "id": "C",
+       "text": "aucune raison"
+      }
+     ]
+    }
+   ],
+   "expected_table": [
+    {
+     "etape": "départ (n = 4)",
+     "T": "1 3 5 6 (—)"
+    },
+    {
+     "etape": "T[4] ← T[3]",
+     "T": "1 3 5 6 6"
+    },
+    {
+     "etape": "T[3] ← T[2]",
+     "T": "1 3 5 5 6"
+    },
+    {
+     "etape": "T[2] ← T[1]",
+     "T": "1 3 3 5 6"
+    },
+    {
+     "etape": "T[1] ← 4 (n = 5)",
+     "T": "1 4 3 5 6"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "1 3 3 5 6"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "1 4 3 5 6"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "1 3 3 5 6",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "1 4 3 5 6",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ],
+    "Table de suivi complète": [
+     {
+      "etape": "départ (n = 4)",
+      "T": "1 3 5 6 (—)"
+     },
+     {
+      "etape": "T[4] ← T[3]",
+      "T": "1 3 5 6 6"
+     },
+     {
+      "etape": "T[3] ← T[2]",
+      "T": "1 3 5 5 6"
+     },
+     {
+      "etape": "T[2] ← T[1]",
+      "T": "1 3 3 5 6"
+     },
+     {
+      "etape": "T[1] ← 4 (n = 5)",
+      "T": "1 4 3 5 6"
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Insérer en position p demande de décaler d'abord les éléments de p à n-1 vers la droite (de droite à gauche), puis de poser x en T[p], et enfin d'augmenter n. C'est le principe de l'insertion dans un tableau trié.",
+   "common_mistakes": [
+    "Décaler de gauche à droite (les valeurs sont perdues).",
+    "Oublier d'augmenter n (le dernier élément serait ignoré)."
+   ]
+  },
+  "tags": [
+   "trace",
+   "c",
+   "decalage",
+   "insertion"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-017",
+  "title": "IndexError dans le parcours",
+  "module_id": "arrays",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce code devrait afficher les éléments de T = [1, 2, 3] (course Bug 4) :\nT = [1, 2, 3]\nfor i in range(1, 4):\n    print(T[i])",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "T = [1, 2, 3]\nfor i in range(1, 4):\n    print(T[i])",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel indice provoque le plantage ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "De quel type est l'erreur ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "exécution : IndexError, l'indice 3 dépasse le tableau"
+      },
+      {
+       "id": "B",
+       "text": "syntaxe"
+      },
+      {
+       "id": "C",
+       "text": "logique silencieuse"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction du range ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "range(3) (ou range(len(T)))"
+      },
+      {
+       "id": "B",
+       "text": "range(1, 3)"
+      },
+      {
+       "id": "C",
+       "text": "range(4)"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Qu'affiche le programme corrigé (séparé par des espaces) ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "3"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "1 2 3"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "Indices valides 0 à 2 pour 3 éléments.",
+    "Affichage 1 2 3."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "3",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "1 2 3",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "T = [1, 2, 3]\nfor i in range(3):\n    print(T[i])",
+   "explanation": "range(1, 4) produit 1, 2, 3 : l'indice 3 n'existe pas pour un tableau de 3 éléments → IndexError. Le bon parcours est range(len(T)).",
+   "common_mistakes": [
+    "Écrire range(len(T) + 1).",
+    "Commencer à 1 et oublier T[0]."
+   ]
+  },
+  "tags": [
+   "debug",
+   "indices"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-018",
+  "title": "Accumulateur initialisé à 1",
+  "module_id": "arrays",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "La fonction somme devrait renvoyer la somme des éléments (course G3) :\ndef somme(T):\n    s = 1\n    for x in T:\n        s += x\n    return s\nprint(somme([1, 2, 3]))",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "def somme(T):\n    s = 1\n    for x in T:\n        s += x\n    return s\nprint(somme([1, 2, 3]))",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qu'affiche le programme ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle est l'erreur ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "l'accumulateur démarre à 1 au lieu de 0"
+      },
+      {
+       "id": "B",
+       "text": "la boucle oublie un élément"
+      },
+      {
+       "id": "C",
+       "text": "return est mal placé"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Que renvoie somme([]) avec le code fautif ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Qu'affiche le code corrigé pour somme([]) ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "7"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "1"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "0"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "Accumulateur initialisé à 0.",
+    "somme([1, 2, 3]) renvoie 6 et somme([]) renvoie 0."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "7",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "1",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "0",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "def somme(T):\n    s = 0\n    for x in T:\n        s += x\n    return s\nprint(somme([1, 2, 3]))",
+   "explanation": "L'élément neutre de l'addition est 0 : démarrer à 1 ajoute 1 parasite (7 au lieu de 6). Avec une liste vide, la boucle ne tourne pas : le résultat reste la valeur initiale.",
+   "common_mistakes": [
+    "Initialiser à 1 par confusion avec le produit.",
+    "Placer l'initialisation dans la boucle."
+   ]
+  },
+  "tags": [
+   "debug",
+   "accumulateur"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-019",
+  "title": "Modifier la liste pendant le parcours",
+  "module_id": "arrays",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce code veut vider la liste en retirant chaque élément après l'avoir parcouru :\nT = [1, 2, 3, 4]\nfor x in T:\n    T.remove(x)\nprint(T)",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "T = [1, 2, 3, 4]\nfor x in T:\n    T.remove(x)\nprint(T)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qu'affiche le programme ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "Pourquoi certains éléments restent-ils ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "retirer un élément décale les suivants : le for saute alors des valeurs"
+      },
+      {
+       "id": "B",
+       "text": "remove ne marche pas"
+      },
+      {
+       "id": "C",
+       "text": "la liste est trop petite"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction conserve la logique (tout retirer) ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "parcourir une copie : for x in list(T): T.remove(x)"
+      },
+      {
+       "id": "B",
+       "text": "supprimer le print"
+      },
+      {
+       "id": "C",
+       "text": "remplacer remove par append"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "[2, 4]",
+      "[2,4]"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Copie du parcours (list(T) ou T[:]).",
+    "Liste vide affichée."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": [
+       "[2, 4]",
+       "[2,4]"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "T = [1, 2, 3, 4]\nfor x in list(T):\n    T.remove(x)\nprint(T)",
+   "explanation": "Le for garde un compteur interne : après remove, la liste raccourcit et le compteur saute des éléments (1, 3 sont retirés, 2, 4 restent). Règle : ne jamais modifier une structure pendant qu'on la parcourt directement ; parcourir une copie ou construire une nouvelle liste.",
+   "common_mistakes": [
+    "Croire que le for « retente » les éléments sautés.",
+    "Modifier pendant le parcours sans copie."
+   ]
+  },
+  "tags": [
+   "debug",
+   "parcours"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-020",
+  "title": "Accumulateur non initialisé (C)",
+  "module_id": "arrays",
+  "type": "debug",
+  "language": "c",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce programme devrait afficher la somme des éléments du tableau :\nint T[3] = {1, 2, 3};\nint s;\nfor (int i = 0; i < 3; i++) {\n    s = s + T[i];\n}\nprintf(\"%d\", s);",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "int T[3] = {1, 2, 3};\nint s;\nfor (int i = 0; i < 3; i++) {\n    s = s + T[i];\n}\nprintf(\"%d\", s);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel est le problème ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "s n'est pas initialisée : elle contient une valeur indéterminée avant la boucle"
+      },
+      {
+       "id": "B",
+       "text": "la boucle est fausse"
+      },
+      {
+       "id": "C",
+       "text": "le tableau est vide"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "De quel type est l'erreur ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "logique (le compilateur peut ne rien dire, le résultat est faux)"
+      },
+      {
+       "id": "B",
+       "text": "syntaxe"
+      },
+      {
+       "id": "C",
+       "text": "exécution garantie"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "déclarer int s = 0;"
+      },
+      {
+       "id": "B",
+       "text": "déclarer int s = 1;"
+      },
+      {
+       "id": "C",
+       "text": "retirer la boucle"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Que vaut la somme après correction ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "6"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "s initialisée à 0.",
+    "Sortie 6."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "6",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "int T[3] = {1, 2, 3};\nint s = 0;\nfor (int i = 0; i < 3; i++) {\n    s = s + T[i];\n}\nprintf(\"%d\", s);",
+   "explanation": "En C, une variable locale non initialisée contient n'importe quoi : l'accumulation part de cette valeur aléatoire. Toujours initialiser un accumulateur (0 pour une somme).",
+   "common_mistakes": [
+    "Initialiser à 1.",
+    "Croire que C initialise à 0 automatiquement."
+   ]
+  },
+  "tags": [
+   "debug",
+   "c",
+   "accumulateur"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-021",
+  "title": "scanf sans adresse dans la boucle",
+  "module_id": "arrays",
+  "type": "debug",
+  "language": "c",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce programme doit remplir un tableau de 3 entiers saisis par l'utilisateur puis les afficher :\nint T[3];\nfor (int i = 0; i < 3; i++) {\n    scanf(\"%d\", T[i]);\n}\nprintf(\"%d %d %d\", T[0], T[1], T[2]);",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "int T[3];\nfor (int i = 0; i < 3; i++) {\n    scanf(\"%d\", T[i]);\n}\nprintf(\"%d %d %d\", T[0], T[1], T[2]);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Combien d'erreurs le code contient-il ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "De quel type est-elle ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "exécution : scanf écrit à une adresse, il manque &"
+      },
+      {
+       "id": "B",
+       "text": "syntaxe : %d n'existe pas"
+      },
+      {
+       "id": "C",
+       "text": "logique : le tableau est trop petit"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "scanf(\"%d\", &T[i]);"
+      },
+      {
+       "id": "B",
+       "text": "scanf(\"%d\", *T[i]);"
+      },
+      {
+       "id": "C",
+       "text": "printf(\"%d\", &T[i]);"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "1"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "& présent devant T[i].",
+    "Saisies 10, 20, 30 → affichage 10 20 30."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "1",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "int T[3];\nfor (int i = 0; i < 3; i++) {\n    scanf(\"%d\", &T[i]);\n}\nprintf(\"%d %d %d\", T[0], T[1], T[2]);",
+   "explanation": "scanf doit recevoir l'adresse de la case (&T[i]) pour y ranger la valeur. Sans &, le programme écrit à une adresse quelconque et plante à la première saisie.",
+   "common_mistakes": [
+    "Oublier & une fois sur trois seulement.",
+    "Confondre lecture (scanf) et affichage (printf)."
+   ]
+  },
+  "tags": [
+   "debug",
+   "c",
+   "scanf"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-022",
+  "title": "Inversion : chaque paire échangée deux fois",
+  "module_id": "arrays",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce code veut inverser T = [1, 2, 3, 4, 5] mais il est fautif :\nn = 5\nT = [1, 2, 3, 4, 5]\nfor i in range(n):\n    j = n - 1 - i\n    T[i], T[j] = T[j], T[i]\nprint(T)",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "n = 5\nT = [1, 2, 3, 4, 5]\nfor i in range(n):\n    j = n - 1 - i\n    T[i], T[j] = T[j], T[i]\nprint(T)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qu'affiche le programme ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle est l'erreur ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "la boucle va jusqu'à n-1 : chaque paire est échangée deux fois, ce qui annule l'inversion"
+      },
+      {
+       "id": "B",
+       "text": "le calcul de j est faux"
+      },
+      {
+       "id": "C",
+       "text": "l'échange ne fonctionne pas en Python"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "remplacer range(n) par range(n // 2)"
+      },
+      {
+       "id": "B",
+       "text": "remplacer range(n) par range(n // 2 + 1)"
+      },
+      {
+       "id": "C",
+       "text": "supprimer la ligne j = n - 1 - i"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "1 2 3 4 5"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Parcours limité à n // 2.",
+    "Liste finale 5 4 3 2 1."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "1 2 3 4 5",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "n = 5\nT = [1, 2, 3, 4, 5]\nfor i in range(n // 2):\n    j = n - 1 - i\n    T[i], T[j] = T[j], T[i]\nprint(T)",
+   "explanation": "Aller au-delà de la moitié re-échange les paires déjà traitées : (0,4) échangé à i=0 puis encore à i=4. Le tableau revient à son ordre initial. On s'arrête à n // 2 ; la case centrale ne bouge pas.",
+   "common_mistakes": [
+    "Corriger avec n // 2 + 1 (échange double au milieu).",
+    "Changer le calcul de j."
+   ]
+  },
+  "tags": [
+   "debug",
+   "inversion"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-023",
+  "title": "Taille de tableau et saisie non contrôlée",
+  "module_id": "arrays",
+  "type": "debug",
+  "language": "c",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce programme lit n notes dans un tableau de 5 cases :\nint n;\nscanf(\"%d\", &n);\nint notes[5];\nfor (int i = 0; i < n; i++) {\n    scanf(\"%lf\", &notes[i]);\n}\nfor (int i = 0; i < n; i++) printf(\"%d \", notes[i]);",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "int n;\nscanf(\"%d\", &n);\nint notes[5];\nfor (int i = 0; i < n; i++) {\n    scanf(\"%lf\", &notes[i]);\n}\nfor (int i = 0; i < n; i++) printf(\"%d \", notes[i]);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel problème si l'utilisateur tape n = 8 ?",
+     "kind": "choice",
+     "points": 4,
+     "options": [
+      {
+       "id": "A",
+       "text": "dépassement : le tableau n'a que 5 cases (comportement indéfini)"
+      },
+      {
+       "id": "B",
+       "text": "rien, le tableau grandit tout seul"
+      },
+      {
+       "id": "C",
+       "text": "erreur de syntaxe"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Quel problème de format le scanf présente-t-il ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "%lf lit un double alors que notes est un tableau d'int : il faut %d"
+      },
+      {
+       "id": "B",
+       "text": "%lf n'existe pas"
+      },
+      {
+       "id": "C",
+       "text": "aucun problème"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle protection minimale ajouter ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "refuser ou borner n : if (n > 5) n = 5; (ou utiliser une taille maximale)"
+      },
+      {
+       "id": "B",
+       "text": "augmenter printf"
+      },
+      {
+       "id": "C",
+       "text": "retirer la boucle"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Taille contrôlée avant la boucle.",
+    "Format %d cohérent avec le tableau d'int."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "int n;\nscanf(\"%d\", &n);\nif (n > 5) n = 5;\nint notes[5];\nfor (int i = 0; i < n; i++) {\n    scanf(\"%d\", &notes[i]);\n}\nfor (int i = 0; i < n; i++) printf(\"%d \", notes[i]);",
+   "explanation": "Un tableau C a une taille fixe : la boucle de saisie doit rester dans les bornes (0 à 4). Le format de scanf doit correspondre au type : %d pour un int, %lf pour un double.",
+   "common_mistakes": [
+    "Croire qu'un tableau C s'agrandit automatiquement.",
+    "Utiliser %lf avec un tableau d'int."
+   ]
+  },
+  "tags": [
+   "debug",
+   "c",
+   "bornes"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-024",
+  "title": "Deux fautes dans l'inversion d'un tableau (C)",
+  "module_id": "arrays",
+  "type": "debug",
+  "language": "c",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce programme doit inverser T = {1, 2, 3, 4, 5} et afficher « 5 4 3 2 1 ». Version fautive :\nint T[5] = {1, 2, 3, 4, 5};\nint n = 5;\nfor (int i = 0; i < n; i++) {\n    int j = n - i;\n    int t = T[i]; T[i] = T[j]; T[j] = t;\n}\nfor (int i = 0; i < n; i++) printf(\"%d \", T[i]);",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "int T[5] = {1, 2, 3, 4, 5};\nint n = 5;\nfor (int i = 0; i < n; i++) {\n    int j = n - i;\n    int t = T[i]; T[i] = T[j]; T[j] = t;\n}\nfor (int i = 0; i < n; i++) printf(\"%d \", T[i]);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Combien de fautes le code contient-il ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle est la première faute ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "j = n - i donne T[5] au premier tour : hors du tableau (il faut n - 1 - i)"
+      },
+      {
+       "id": "B",
+       "text": "l'échange utilise une variable t"
+      },
+      {
+       "id": "C",
+       "text": "la boucle commence à 0"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle est la deuxième faute ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "la boucle va jusqu'à n-1 : chaque paire serait échangée deux fois (il faut s'arrêter à la moitié)"
+      },
+      {
+       "id": "B",
+       "text": "la boucle commence à 1"
+      },
+      {
+       "id": "C",
+       "text": "il manque une accolade"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Quelle expression donne le symétrique de la case i ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "Combien de tours doit faire la boucle ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "2"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "n - 1 - i",
+      "n-1-i"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "2"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "j = n - 1 - i.",
+    "Boucle limitée à n / 2.",
+    "Affichage 5 4 3 2 1."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "2",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "n - 1 - i",
+       "n-1-i"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": "2",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "int T[5] = {1, 2, 3, 4, 5};\nint n = 5;\nfor (int i = 0; i < n / 2; i++) {\n    int j = n - 1 - i;\n    int t = T[i]; T[i] = T[j]; T[j] = t;\n}\nfor (int i = 0; i < n; i++) printf(\"%d \", T[i]);",
+   "explanation": "Le symétrique de la case i est la case n - 1 - i (la case n - i n'existe pas pour n = 5 : indices 0 à 4). Aller jusqu'à n - 1 double chaque échange : le tableau revient à son état initial. Pour n = 5, deux tours suffisent (i = 0 et 1).",
+   "common_mistakes": [
+    "Oublier le -1 dans le calcul de j.",
+    "Oublier de limiter la boucle à la moitié."
+   ]
+  },
+  "tags": [
+   "debug",
+   "c",
+   "inversion"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-025",
+  "title": "Compléter la fonction moyenne",
+  "module_id": "arrays",
+  "type": "code_completion",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les deux trous (structure F1 du cours). moyenne([10, 12, 14]) doit renvoyer 12.0.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "def moyenne(T):\n    s = ____\n    for x in T:\n        s += x\n    return ____",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "valeur initiale de l'accumulateur",
+     "accepted": [
+      "0",
+      "0.0"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "hint": "expression retournée : somme divisée par le nombre d'éléments",
+     "accepted": [
+      "s / len(T)",
+      "s/len(T)",
+      "s / len(T) "
+     ],
+     "points": 5
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "0",
+      "0.0"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "s / len(T)",
+      "s/len(T)",
+      "s / len(T) "
+     ],
+     "points": 5
+    }
+   ],
+   "criteria": [
+    "moyenne([10, 12, 14]) renvoie 12.0."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "def moyenne(T):\n    s = 0\n    for x in T:\n        s += x\n    return s / len(T)",
+   "explanation": "On accumule la somme dans s (départ 0), puis on divise par len(T). La division / renvoie un réel : la moyenne est 12.0.",
+   "common_mistakes": [
+    "Diviser par une constante (3) au lieu de len(T).",
+    "Initialiser s à 1."
+   ]
+  },
+  "tags": [
+   "completion",
+   "moyenne"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-026",
+  "title": "Compléter compter_pairs",
+  "module_id": "arrays",
+  "type": "code_completion",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les deux trous (structure F2 du cours). compter_pairs([3, 4, 5, 6, 7]) doit renvoyer 2.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "def compter_pairs(T):\n    c = ____\n    for x in T:\n        if ____:\n            c += 1\n    return c",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "valeur initiale du compteur",
+     "accepted": [
+      "0"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "hint": "condition : x est pair",
+     "accepted": [
+      "x % 2 == 0",
+      "x%2==0"
+     ],
+     "points": 5
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "0"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "x % 2 == 0",
+      "x%2==0"
+     ],
+     "points": 5
+    }
+   ],
+   "criteria": [
+    "compter_pairs([3, 4, 5, 6, 7]) renvoie 2 (4 et 6)."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "def compter_pairs(T):\n    c = 0\n    for x in T:\n        if x % 2 == 0:\n            c += 1\n    return c",
+   "explanation": "Un compteur démarre à 0 et s'incrémente sous condition. Le test de parité est x % 2 == 0. Ici 4 et 6 sont pairs.",
+   "common_mistakes": [
+    "Écrire x % 2 == 1 (compte les impairs).",
+    "Initialiser c à 1."
+   ]
+  },
+  "tags": [
+   "completion",
+   "compteur"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-027",
+  "title": "Compléter la ligne d'inversion",
+  "module_id": "arrays",
+  "type": "code_completion",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter l'unique trou : le symétrique de la case i dans un tableau de taille n.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "n = 5\nT = [1, 2, 3, 4, 5]\nfor i in range(n // 2):\n    j = ____\n    T[i], T[j] = T[j], T[i]\nprint(T)",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "symétrique de la case i",
+     "accepted": [
+      "n - 1 - i",
+      "n-1-i",
+      "len(T) - 1 - i"
+     ],
+     "points": 10
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "n - 1 - i",
+      "n-1-i",
+      "len(T) - 1 - i"
+     ],
+     "points": 10
+    }
+   ],
+   "criteria": [
+    "Sortie : [5, 4, 3, 2, 1]."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = 5\nT = [1, 2, 3, 4, 5]\nfor i in range(n // 2):\n    j = n - 1 - i\n    T[i], T[j] = T[j], T[i]\nprint(T)",
+   "explanation": "Dans un tableau de taille n, la case symétrique de i est n - 1 - i : pour n = 5, i = 0 ↔ 4, i = 1 ↔ 3, et la case centrale i = 2 reste en place.",
+   "common_mistakes": [
+    "Écrire n - i (hors du tableau).",
+    "Écrire n // 2 - i."
+   ]
+  },
+  "tags": [
+   "completion",
+   "inversion"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-028",
+  "title": "Compléter le minimum en C",
+  "module_id": "arrays",
+  "type": "code_completion",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les deux trous (structure F4 du cours). Pour T = {23, 8, 41, 15, 6} et n = 5, mini doit valoir 6.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "int T[5] = {23, 8, 41, 15, 6};\nint n = 5;\nint mini = ____;\nfor (int i = 1; i < n; i++) {\n    if (T[i] ____ mini)\n        mini = T[i];\n}\nprintf(\"%d\", mini);",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "valeur de départ : première case du tableau",
+     "accepted": [
+      "T[0]"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "hint": "opérateur de comparaison",
+     "accepted": [
+      "<",
+      "< "
+     ],
+     "points": 5
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "T[0]"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "<",
+      "< "
+     ],
+     "points": 5
+    }
+   ],
+   "criteria": [
+    "mini = 6 pour {23, 8, 41, 15, 6}."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "int T[5] = {23, 8, 41, 15, 6};\nint n = 5;\nint mini = T[0];\nfor (int i = 1; i < n; i++) {\n    if (T[i] < mini)\n        mini = T[i];\n}\nprintf(\"%d\", mini);",
+   "explanation": "Le candidat initial est la première case (T[0]) : la boucle peut alors démarrer à i = 1 sans comparer T[0] à lui-même. On garde l'élément strictement plus petit que le minimum courant.",
+   "common_mistakes": [
+    "Initialiser mini à 0 (faux si toutes les valeurs sont positives et > 0... ici 6, mais la logique est fausse pour des négatifs).",
+    "Comparer avec > (donne le maximum)."
+   ]
+  },
+  "tags": [
+   "completion",
+   "c",
+   "minimum"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-029",
+  "title": "Afficher les éléments d'indice pair",
+  "module_id": "arrays",
+  "type": "code_completion",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter l'unique trou pour afficher les éléments aux indices 0, 2, 4 du tableau.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "int T[5] = {10, 21, 32, 43, 54};\nfor (int i = 0; i < 5; i ____ 2) {\n    printf(\"%d \", T[i]);\n}",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "façon de faire avancer i de 2 en 2",
+     "accepted": [
+      "+= 2",
+      "+=2"
+     ],
+     "points": 10
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "+= 2",
+      "+=2"
+     ],
+     "points": 10
+    }
+   ],
+   "criteria": [
+    "Sortie : 10 32 54."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "int T[5] = {10, 21, 32, 43, 54};\nfor (int i = 0; i < 5; i += 2) {\n    printf(\"%d \", T[i]);\n}",
+   "explanation": "Le pas de la boucle for fait avancer i de 2 en 2 : seuls les indices pairs sont visités. On peut aussi tester if (i % 2 == 0) à l'intérieur d'un pas de 1.",
+   "common_mistakes": [
+    "Écrire i + 2 (ne modifie pas i : boucle infinie).",
+    "Partir de i = 1 (indice impair)."
+   ]
+  },
+  "tags": [
+   "completion",
+   "c",
+   "parcours"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-030",
+  "title": "Remplissage et somme en pseudo-code",
+  "module_id": "arrays",
+  "type": "code_completion",
+  "language": "algorithmique",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les quatre trous de l'algorithme : lire N valeurs dans T puis afficher leur somme.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "Algorithme SommeTableau\nconstante N = 5\nvar T[0..N-1] : entier\nvar i, s : ____\ndébut\n  s ← ____\n  pour i ← 0 à ____ faire\n    Lire(T[i])\n    s ← s + ____\n  fin pour\n  Écrire(s)\nfin",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "type des variables i et s",
+     "accepted": [
+      "entier"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b2",
+     "hint": "valeur initiale de l'accumulateur",
+     "accepted": [
+      "0"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "hint": "dernier indice visité (convention 0)",
+     "accepted": [
+      "N - 1",
+      "N-1"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b4",
+     "hint": "élément ajouté à la somme",
+     "accepted": [
+      "T[i]"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "entier"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "0"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "accepted": [
+      "N - 1",
+      "N-1"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b4",
+     "accepted": [
+      "T[i]"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "Quatre trous corrects ; pour les valeurs 4, 1, 8, 2, 6 la somme affichée est 21."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "Algorithme SommeTableau\nconstante N = 5\nvar T[0..N-1] : entier\nvar i, s : entier\ndébut\n  s ← 0\n  pour i ← 0 à N - 1 faire\n    Lire(T[i])\n    s ← s + T[i]\n  fin pour\n  Écrire(s)\nfin",
+   "explanation": "Structure complète : déclarations, initialisation de l'accumulateur, parcours des indices 0 à N-1 avec lecture et accumulation, affichage du résultat.",
+   "common_mistakes": [
+    "Parcourir jusqu'à N (T[N] n'existe pas).",
+    "Oublier s ← 0 (valeur indéterminée)."
+   ]
+  },
+  "tags": [
+   "completion",
+   "pseudo-code",
+   "accumulateur"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-031",
+  "title": "Somme et moyenne d'une série de mesures",
+  "module_id": "arrays",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Lire n puis n entiers (hauteurs de plants de maïs en cm). Afficher leur somme et leur moyenne avec 2 décimales.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : n (entier ≥ 1), puis n lignes : les entiers.",
+   "output_format": "2 lignes : « Somme : <s> » puis « Moyenne : <m> » avec m à 2 décimales."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "3\n10\n12\n14\n",
+     "expected_output": "Somme : 36\nMoyenne : 12.00"
+    },
+    {
+     "input": "2\n7\n3\n",
+     "expected_output": "Somme : 10\nMoyenne : 5.00"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "1\n5\n",
+     "expected_output": "Somme : 5\nMoyenne : 5.00"
+    },
+    {
+     "input": "4\n2\n2\n3\n1\n",
+     "expected_output": "Somme : 8\nMoyenne : 2.00"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\ns = 0\nfor i in range(n):\n    s += int(input())\nprint(f\"Somme : {s}\")\nprint(f\"Moyenne : {s / n:.2f}\")",
+   "explanation": "Accumulateur pour la somme, division par n pour la moyenne. Le format :.2f affiche deux décimales.",
+   "common_mistakes": [
+    "Diviser par len(input) au lieu de n.",
+    "Oublier la conversion int(input())."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "contexte-camerounais"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-032",
+  "title": "Maximum et minimum d'une série de prix",
+  "module_id": "arrays",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Lire n puis n entiers (prix en FCFA relevés sur un marché). Afficher le maximum et le minimum.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : n (entier ≥ 1), puis n lignes : les entiers.",
+   "output_format": "2 lignes : « Maximum : <max> » puis « Minimum : <min> »."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "5\n23\n8\n41\n15\n6\n",
+     "expected_output": "Maximum : 41\nMinimum : 6"
+    },
+    {
+     "input": "3\n7\n7\n7\n",
+     "expected_output": "Maximum : 7\nMinimum : 7"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "1\n42\n",
+     "expected_output": "Maximum : 42\nMinimum : 42"
+    },
+    {
+     "input": "4\n-5\n-1\n-9\n-3\n",
+     "expected_output": "Maximum : -1\nMinimum : -9"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\nmaxi = int(input())\nmini = maxi\nfor i in range(n - 1):\n    v = int(input())\n    if v > maxi:\n        maxi = v\n    if v < mini:\n        mini = v\nprint(f\"Maximum : {maxi}\")\nprint(f\"Minimum : {mini}\")",
+   "explanation": "Le candidat initial est la première valeur lue (pas 0, sinon un prix négatif ou des valeurs toutes supérieures à 0 cassent le minimum). On met ensuite à jour avec les comparaisons v > maxi et v < mini.",
+   "common_mistakes": [
+    "Initialiser le minimum à 0.",
+    "Oublier une des deux comparaisons."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "contexte-camerounais"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-033",
+  "title": "Afficher la file en ordre inverse",
+  "module_id": "arrays",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Lire n puis n entiers (numéros de clients servis) et les afficher dans l'ordre inverse de la saisie, séparés par des espaces.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : n (entier ≥ 0), puis n lignes : les entiers.",
+   "output_format": "1 ligne : les valeurs séparées par des espaces, dans l'ordre inverse."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "5\n1\n2\n3\n4\n5\n",
+     "expected_output": "5 4 3 2 1"
+    },
+    {
+     "input": "3\n10\n20\n30\n",
+     "expected_output": "30 20 10"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "1\n42\n",
+     "expected_output": "42"
+    },
+    {
+     "input": "0\n",
+     "expected_output": ""
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\nT = []\nfor i in range(n):\n    T.append(int(input()))\nfor i in range(n - 1, -1, -1):\n    print(T[i], end=\" \")\nprint()",
+   "explanation": "Deux façons : parcourir les indices de n-1 à 0 (range(n-1, -1, -1)), ou inverser la liste par échanges symétriques. La case n-1 est la dernière saisie.",
+   "common_mistakes": [
+    "range(n, -1, -1) qui sort du tableau (T[n] n'existe pas).",
+    "Oublier end=\" \" (une valeur par ligne)."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "parcours-inverse"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-034",
+  "title": "Permutation circulaire d'un cran",
+  "module_id": "arrays",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Lire n puis n entiers et afficher le tableau après une permutation circulaire d'un cran vers la droite : le dernier élément devient le premier (TD n°1, exercice 27, question 4).",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : n (entier ≥ 0), puis n lignes : les entiers.",
+   "output_format": "1 ligne : les valeurs après rotation, séparées par des espaces."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "4\n10\n20\n30\n40\n",
+     "expected_output": "40 10 20 30"
+    },
+    {
+     "input": "5\n1\n2\n3\n4\n5\n",
+     "expected_output": "5 1 2 3 4"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "1\n7\n",
+     "expected_output": "7"
+    },
+    {
+     "input": "0\n",
+     "expected_output": ""
+    },
+    {
+     "input": "3\n9\n8\n7\n",
+     "expected_output": "7 9 8"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\nT = []\nfor i in range(n):\n    T.append(int(input()))\nif n > 0:\n    d = T[-1]\n    for i in range(n - 1, 0, -1):\n        T[i] = T[i - 1]\n    T[0] = d\nfor i in range(n):\n    print(T[i], end=\" \")\nprint()",
+   "explanation": "On sauvegarde le dernier élément (T[-1]), on décale tous les autres d'un cran vers la droite (de droite à gauche pour ne rien écraser), puis on pose la sauvegarde en T[0]. Pour une seule valeur, la rotation la laisse en place.",
+   "common_mistakes": [
+    "Décaler de gauche à droite (écrasement des valeurs).",
+    "Oublier le cas n = 0 ou n = 1."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "decalage",
+   "td1"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-035",
+  "title": "Remplir puis chercher le maximum",
+  "module_id": "arrays",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Remettre dans l'ordre les étapes de l'algorithme : remplir un tableau de N valeurs puis afficher son maximum.",
+  "instructions": [
+   "Remettre les étapes dans l'ordre logique de l'algorithme.",
+   "Aucun intrus : toutes les étapes sont utilisées."
+  ],
+  "content": {
+   "steps": [
+    {
+     "id": "A",
+     "text": "pour i ← 0 à N-1 faire Lire(T[i]) fin pour"
+    },
+    {
+     "id": "B",
+     "text": "max ← T[0]"
+    },
+    {
+     "id": "C",
+     "text": "pour i ← 1 à N-1 faire"
+    },
+    {
+     "id": "D",
+     "text": "si T[i] > max alors max ← T[i] fin si"
+    },
+    {
+     "id": "E",
+     "text": "fin pour"
+    },
+    {
+     "id": "F",
+     "text": "Écrire(max)"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "order_match",
+   "correct_answer": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "sub_answers": [
+    {
+     "id": "order",
+     "accepted": [
+      "A>B>C>D>E>F"
+     ],
+     "points": 10
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Ordre correct": "A → B → C → D → E → F",
+    "Corrigé": null,
+    "Intrus à écarter": null
+   },
+   "code": null,
+   "explanation": "On remplit d'abord, on initialise le maximum à la première case (T[0]), puis on parcourt de 1 à N-1 en gardant le plus grand rencontré, et enfin on affiche.",
+   "common_mistakes": [
+    "Initialiser max à 0.",
+    "Démarrer le deuxième parcours à 0 (inutile mais sans conséquence ici)."
+   ]
+  },
+  "tags": [
+   "construction",
+   "maximum",
+   "pseudo-code"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-036",
+  "title": "Compter les valeurs d'un intervalle",
+  "module_id": "arrays",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Concevoir l'algorithme qui lit N valeurs et compte celles qui appartiennent à l'intervalle [a, b] (par exemple les températures comprises entre 10 et 20 degrés).",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Avec quelle valeur initialiser le compteur c ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle condition teste l'appartenance à [a, b] ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Pour l'intervalle [10, 20] et T = [5, 12, 18, 25, 10], que vaut le compteur ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Quelle boucle convient (nombre de valeurs connu) ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "pour"
+      },
+      {
+       "id": "B",
+       "text": "tant que"
+      },
+      {
+       "id": "C",
+       "text": "aucune boucle"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "0"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "a <= T[i] et T[i] <= b",
+      "a ≤ T[i] et T[i] ≤ b",
+      "T[i] >= a et T[i] <= b",
+      "T[i] >= a and T[i] <= b"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "3"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": [
+       "0"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": [
+       "a <= T[i] et T[i] <= b",
+       "a ≤ T[i] et T[i] ≤ b",
+       "T[i] >= a et T[i] <= b",
+       "T[i] >= a and T[i] <= b"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "3"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Modèle compteur : c ← 0 ; pour i de 0 à N-1 : si a ≤ T[i] et T[i] ≤ b alors c ← c + 1. Pour [10, 20] et [5, 12, 18, 25, 10] : 12, 18 et 10 comptent → 3.",
+   "common_mistakes": [
+    "Oublier une des deux bornes du test.",
+    "Incrémenter hors du si."
+   ]
+  },
+  "tags": [
+   "construction",
+   "compteur"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-037",
+  "title": "Concevoir l'inversion d'un tableau",
+  "module_id": "arrays",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Concevoir l'algorithme qui inverse un tableau T de n éléments sans tableau auxiliaire.",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Jusqu'à quel indice faut-il parcourir ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle est la case symétrique de i ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Que se passerait-il en parcourant jusqu'à n - 1 ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "chaque paire serait échangée deux fois : le tableau reprendrait son ordre initial"
+      },
+      {
+       "id": "B",
+       "text": "le tableau serait correctement inversé"
+      },
+      {
+       "id": "C",
+       "text": "une erreur de syntaxe"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Que devient la case centrale pour n impair ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "n div 2 - 1",
+      "n div 2",
+      "jusqu'a n div 2",
+      "la moitié",
+      "moitie"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "n - 1 - i",
+      "n-1-i"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "elle ne bouge pas",
+      "elle reste en place",
+      "rien",
+      "aucun echange"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": [
+       "n div 2 - 1",
+       "n div 2",
+       "jusqu'a n div 2",
+       "la moitié",
+       "moitie"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": [
+       "n - 1 - i",
+       "n-1-i"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "elle ne bouge pas",
+       "elle reste en place",
+       "rien",
+       "aucun echange"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Pour i de 0 à n div 2 - 1 : échanger T[i] et T[n-1-i]. Pour n = 5, deux échanges suffisent (i = 0 et 1) et T[2] reste en place. Dépasser la moitié re-échange les paires déjà inversées.",
+   "common_mistakes": [
+    "Aller jusqu'à n-1.",
+    "Utiliser un deuxième tableau (accepté mais moins efficace)."
+   ]
+  },
+  "tags": [
+   "construction",
+   "inversion"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-038",
+  "title": "Supprimer l'élément en position p",
+  "module_id": "arrays",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Concevoir l'algorithme qui supprime l'élément en position p d'un tableau T de n éléments en tassant les suivants.",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Dans quel sens se fait le tassement ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle boucle effectue le tassement ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "pour i de p à n-2 faire T[i] ← T[i+1]"
+      },
+      {
+       "id": "B",
+       "text": "pour i de n-1 à p faire T[i] ← T[i-1]"
+      },
+      {
+       "id": "C",
+       "text": "pour i de 0 à n-1 faire T[i] ← T[i+1]"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Comment mettre à jour le nombre d'éléments ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Pour T = [10, 20, 30, 40] et p = 1, quel est le tableau final ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "vers la gauche",
+      "gauche"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "n ← n - 1",
+      "n←n-1",
+      "n - 1",
+      "n-1"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "10 30 40",
+      "10,30,40"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": [
+       "vers la gauche",
+       "gauche"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "n ← n - 1",
+       "n←n-1",
+       "n - 1",
+       "n-1"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "10 30 40",
+       "10,30,40"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Supprimer en p : décaler chaque élément de p+1 à n-1 d'un cran vers la gauche (T[i] ← T[i+1]), puis n ← n - 1. Pour [10, 20, 30, 40] et p = 1 : [10, 30, 40] avec n = 3. Le dernier élément est dupliqué à l'affichage si n n'est pas mis à jour.",
+   "common_mistakes": [
+    "Décaler vers la droite (insertion, pas suppression).",
+    "Oublier de diminuer n."
+   ]
+  },
+  "tags": [
+   "construction",
+   "suppression",
+   "decalage"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-039",
+  "title": "Remplissage avec contrôle de saisie",
+  "module_id": "arrays",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Concevoir le remplissage d'un tableau T de N valeurs toutes positives (≥ 0) : toute saisie négative doit être refusée et redemandée.",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quelle structure contrôle chaque saisie ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "un tant que interne : tant que v < 0 faire Lire(v)"
+      },
+      {
+       "id": "B",
+       "text": "un pour"
+      },
+      {
+       "id": "C",
+       "text": "aucun contrôle"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Quel test garde la boucle interne active ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Combien de lectures au minimum par case ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Combien de lectures si l'utilisateur se trompe deux fois ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "v < 0",
+      "v<0",
+      "v ≤ -1"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "1",
+      "une"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "3",
+      "trois"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": [
+       "v < 0",
+       "v<0",
+       "v ≤ -1"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "1",
+       "une"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "3",
+       "trois"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Modèle : pour i ← 0 à N-1 faire Lire(v) ; tant que v < 0 faire Lire(v) fin tant que ; T[i] ← v. Chaque case reçoit une valeur valide : au moins 1 lecture, 1 de plus par refus.",
+   "common_mistakes": [
+    "Boucler tant que v >= 0 (condition inversée).",
+    "Ranger v dans T avant le contrôle."
+   ]
+  },
+  "tags": [
+   "construction",
+   "saisie-controlee"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-ARR-040",
+  "title": "Sommer deux tableaux case à case",
+  "module_id": "arrays",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Concevoir l'algorithme qui calcule le tableau C = A + B (somme case à case) pour deux tableaux de n éléments.",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quelle condition préalable les deux tableaux doivent-ils vérifier ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "avoir le même nombre d'éléments"
+      },
+      {
+       "id": "B",
+       "text": "être triés"
+      },
+      {
+       "id": "C",
+       "text": "être de même type seulement"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle instruction place la somme dans C ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Pour A = [1, 2, 3] et B = [10, 20, 30], quel est le contenu de C ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Pourquoi une boucle case à case ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "l'addition d'un tableau entier n'existe pas : on additionne élément par élément"
+      },
+      {
+       "id": "B",
+       "text": "c'est plus rapide à écrire"
+      },
+      {
+       "id": "C",
+       "text": "aucune raison"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "C[i] ← A[i] + B[i]",
+      "C[i]←A[i]+B[i]",
+      "C[i] ← A[i]+B[i]"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "11 22 33",
+      "11,22,33"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": [
+       "C[i] ← A[i] + B[i]",
+       "C[i]←A[i]+B[i]",
+       "C[i] ← A[i]+B[i]"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "11 22 33",
+       "11,22,33"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "pour i ← 0 à n-1 faire C[i] ← A[i] + B[i]. Les trois tableaux ont la même taille et le même type. Pour [1, 2, 3] + [10, 20, 30] : C = [11, 22, 33].",
+   "common_mistakes": [
+    "Écrire C ← A + B (pas de somme directe de tableaux).",
+    "Oublier de déclarer C."
+   ]
+  },
+  "tags": [
+   "construction",
+   "tableaux"
+  ],
+  "status": "validated"
+ }
+]

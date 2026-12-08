@@ -1,0 +1,3328 @@
+[
+ {
+  "id": "ALG-COND-001",
+  "title": "Le mécanisme du elif",
+  "module_id": "conditions",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "On exécute :\nx = 7\nif x > 10:\n    print(\"A\")\nelif x > 5:\n    print(\"B\")\nelse:\n    print(\"C\")\nQu'affiche-t-il ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "code": "x = 7\nif x > 10:\n    print(\"A\")\nelif x > 5:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "options": [
+    {
+     "id": "A",
+     "text": "A"
+    },
+    {
+     "id": "B",
+     "text": "B"
+    },
+    {
+     "id": "C",
+     "text": "C"
+    },
+    {
+     "id": "D",
+     "text": "B puis C"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "B"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "La première condition est fausse (7 > 10), on passe au elif : 7 > 5 est vrai → B, et le else est ignoré. Dans une chaîne if/elif/else, un seul bloc s'exécute : dès qu'une condition est vraie, les suivantes sont sautées.",
+   "common_mistakes": [
+    "Croire que toutes les conditions vraies s'exécutent.",
+    "Comparer 7 > 10 au lieu de 7 > 5."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "elif"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-002",
+  "title": "Valeurs de vérité de and et or",
+  "module_id": "conditions",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Avec x = 15, que valent x > 0 and x < 10, x >= 10 and x < 20, x < 0 or x > 20 ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "True, True, True"
+    },
+    {
+     "id": "B",
+     "text": "False, True, False"
+    },
+    {
+     "id": "C",
+     "text": "True, False, False"
+    },
+    {
+     "id": "D",
+     "text": "False, False, True"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "B"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "and exige les deux conditions vraies (15 > 0 oui, 15 < 10 non → False) ; x >= 10 and x < 20 → True ; or exige au moins une vraie (15 < 0 non, 15 > 20 non → False).",
+   "common_mistakes": [
+    "Croire que or exige que les deux soient vraies.",
+    "Oublier que False and ... reste False."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "booleens"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-003",
+  "title": "Structure if-else en C",
+  "module_id": "conditions",
+  "type": "mcq",
+  "language": "c",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Quelle écriture C est correcte pour afficher « Majeur » si age >= 18, sinon « Mineur » ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "if (age >= 18) printf(\"Majeur\"); else printf(\"Mineur\");"
+    },
+    {
+     "id": "B",
+     "text": "if age >= 18 then printf(\"Majeur\"); else printf(\"Mineur\");"
+    },
+    {
+     "id": "C",
+     "text": "if (age >= 18) { printf(\"Majeur\") } else { printf(\"Mineur\") };"
+    },
+    {
+     "id": "D",
+     "text": "if (age >= 18) printf(\"Majeur\"); elif printf(\"Mineur\");"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "En C : condition entre parenthèses, pas de then, pas de elif (on écrit else if) ; sans accolades, un seul instruction par branche, chaque instruction se termine par ;.",
+   "common_mistakes": [
+    "Écrire then (Pascal) ou elif (Python).",
+    "Oublier le ; après printf."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "c"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-004",
+  "title": "Syntaxe si/sinon si en pseudo-code",
+  "module_id": "conditions",
+  "type": "mcq",
+  "language": "algorithmique",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Quelle structure pseudo-code (conventions du cours) est correcte ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "si n ≥ 10 alors Écrire(\"Admis\") sinon si n ≥ 8 alors Écrire(\"Rattrapage\") sinon Écrire(\"Ajourné\") fin si"
+    },
+    {
+     "id": "B",
+     "text": "si n ≥ 10 faire Écrire(\"Admis\") sinon faire Écrire(\"Ajourné\")"
+    },
+    {
+     "id": "C",
+     "text": "si n ≥ 10 alors Écrire(\"Admis\") fin si sinon Écrire(\"Ajourné\") fin si"
+    },
+    {
+     "id": "D",
+     "text": "si n ≥ 10 Écrire(\"Admis\") pas de fin si"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Le cours écrit : si condition alors … sinon si condition alors … sinon … fin si. Chaque si se ferme par un fin si unique (le sinon si fait partie de la même structure).",
+   "common_mistakes": [
+    "Oublier fin si.",
+    "Utiliser faire (boucles) au lieu de alors."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "pseudo-code"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-005",
+  "title": "Conditions vraies pour x = 15",
+  "module_id": "conditions",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Avec x = 15, lesquelles de ces conditions sont vraies ?",
+  "instructions": [
+   "Choisir une ou plusieurs réponses."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "x > 10"
+    },
+    {
+     "id": "B",
+     "text": "x > 0 and x < 10"
+    },
+    {
+     "id": "C",
+     "text": "x >= 10 and x < 20"
+    },
+    {
+     "id": "D",
+     "text": "not (x < 10)"
+    }
+   ],
+   "multiple": true
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A",
+    "C",
+    "D"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "x > 10 → 15 > 10 vrai ; x < 10 faux donc and faux ; 10 ≤ 15 < 20 vrai ; not (15 < 10) = not False = True.",
+   "common_mistakes": [
+    "Ignorer que and exige les deux vraies.",
+    "Se tromper dans l'évaluation de not."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "booleens"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-006",
+  "title": "Le break dans un switch",
+  "module_id": "conditions",
+  "type": "mcq",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Dans un switch C, que se passe-t-il si on oublie le break à la fin d'un case ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "le programme plante"
+    },
+    {
+     "id": "B",
+     "text": "l'exécution continue dans les case suivants (fall-through)"
+    },
+    {
+     "id": "C",
+     "text": "aucun case n'est exécuté"
+    },
+    {
+     "id": "D",
+     "text": "le default est toujours exécuté"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "B"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Sans break, le contrôle « tombe » dans les case suivants jusqu'au prochain break ou à la fin du switch : plusieurs printf peuvent s'exécuter.",
+   "common_mistakes": [
+    "Croire que chaque case est isolé automatiquement.",
+    "Confondre break et return."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "c",
+   "switch"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-007",
+  "title": "Mentions d'une note (trace)",
+  "module_id": "conditions",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "On exécute trois fois ce programme de mentions (≥ 16 : Très bien, ≥ 14 : Bien, ≥ 12 : Assez bien, ≥ 10 : Passable, sinon Ajourné) pour les notes 9, 15 et 7. Donner l'affichage de chaque exécution.",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "note = 9\nif note >= 10:\n    print(\"Admis\")\nelif note >= 8:\n    print(\"Rattrapage\")\nelse:\n    print(\"Ajourné\")\n\nnote = 15\nif note >= 10:\n    print(\"Admis\")\nelif note >= 8:\n    print(\"Rattrapage\")\nelse:\n    print(\"Ajourné\")\n\nnote = 7\nif note >= 10:\n    print(\"Admis\")\nelif note >= 8:\n    print(\"Rattrapage\")\nelse:\n    print(\"Ajourné\")",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Affichage pour note = 9 ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Affichage pour note = 15 ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Affichage pour note = 7 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Pourquoi ne faut-il pas tester note >= 8 avant note >= 10 ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "le premier test vrai court-circuite les autres : une note de 15 afficherait « Rattrapage »"
+      },
+      {
+       "id": "B",
+       "text": "parce que 8 < 10"
+      },
+      {
+       "id": "C",
+       "text": "le elif inverse les bornes"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "Rattrapage"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "Admis"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "Ajourné"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "Rattrapage",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "Admis",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "Ajourné",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Dans une chaîne if/elif/else, un seul bloc s'exécute. Tester les seuils dans l'ordre décroissant garantit que la bonne mention est trouvée : 9 ≥ 8 → Rattrapage ; 15 ≥ 10 → Admis ; 7 → Ajourné.",
+   "common_mistakes": [
+    "Inverser l'ordre des tests.",
+    "Penser que deux branches peuvent s'exécuter."
+   ]
+  },
+  "tags": [
+   "trace",
+   "elif",
+   "mentions"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-008",
+  "title": "Si imbriqué : catégories d'âge",
+  "module_id": "conditions",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer le programme pour les âges 15, 10 et 30 :\nage = ...\nif age < 12:\n    print(\"Enfant\")\nelse:\n    if age < 18:\n        print(\"Adolescent\")\n    else:\n        print(\"Adulte\")",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "age = 15\nif age < 12:\n    print(\"Enfant\")\nelse:\n    if age < 18:\n        print(\"Adolescent\")\n    else:\n        print(\"Adulte\")\n\nage = 10\nif age < 12:\n    print(\"Enfant\")\nelse:\n    if age < 18:\n        print(\"Adolescent\")\n    else:\n        print(\"Adulte\")\n\nage = 30\nif age < 12:\n    print(\"Enfant\")\nelse:\n    if age < 18:\n        print(\"Adolescent\")\n    else:\n        print(\"Adulte\")",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Affichage pour age = 15 ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Affichage pour age = 10 ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Affichage pour age = 30 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Le si interne s'exécute-t-il quand age = 10 ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "non : la branche else ne contient que le cas age >= 12"
+      },
+      {
+       "id": "B",
+       "text": "oui, il affiche Adolescent"
+      },
+      {
+       "id": "C",
+       "text": "oui mais sans afficher"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "Adolescent"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "Enfant"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "Adulte"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "Adolescent",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "Enfant",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "Adulte",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Le si imbriqué n'est atteint que dans le else (donc age ≥ 12). 15 ≥ 12 et 15 < 18 → Adolescent ; 10 < 12 → Enfant sans entrer dans le si interne ; 30 → Adulte.",
+   "common_mistakes": [
+    "Exécuter le si interne dans tous les cas.",
+    "Confondre indentation et appartenance au bloc."
+   ]
+  },
+  "tags": [
+   "trace",
+   "si-imbrique"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-009",
+  "title": "Branches en C : petit, moyen, grand",
+  "module_id": "conditions",
+  "type": "trace",
+  "language": "c",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "On exécute pour x = 15, 5 et 25 :\nif (x > 0 && x < 10) printf(\"Petit\\n\");\nelse if (x >= 10 && x < 20) printf(\"Moyen\\n\");\nelse printf(\"Grand\\n\");",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "int x;\nx = 15;\nif (x > 0 && x < 10) printf(\"Petit\\n\");\nelse if (x >= 10 && x < 20) printf(\"Moyen\\n\");\nelse printf(\"Grand\\n\");\nx = 5;\nif (x > 0 && x < 10) printf(\"Petit\\n\");\nelse if (x >= 10 && x < 20) printf(\"Moyen\\n\");\nelse printf(\"Grand\\n\");\nx = 25;\nif (x > 0 && x < 10) printf(\"Petit\\n\");\nelse if (x >= 10 && x < 20) printf(\"Moyen\\n\");\nelse printf(\"Grand\\n\");",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Affichage pour x = 15 ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Affichage pour x = 5 ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Affichage pour x = 25 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Quel opérateur C exprime « et » ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "Moyen"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "Petit"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "Grand"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "&&"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "Moyen",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "Petit",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "Grand",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "&&",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "15 ∈ [10, 20[ → Moyen ; 5 ∈ ]0, 10[ → Petit ; 25 ne satisfait aucun des deux si → Grand. Le « et » logique s'écrit && en C.",
+   "common_mistakes": [
+    "Écrire and au lieu de &&.",
+    "Oublier que else capture tous les cas restants."
+   ]
+  },
+  "tags": [
+   "trace",
+   "c"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-010",
+  "title": "Condition d'année bissextile",
+  "module_id": "conditions",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "La règle du TD : bissextile si divisible par 4 mais pas par 100, ou divisible par 400. Donner la valeur de bissextile pour 2004, 1900, 2000 et 2023.",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "annee = 2004\nbissextile = (annee % 4 == 0 and annee % 100 != 0) or (annee % 400 == 0)\nprint(bissextile)\n\nannee = 1900\nbissextile = (annee % 4 == 0 and annee % 100 != 0) or (annee % 400 == 0)\nprint(bissextile)\n\nannee = 2000\nbissextile = (annee % 4 == 0 and annee % 100 != 0) or (annee % 400 == 0)\nprint(bissextile)\n\nannee = 2023\nbissextile = (annee % 4 == 0 and annee % 100 != 0) or (annee % 400 == 0)\nprint(bissextile)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "bissextile pour 2004 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "prompt": "bissextile pour 1900 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "prompt": "bissextile pour 2000 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "bissextile pour 2023 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "Pourquoi 1900 n'est-il pas bissextile ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "divisible par 100 mais pas par 400"
+      },
+      {
+       "id": "B",
+       "text": "non divisible par 4"
+      },
+      {
+       "id": "C",
+       "text": "divisible par 400"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "True",
+      "true"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "False",
+      "false"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "True",
+      "true"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "False",
+      "false"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": [
+       "True",
+       "true"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": [
+       "False",
+       "false"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "True",
+       "true"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "False",
+       "false"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "2004 : divisible par 4, pas par 100 → True. 1900 : divisible par 100 mais pas par 400 → False. 2000 : divisible par 400 → True. 2023 : pas divisible par 4 → False.",
+   "common_mistakes": [
+    "Tester seulement annee % 4 == 0 (1900 deviendrait bissextile).",
+    "Confondre and et or dans la règle."
+   ]
+  },
+  "tags": [
+   "trace",
+   "booleens",
+   "bissextile"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-011",
+  "title": "Switch : jour de la semaine",
+  "module_id": "conditions",
+  "type": "trace",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "On exécute le switch pour jour = 3 puis jour = 7 :\nswitch (jour) {\n  case 1: printf(\"Lundi\\n\"); break;\n  case 2: printf(\"Mardi\\n\"); break;\n  case 3: printf(\"Mercredi\\n\"); break;\n  default: printf(\"Inconnu\\n\");\n}",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "int jour;\njour = 3;\nswitch (jour) {\n  case 1: printf(\"Lundi\\n\"); break;\n  case 2: printf(\"Mardi\\n\"); break;\n  case 3: printf(\"Mercredi\\n\"); break;\n  default: printf(\"Inconnu\\n\");\n}\njour = 7;\nswitch (jour) {\n  case 1: printf(\"Lundi\\n\"); break;\n  case 2: printf(\"Mardi\\n\"); break;\n  case 3: printf(\"Mercredi\\n\"); break;\n  default: printf(\"Inconnu\\n\");\n}",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Affichage pour jour = 3 ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Affichage pour jour = 7 ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Quel bloc exécute-t-on quand aucun case ne correspond ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "le bloc default"
+      },
+      {
+       "id": "B",
+       "text": "le premier case"
+      },
+      {
+       "id": "C",
+       "text": "aucun bloc"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Que remplace ce switch ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "une chaîne de if / else if / else"
+      },
+      {
+       "id": "B",
+       "text": "une boucle for"
+      },
+      {
+       "id": "C",
+       "text": "un while"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "Mercredi"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "Inconnu"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "Mercredi",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "Inconnu",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Le switch compare jour aux constantes des case : 3 → Mercredi ; 7 ne correspond à aucun case → default → Inconnu. Le switch est l'équivalent C d'une chaîne de si/sinon si sur des valeurs exactes.",
+   "common_mistakes": [
+    "Oublier que default traite « tous les autres cas ».",
+    "Attendre plusieurs affichages quand break est présent."
+   ]
+  },
+  "tags": [
+   "trace",
+   "c",
+   "switch"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-012",
+  "title": "Élément médian de trois entiers (C)",
+  "module_id": "conditions",
+  "type": "trace",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Ce programme met dans med l'élément médian de a, b, c (ni le plus grand ni le plus petit). Donner med pour (5, 12, 8), puis pour (9, 3, 6), puis pour (7, 7, 2).",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "int a, b, c, med;\na = 5; b = 12; c = 8;\nif ((a <= b && b <= c) || (c <= b && b <= a)) med = b;\nelse if ((b <= a && a <= c) || (c <= a && a <= b)) med = a;\nelse med = c;\nprintf(\"%d\\n\", med);\n\na = 9; b = 3; c = 6;\nif ((a <= b && b <= c) || (c <= b && b <= a)) med = b;\nelse if ((b <= a && a <= c) || (c <= a && a <= b)) med = a;\nelse med = c;\nprintf(\"%d\\n\", med);\n\na = 7; b = 7; c = 2;\nif ((a <= b && b <= c) || (c <= b && b <= a)) med = b;\nelse if ((b <= a && a <= c) || (c <= a && a <= b)) med = a;\nelse med = c;\nprintf(\"%d\\n\", med);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "med pour (5, 12, 8) ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "med pour (9, 3, 6) ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "med pour (7, 7, 2) ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Si les trois valeurs sont égales, qu'affiche le programme ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "la valeur commune"
+      },
+      {
+       "id": "B",
+       "text": "0"
+      },
+      {
+       "id": "C",
+       "text": "rien"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "8"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "6"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "7"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "8",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "6",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "7",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "b est médian si a ≤ b ≤ c ou c ≤ b ≤ a (b entre les deux). 8 est entre 5 et 12 → med = 8 ; 6 est entre 3 et 9 mais 3 n'est pas entre… ici a=9 n'est pas médian, b non plus, donc med = c = 6 ; 7 est entre 2 et 7 (égalités acceptées) → med = 7.",
+   "common_mistakes": [
+    "Oublier les cas d'égalité (≤).",
+    "Confondre médian et premier argument."
+   ]
+  },
+  "tags": [
+   "trace",
+   "c",
+   "median"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-013",
+  "title": "Deux-points oublié",
+  "module_id": "conditions",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce code devrait afficher « Grand » pour la saisie 7 :\nx = int(input())\nif x > 5\n    print(\"Grand\")",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "x = int(input())\nif x > 5\n    print(\"Grand\")",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel type d'erreur ?",
+     "kind": "choice",
+     "points": 4,
+     "options": [
+      {
+       "id": "A",
+       "text": "syntaxe"
+      },
+      {
+       "id": "B",
+       "text": "exécution"
+      },
+      {
+       "id": "C",
+       "text": "logique"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "ajouter deux-points : if x > 5:"
+      },
+      {
+       "id": "B",
+       "text": "supprimer l'indentation"
+      },
+      {
+       "id": "C",
+       "text": "remplacer if par tant que"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Que se passerait-il sans l'indentation de print ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "IndentationError : le bloc du if doit être indenté"
+      },
+      {
+       "id": "B",
+       "text": "rien, le code reste correct"
+      },
+      {
+       "id": "C",
+       "text": "print s'exécuterait toujours"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Deux-points après la condition.",
+    "Bloc indenté."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "x = int(input())\nif x > 5:\n    print(\"Grand\")",
+   "explanation": "En Python, la condition d'un if se termine par : et le bloc qui suit doit être indenté. Les deux erreurs sont signalées avant l'exécution (SyntaxError / IndentationError).",
+   "common_mistakes": [
+    "Oublier les deux-points après elif et else aussi.",
+    "Mélanger les niveaux d'indentation."
+   ]
+  },
+  "tags": [
+   "debug",
+   "syntaxe"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-014",
+  "title": "Affectation au lieu de comparaison",
+  "module_id": "conditions",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce code devrait afficher « Dix » pour la saisie 10 :\nnote = int(input())\nif note = 10:\n    print(\"Dix\")",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "note = int(input())\nif note = 10:\n    print(\"Dix\")",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel type d'erreur ?",
+     "kind": "choice",
+     "points": 4,
+     "options": [
+      {
+       "id": "A",
+       "text": "syntaxe"
+      },
+      {
+       "id": "B",
+       "text": "exécution"
+      },
+      {
+       "id": "C",
+       "text": "logique"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Pourquoi Python refuse-t-il ce code ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "= affecte une valeur : on ne peut pas affecter dans une condition"
+      },
+      {
+       "id": "B",
+       "text": "10 n'est pas un entier"
+      },
+      {
+       "id": "C",
+       "text": "if n'accepte pas de nombres"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "if note == 10:"
+      },
+      {
+       "id": "B",
+       "text": "if note := 10:"
+      },
+      {
+       "id": "C",
+       "text": "if note eq 10:"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "== utilisé pour la comparaison.",
+    "Affiche Dix seulement pour 10."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "note = int(input())\nif note == 10:\n    print(\"Dix\")",
+   "explanation": "En Python, = est l'affectation et == la comparaison : écrire if note = 10 est une SyntaxError (en C, la même faute compile et fausse la logique).",
+   "common_mistakes": [
+    "Confondre = et ==.",
+    "Utiliser = dans un while (même règle)."
+   ]
+  },
+  "tags": [
+   "debug",
+   "comparaison"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-015",
+  "title": "Seuils testés dans le mauvais ordre",
+  "module_id": "conditions",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Pour la note 15, ce programme devrait afficher « Admis » :\nnote = int(input())\nif note >= 8:\n    print(\"Rattrapage\")\nelif note >= 10:\n    print(\"Admis\")\nelif note >= 14:\n    print(\"Bien\")\nelse:\n    print(\"Ajourné\")",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "note = int(input())\nif note >= 8:\n    print(\"Rattrapage\")\nelif note >= 10:\n    print(\"Admis\")\nelif note >= 14:\n    print(\"Bien\")\nelse:\n    print(\"Ajourné\")",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qu'affiche ce code pour note = 15 ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "De quel type est l'erreur ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "logique"
+      },
+      {
+       "id": "B",
+       "text": "syntaxe"
+      },
+      {
+       "id": "C",
+       "text": "exécution"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle règle respecter ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "tester les seuils du plus grand au plus petit dans la chaîne if/elif"
+      },
+      {
+       "id": "B",
+       "text": "remplacer elif par des if séparés"
+      },
+      {
+       "id": "C",
+       "text": "commencer par le else"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "Rattrapage"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Seuils en ordre décroissant.",
+    "note = 15 → Bien ; note = 9 → Rattrapage ; note = 7 → Ajourné."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "Rattrapage",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "note = int(input())\nif note >= 14:\n    print(\"Bien\")\nelif note >= 10:\n    print(\"Admis\")\nelif note >= 8:\n    print(\"Rattrapage\")\nelse:\n    print(\"Ajourné\")",
+   "explanation": "Le premier test vrai court-circuite les autres : 15 ≥ 8 est vrai, donc « Rattrapage » s'affiche avant d'avoir pu tester les seuils supérieurs. On classe les seuils par ordre décroissant.",
+   "common_mistakes": [
+    "Croire que elif revient à exécuter toutes les branches vraies.",
+    "Corriger en inversant les bornes (8, 10, 14)."
+   ]
+  },
+  "tags": [
+   "debug",
+   "elif",
+   "mentions"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-016",
+  "title": "Premier test toujours vrai",
+  "module_id": "conditions",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Pour x = 15, on attend « Grand » :\nx = int(input())\nif x > 0:\n    print(\"Positif\")\nelif x > 10:\n    print(\"Grand\")\nelse:\n    print(\"Négatif ou nul\")",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "x = int(input())\nif x > 0:\n    print(\"Positif\")\nelif x > 10:\n    print(\"Grand\")\nelse:\n    print(\"Négatif ou nul\")",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qu'affiche le code pour x = 15 ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "Pourquoi elif x > 10 ne s'exécute-t-il jamais ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "tout x > 10 est aussi > 0 : la première condition le capture"
+      },
+      {
+       "id": "B",
+       "text": "elif ne s'exécute jamais"
+      },
+      {
+       "id": "C",
+       "text": "x > 10 est faux pour 15"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction donne le comportement attendu ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "if x > 10: print(\"Grand\") elif x > 0: print(\"Positif\") else: ..."
+      },
+      {
+       "id": "B",
+       "text": "remplacer elif par if"
+      },
+      {
+       "id": "C",
+       "text": "inverser les deux print"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "Positif"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "x = 15 → Grand ; x = 5 → Positif ; x = -2 → Négatif ou nul."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "Positif",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "x = int(input())\nif x > 10:\n    print(\"Grand\")\nelif x > 0:\n    print(\"Positif\")\nelse:\n    print(\"Négatif ou nul\")",
+   "explanation": "Les conditions imbriquées par inclusivité doivent être testées de la plus restrictive à la plus large : x > 10 d'abord, puis x > 0.",
+   "common_mistakes": [
+    "Garder l'ordre x > 0 puis x > 10.",
+    "Utiliser if séparés (deux affichages pour 15)."
+   ]
+  },
+  "tags": [
+   "debug",
+   "elif"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-017",
+  "title": "Break manquant dans un switch",
+  "module_id": "conditions",
+  "type": "debug",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Pour n = 2, on attend seulement « Deux » :\nint n = 2;\nswitch (n) {\n  case 1: printf(\"Un\\n\");\n  case 2: printf(\"Deux\\n\");\n  case 3: printf(\"Trois\\n\");\n  default: printf(\"Autre\\n\");\n}",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "int n = 2;\nswitch (n) {\n  case 1: printf(\"Un\\n\");\n  case 2: printf(\"Deux\\n\");\n  case 3: printf(\"Trois\\n\");\n  default: printf(\"Autre\\n\");\n}",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qu'affiche le programme fautif ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle est la cause ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "absence de break : l'exécution continue dans les case suivants"
+      },
+      {
+       "id": "B",
+       "text": "case 2 faux"
+      },
+      {
+       "id": "C",
+       "text": "default mal placé"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quel type d'erreur ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "logique"
+      },
+      {
+       "id": "B",
+       "text": "syntaxe"
+      },
+      {
+       "id": "C",
+       "text": "exécution"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "ajouter break après chaque case"
+      },
+      {
+       "id": "B",
+       "text": "remplacer switch par if unique"
+      },
+      {
+       "id": "C",
+       "text": "supprimer default"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "Deux Trois Autre",
+      "Deux\nTrois\nAutre"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "Break après chaque case.",
+    "Affichage limité à « Deux » pour n = 2."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": [
+       "Deux Trois Autre",
+       "Deux\nTrois\nAutre"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "int n = 2;\nswitch (n) {\n  case 1: printf(\"Un\\n\"); break;\n  case 2: printf(\"Deux\\n\"); break;\n  case 3: printf(\"Trois\\n\"); break;\n  default: printf(\"Autre\\n\");\n}",
+   "explanation": "Sans break, le contrôle tombe dans les case suivants (fall-through) : Deux, Trois, Autre s'affichent. Chaque case se termine par break (sauf s'il est volontairement vide).",
+   "common_mistakes": [
+    "Oublier le break du dernier case avant default.",
+    "Confondre avec le comportement de elif."
+   ]
+  },
+  "tags": [
+   "debug",
+   "c",
+   "switch"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-018",
+  "title": "scanf sans adresse",
+  "module_id": "conditions",
+  "type": "debug",
+  "language": "c",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Pour les saisies 250.5 puis 4, on attend « Total = 1002.00 FCFA » :\ndouble prix; int qte;\nscanf(\"%lf\", prix);\nscanf(\"%d\", qte);\nprintf(\"Total = %.2f FCFA\\n\", prix * qte);",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "double prix; int qte;\nscanf(\"%lf\", prix);\nscanf(\"%d\", qte);\nprintf(\"Total = %.2f FCFA\\n\", prix * qte);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Combien d'erreurs le code contient-il ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "De quel type sont-elles ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "exécution : scanf écrit à une adresse, il faut &"
+      },
+      {
+       "id": "B",
+       "text": "syntaxe : %lf n'existe pas"
+      },
+      {
+       "id": "C",
+       "text": "logique : le total est mal calculé"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "scanf(\"%lf\", &prix); scanf(\"%d\", &qte);"
+      },
+      {
+       "id": "B",
+       "text": "scanf(\"%lf\", *prix); scanf(\"%d\", *qte);"
+      },
+      {
+       "id": "C",
+       "text": "printf(\"%lf\", prix) suffit"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Le compilateur -Wall signale-t-il ces erreurs ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "oui, par un avertissement (le programme peut encore « planter » à l'exécution)"
+      },
+      {
+       "id": "B",
+       "text": "non, jamais"
+      },
+      {
+       "id": "C",
+       "text": "il transforme le code automatiquement"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "2"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "& devant chaque variable lue.",
+    "Sortie 1002.00 pour 250.5 et 4."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "2",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "double prix; int qte;\nscanf(\"%lf\", &prix);\nscanf(\"%d\", &qte);\nprintf(\"Total = %.2f FCFA\\n\", prix * qte);",
+   "explanation": "scanf doit recevoir l'adresse (&prix, &qte) pour pouvoir y ranger la valeur saisie ; sans &, le programme écrit à une adresse quelconque et plante. %.2f limite l'affichage à 2 décimales.",
+   "common_mistakes": [
+    "Oublier un des deux &.",
+    "Utiliser %f pour lire un double (c'est %lf en lecture)."
+   ]
+  },
+  "tags": [
+   "debug",
+   "c",
+   "scanf"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-019",
+  "title": "Mentions d'une note : squelette",
+  "module_id": "conditions",
+  "type": "code_completion",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les cinq trous (≥ 16 : Très bien, ≥ 14 : Bien, ≥ 12 : Assez bien, ≥ 10 : Passable, sinon Ajourné).",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "n = int(input())\nif n ____ 16:\n    print(\"Très bien\")\n____ n ____ 14:\n    print(\"Bien\")\n____:\n    print(\"Assez bien\")\n____:\n    print(\"Passable\")\n____:\n    print(\"Ajourné\")",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "opérateur : au moins 16",
+     "accepted": [
+      ">="
+     ],
+     "points": 2
+    },
+    {
+     "id": "b2",
+     "hint": "mot-clé : « sinon si » en Python",
+     "accepted": [
+      "elif"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b3",
+     "hint": "opérateur : au moins 14",
+     "accepted": [
+      ">="
+     ],
+     "points": 2
+    },
+    {
+     "id": "b4",
+     "hint": "mot-clé pour le 3e cas",
+     "accepted": [
+      "elif"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b5",
+     "hint": "mot-clé pour le 4e cas",
+     "accepted": [
+      "elif"
+     ],
+     "points": 1
+    },
+    {
+     "id": "b6",
+     "hint": "mot-clé pour le dernier cas (tous les autres)",
+     "accepted": [
+      "else"
+     ],
+     "points": 1
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      ">="
+     ],
+     "points": 2
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "elif"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b3",
+     "accepted": [
+      ">="
+     ],
+     "points": 2
+    },
+    {
+     "id": "b4",
+     "accepted": [
+      "elif"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b5",
+     "accepted": [
+      "elif"
+     ],
+     "points": 1
+    },
+    {
+     "id": "b6",
+     "accepted": [
+      "else"
+     ],
+     "points": 1
+    }
+   ],
+   "criteria": [
+    "Entrées 17 → Très bien ; 13 → Assez bien ; 9 → Ajourné."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\nif n >= 16:\n    print(\"Très bien\")\nelif n >= 14:\n    print(\"Bien\")\nelif n >= 12:\n    print(\"Assez bien\")\nelif n >= 10:\n    print(\"Passable\")\nelse:\n    print(\"Ajourné\")",
+   "explanation": "On teste les seuils en ordre décroissant : le premier test vrai donne la mention. Le else final capture toutes les notes < 10.",
+   "common_mistakes": [
+    "Tester les seuils en ordre croissant.",
+    "Oublier les deux-points après elif et else."
+   ]
+  },
+  "tags": [
+   "completion",
+   "mentions"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-020",
+  "title": "Condition d'année bissextile",
+  "module_id": "conditions",
+  "type": "code_completion",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les trois trous de la règle : bissextile si (divisible par 4 ET non divisible par 100) OU divisible par 400.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "annee = int(input())\nif (annee % 4 == 0 ____ annee % 100 != 0) ____ (annee % 400 == 0):\n    print(\"bissextile\")\n____:\n    print(\"non bissextile\")",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "opérateur logique « et »",
+     "accepted": [
+      "and"
+     ],
+     "points": 4
+    },
+    {
+     "id": "b2",
+     "hint": "opérateur logique « ou »",
+     "accepted": [
+      "or"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "hint": "mot-clé pour le cas contraire",
+     "accepted": [
+      "else"
+     ],
+     "points": 3
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "and"
+     ],
+     "points": 4
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "or"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "accepted": [
+      "else"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "2004 → bissextile ; 1900 → non bissextile ; 2000 → bissextile."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "annee = int(input())\nif (annee % 4 == 0 and annee % 100 != 0) or (annee % 400 == 0):\n    print(\"bissextile\")\nelse:\n    print(\"non bissextile\")",
+   "explanation": "Les parenthèses groupent (divisible par 4 et pas par 100) puis le or ajoute l'exception divisible par 400. Sans parenthèses, la priorité de and sur or donnerait le même résultat ici, mais elles rendent la règle lisible.",
+   "common_mistakes": [
+    "Utiliser or entre les deux tests du divisible par 4.",
+    "Oublier le test annee % 400 == 0 (1900 deviendrait bissextile)."
+   ]
+  },
+  "tags": [
+   "completion",
+   "booleens",
+   "bissextile"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-021",
+  "title": "Voyelle, chiffre ou autre (C)",
+  "module_id": "conditions",
+  "type": "code_completion",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les quatre trous : le caractère saisi doit être classé voyelle (a, e, i, o, u, y), chiffre, ou autre.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "char c;\nscanf(\"%c\", &c);\nif (c == 'a' ____ c == 'e' ____ c == 'i')\n    printf(\"Voyelle\\n\");\n____ if (c == 'o' || c == 'u' || c == 'y')\n    printf(\"Voyelle\\n\");\nelse if (c >= '0' ____ c <= '9')\n    printf(\"Chiffre\\n\");\nelse\n    printf(\"Autre\\n\");",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "opérateur logique « ou » en C",
+     "accepted": [
+      "||"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b2",
+     "hint": "opérateur logique « ou » en C",
+     "accepted": [
+      "||"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "hint": "mot-clé C pour « sinon si »",
+     "accepted": [
+      "else if",
+      "else"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b4",
+     "hint": "opérateur logique « et » pour l'intervalle des chiffres",
+     "accepted": [
+      "&&"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "||"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "||"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "accepted": [
+      "else if",
+      "else"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b4",
+     "accepted": [
+      "&&"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "Entrées a → Voyelle ; 5 → Chiffre ; z → Autre."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "char c;\nscanf(\"%c\", &c);\nif (c == 'a' || c == 'e' || c == 'i')\n    printf(\"Voyelle\\n\");\nelse if (c == 'o' || c == 'u' || c == 'y')\n    printf(\"Voyelle\\n\");\nelse if (c >= '0' && c <= '9')\n    printf(\"Chiffre\\n\");\nelse\n    printf(\"Autre\\n\");",
+   "explanation": "Plusieurs égalités se relient avec || ; un caractère est un chiffre si '0' ≤ c ≤ '9' (comparaison entre caractères). Chaque branche else if est testée seulement si les précédentes sont fausses.",
+   "common_mistakes": [
+    "Utiliser && entre les voyelles.",
+    "Oublier que else if remplace elif en C."
+   ]
+  },
+  "tags": [
+   "completion",
+   "c",
+   "caracteres"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-022",
+  "title": "Calculatrice à switch (C)",
+  "module_id": "conditions",
+  "type": "code_completion",
+  "language": "c",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter le switch qui exécute l'opération choisie (1 : +, 2 : −, 3 : ×, 4 : ÷) sur deux réels a et b. Un choix hors 1-4 affiche « Choix invalide ».",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "double a, b;\nint op;\nscanf(\"%lf\", &a);\nscanf(\"%lf\", &b);\nscanf(\"%d\", &op);\nswitch (op) {\n  case 1: printf(\"%.2f\\n\", a + b); ____;\n  case 2: printf(\"%.2f\\n\", a - b); ____;\n  case 3: printf(\"%.2f\\n\", a * b); ____;\n  case 4: if (b != 0)\n              printf(\"%.2f\\n\", a / b);\n          else printf(\"Division par zero\\n\");\n          ____;\n  ____: printf(\"Choix invalide\\n\");\n}",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "instruction qui empêche de tomber dans le case suivant",
+     "accepted": [
+      "break"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b2",
+     "hint": "même instruction pour le case 2",
+     "accepted": [
+      "break"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b3",
+     "hint": "même instruction pour le case 3",
+     "accepted": [
+      "break"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b4",
+     "hint": "même instruction pour le case 4",
+     "accepted": [
+      "break"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b5",
+     "hint": "étiquette qui traite tous les autres choix",
+     "accepted": [
+      "default"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "break"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "break"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b3",
+     "accepted": [
+      "break"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b4",
+     "accepted": [
+      "break"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b5",
+     "accepted": [
+      "default"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "Choix 3 avec a=12, b=3 → 36.00 ; choix 5 → Choix invalide ; choix 4 avec b=0 → Division par zero."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "double a, b;\nint op;\nscanf(\"%lf\", &a);\nscanf(\"%lf\", &b);\nscanf(\"%d\", &op);\nswitch (op) {\n  case 1: printf(\"%.2f\\n\", a + b); break;\n  case 2: printf(\"%.2f\\n\", a - b); break;\n  case 3: printf(\"%.2f\\n\", a * b); break;\n  case 4: if (b != 0)\n              printf(\"%.2f\\n\", a / b);\n          else printf(\"Division par zero\\n\");\n          break;\n  default: printf(\"Choix invalide\\n\");\n}",
+   "explanation": "Chaque case se termine par break ; default capture les choix invalides. La division est protégée : on vérifie b != 0 avant de diviser.",
+   "common_mistakes": [
+    "Oublier un break (plusieurs résultats affichés).",
+    "Diviser sans tester b != 0."
+   ]
+  },
+  "tags": [
+   "completion",
+   "c",
+   "switch"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-023",
+  "title": "Élément médian de trois nombres",
+  "module_id": "conditions",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Lire trois réels et afficher l'élément médian (celui qui n'est ni le plus grand ni le plus petit), avec 2 décimales.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "3 lignes : trois réels.",
+   "output_format": "1 ligne : le médian avec 2 décimales (ex. : 8.00)."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "5\n12\n8\n",
+     "expected_output": "8.00"
+    },
+    {
+     "input": "10\n10\n3\n",
+     "expected_output": "10.00"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "7\n7\n7\n",
+     "expected_output": "7.00"
+    },
+    {
+     "input": "1\n2\n3\n",
+     "expected_output": "2.00"
+    },
+    {
+     "input": "3.5\n2.5\n4.5\n",
+     "expected_output": "3.50"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "a = float(input())\nb = float(input())\nc = float(input())\n\nmed = a + b + c - max(a, b, c) - min(a, b, c)\nprint(f\"{med:.2f}\")",
+   "explanation": "Astuce : la somme des trois moins le max moins le min laisse le médian. Les égalités sont naturellement gérées (10, 10, 3 → 10.00).",
+   "common_mistakes": [
+    "Oublier les cas d'égalité avec une chaîne if trop restrictive.",
+    "Afficher sans formatage :.2f."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "td1"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-024",
+  "title": "Année bissextile",
+  "module_id": "conditions",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Lire une année et afficher « bissextile » ou « non bissextile ». Règle du TD : bissextile si divisible par 4 mais pas par 100, ou divisible par 400.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : l'année (entier positif).",
+   "output_format": "1 ligne : bissextile ou non bissextile."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "2004\n",
+     "expected_output": "bissextile"
+    },
+    {
+     "input": "1900\n",
+     "expected_output": "non bissextile"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "2000\n",
+     "expected_output": "bissextile"
+    },
+    {
+     "input": "2023\n",
+     "expected_output": "non bissextile"
+    },
+    {
+     "input": "2100\n",
+     "expected_output": "non bissextile"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "annee = int(input())\nif (annee % 4 == 0 and annee % 100 != 0) or (annee % 400 == 0):\n    print(\"bissextile\")\nelse:\n    print(\"non bissextile\")",
+   "explanation": "Une seule condition booléenne suffit : (a % 4 == 0 and a % 100 != 0) or (a % 400 == 0). Les années séculaires (1900, 2100) sont le vrai test de la règle.",
+   "common_mistakes": [
+    "Tester seulement a % 4 == 0.",
+    "Inverser and et or."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "td1"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-025",
+  "title": "Voyelle, chiffre, consonne ou autre",
+  "module_id": "conditions",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Lire un caractère (minuscule) et afficher « voyelle » si c'est a, e, i, o, u ou y, « chiffre » si c'est un chiffre, « consonne » si c'est une autre lettre, « autre » sinon.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : un caractère minuscule.",
+   "output_format": "1 ligne : voyelle, chiffre, consonne ou autre."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "a\n",
+     "expected_output": "voyelle"
+    },
+    {
+     "input": "5\n",
+     "expected_output": "chiffre"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "z\n",
+     "expected_output": "consonne"
+    },
+    {
+     "input": "b\n",
+     "expected_output": "consonne"
+    },
+    {
+     "input": "@\n",
+     "expected_output": "autre"
+    },
+    {
+     "input": "y\n",
+     "expected_output": "voyelle"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "c = input()\nif c in \"aeiouy\":\n    print(\"voyelle\")\nelif c >= \"0\" and c <= \"9\":\n    print(\"chiffre\")\nelif c >= \"a\" and c <= \"z\":\n    print(\"consonne\")\nelse:\n    print(\"autre\")",
+   "explanation": "L'opérateur in teste l'appartenance à la chaîne \"aeiouy\" (y compte comme voyelle, convention du cours). Les comparaisons c >= \"0\" and c <= \"9\" classent les chiffres.",
+   "common_mistakes": [
+    "Oublier le y dans les voyelles.",
+    "Tester les chiffres après les lettres."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "td1"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-026",
+  "title": "Ordonner le test des mentions",
+  "module_id": "conditions",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Remettre dans l'ordre les lignes de l'algorithme de mentions (≥ 16 : Très bien, ≥ 14 : Bien, ≥ 12 : Assez bien, ≥ 10 : Passable, sinon Ajourné).",
+  "instructions": [
+   "Remettre les étapes dans l'ordre logique de l'algorithme.",
+   "Aucun intrus : toutes les étapes sont utilisées."
+  ],
+  "content": {
+   "steps": [
+    {
+     "id": "A",
+     "text": "Lire(n)"
+    },
+    {
+     "id": "B",
+     "text": "si n ≥ 16 alors Écrire(\"Très bien\")"
+    },
+    {
+     "id": "C",
+     "text": "sinon si n ≥ 14 alors Écrire(\"Bien\")"
+    },
+    {
+     "id": "D",
+     "text": "sinon si n ≥ 12 alors Écrire(\"Assez bien\")"
+    },
+    {
+     "id": "E",
+     "text": "sinon si n ≥ 10 alors Écrire(\"Passable\")"
+    },
+    {
+     "id": "F",
+     "text": "sinon Écrire(\"Ajourné\")"
+    },
+    {
+     "id": "G",
+     "text": "fin si"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "order_match",
+   "correct_answer": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "sub_answers": [
+    {
+     "id": "order",
+     "accepted": [
+      "A>B>C>D>E>F>G"
+     ],
+     "points": 10
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Ordre correct": "A → B → C → D → E → F → G",
+    "Corrigé": null,
+    "Intrus à écarter": null
+   },
+   "code": null,
+   "explanation": "On lit la note, puis les seuils décroissants en sinon si successifs, le sinon final, puis fin si. Un seul affichage s'exécute quel que soit n.",
+   "common_mistakes": [
+    "Placer le sinon avant les sinon si.",
+    "Oublier le fin si."
+   ]
+  },
+  "tags": [
+   "construction",
+   "mentions",
+   "pseudo-code"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-027",
+  "title": "Intersection de deux intervalles",
+  "module_id": "conditions",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "On lit deux intervalles [A, B] et [C, D] (avec A < B et C < D). Concevoir l'algorithme qui détermine leur intersection.",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Les deux intervalles se coupent si…",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "max(A, C) ≤ min(B, D)"
+      },
+      {
+       "id": "B",
+       "text": "A ≤ C et B ≤ D"
+      },
+      {
+       "id": "C",
+       "text": "min(A, C) ≤ max(B, D)"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Les bornes de la partie commune sont…",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "max(A, C) et min(B, D)"
+      },
+      {
+       "id": "B",
+       "text": "min(A, C) et max(B, D)"
+      },
+      {
+       "id": "C",
+       "text": "A et D"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Pour A=2, B=7, C=5, D=9 : donner l'intersection (bornes séparées par un espace).",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Pour A=1, B=3, C=4, D=8 : que conclut-on ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "5 7",
+      "[5 7]",
+      "5,7",
+      "[5, 7]"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "vide",
+      "aucune",
+      "pas d'intersection",
+      "intersection vide"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "5 7",
+       "[5 7]",
+       "5,7",
+       "[5, 7]"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "vide",
+       "aucune",
+       "pas d'intersection",
+       "intersection vide"
+      ],
+      "explanation": ""
+     }
+    ],
+    "Pseudo-code de référence": "si max(A, C) ≤ min(B, D) alors Écrire(max(A, C), min(B, D)) sinon Écrire(\"Intersection vide\") fin si"
+   },
+   "code": null,
+   "explanation": "La partie commune commence au plus grand des deux débuts et finit au plus petit des deux fins. Si ce début dépasse cette fin, l'intersection est vide. Test : [2,7] ∩ [5,9] = [5,7] ; [1,3] ∩ [4,8] = vide.",
+   "common_mistakes": [
+    "Tester seulement A ≤ C.",
+    "Oublier le cas d'intersection vide."
+   ]
+  },
+  "tags": [
+   "construction",
+   "intervalles",
+   "td1"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-028",
+  "title": "Trier trois nombres par échanges",
+  "module_id": "conditions",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Remettre dans l'ordre les étapes qui trient a, b, c par ordre croissant en utilisant des échanges (procédure Echanger(x, y) disponible) et au plus trois comparaisons.",
+  "instructions": [
+   "Remettre les étapes dans l'ordre logique de l'algorithme.",
+   "Aucun intrus : toutes les étapes sont utilisées."
+  ],
+  "content": {
+   "steps": [
+    {
+     "id": "A",
+     "text": "Lire(a, b, c)"
+    },
+    {
+     "id": "B",
+     "text": "si a > b alors Echanger(a, b) fin si"
+    },
+    {
+     "id": "C",
+     "text": "si b > c alors Echanger(b, c) fin si"
+    },
+    {
+     "id": "D",
+     "text": "si a > b alors Echanger(a, b) fin si"
+    },
+    {
+     "id": "E",
+     "text": "Écrire(a, b, c)"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "order_match",
+   "correct_answer": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "sub_answers": [
+    {
+     "id": "order",
+     "accepted": [
+      "A>B>C>D>E"
+     ],
+     "points": 10
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Ordre correct": "A → B → C → D → E",
+    "Corrigé": null,
+    "Intrus à écarter": null
+   },
+   "code": null,
+   "explanation": "Après l'échange a/b, le plus grand des deux est en b ; l'échange b/c met le maximum en c ; le second échange a/b termine le tri. Pour (3, 1, 2) : échange a/b → (1, 3, 2), échange b/c → (1, 2, 3), pas de 3e échange.",
+   "common_mistakes": [
+    "Faire l'échange a/b deux fois de suite sans comparer b/c.",
+    "Oublier la deuxième comparaison a > b."
+   ]
+  },
+  "tags": [
+   "construction",
+   "tri",
+   "echange"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-029",
+  "title": "Tarif d'un billet selon la catégorie",
+  "module_id": "conditions",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Une agence de transport Yaoundé–Douala vend des billets : tarif de base 2500 FCFA. Enfant (< 12 ans) : gratuit. Étudiant (12 à 25 ans avec carte) : 50 % de réduction. Senior (> 60 ans) : 30 % de réduction. Autres : tarif plein. Concevoir l'algorithme de décision.",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel test faut-il faire en premier ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "âge < 12 (gratuité)"
+      },
+      {
+       "id": "B",
+       "text": "âge > 60"
+      },
+      {
+       "id": "C",
+       "text": "possession de la carte étudiant"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Quel est le tarif d'un étudiant (12 à 25 ans avec carte) ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "prompt": "Quel est le tarif d'un senior (> 60 ans) ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Quel mot-clé pseudo-code relie les tests successifs ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "Pourquoi ce cas doit-il être testé avant les réductions ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "un enfant de 10 ans serait sinon traité comme étudiant potentiel"
+      },
+      {
+       "id": "B",
+       "text": "le tarif enfant est le plus élevé"
+      },
+      {
+       "id": "C",
+       "text": "aucune raison"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "1250",
+      "1250 FCFA"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "1750",
+      "1750 FCFA"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "sinon si",
+      "sinonsi"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": [
+       "1250",
+       "1250 FCFA"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "1750",
+       "1750 FCFA"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "sinon si",
+       "sinonsi"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": "A",
+      "explanation": ""
+     }
+    ],
+    "Pseudo-code de référence": "Lire(age, carte)\nsi age < 12 alors tarif ← 0\nsinon si age <= 25 et carte alors tarif ← 2500 * 0.5\nsinon si age > 60 alors tarif ← 2500 * 0.7\nsinon tarif ← 2500\nfin si\nÉcrire(tarif)"
+   },
+   "code": null,
+   "explanation": "Structure : si âge < 12 → 0 ; sinon si âge ≤ 25 et carte → 1250 ; sinon si âge > 60 → 1750 ; sinon → 2500. Chaque catégorie est exclusive ; les cas les plus restrictifs d'abord évitent les mauvaises captures.",
+   "common_mistakes": [
+    "Tester la carte étudiant avant l'âge.",
+    "Oublier le cas « étudiant sans carte » qui passe au tarif plein."
+   ]
+  },
+  "tags": [
+   "construction",
+   "contexte-camerounais"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-COND-030",
+  "title": "Équation du second degré : cas à prévoir",
+  "module_id": "conditions",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Résoudre dans les réels ax² + bx + c = 0 (a, b, c réels saisis). Concevoir la structure de décision complète.",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quelle expression donne le discriminant ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "b*b - 4*a*c"
+      },
+      {
+       "id": "B",
+       "text": "b² + 4ac"
+      },
+      {
+       "id": "C",
+       "text": "2*b - 4*a*c"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Si le discriminant est strictement positif…",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "deux solutions réelles distinctes"
+      },
+      {
+       "id": "B",
+       "text": "une seule solution"
+      },
+      {
+       "id": "C",
+       "text": "aucune solution réelle"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Si le discriminant vaut exactement 0, la solution est…",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Si le discriminant est strictement négatif…",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "aucune solution réelle (deux solutions complexes)"
+      },
+      {
+       "id": "B",
+       "text": "une seule solution réelle"
+      },
+      {
+       "id": "C",
+       "text": "deux solutions réelles"
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "prompt": "Que se passe-t-il si a = 0 ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "-b / (2*a)",
+      "-b/(2*a)",
+      "-b / (2a)",
+      "-b/(2a)"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "equation du premier degre",
+      "équation du premier degré",
+      "premier degre",
+      "ax + b = 0"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "-b / (2*a)",
+       "-b/(2*a)",
+       "-b / (2a)",
+       "-b/(2a)"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": [
+       "equation du premier degre",
+       "équation du premier degré",
+       "premier degre",
+       "ax + b = 0"
+      ],
+      "explanation": ""
+     }
+    ],
+    "Structure pseudo-code de référence": "si a = 0 alors { équation du premier degré }\nsinon\n  d ← b*b - 4*a*c\n  si d > 0 alors Écrire((-b + racine(d)) / (2*a), (-b - racine(d)) / (2*a))\n  sinon si d = 0 alors Écrire(-b / (2*a))\n  sinon Écrire(\"Pas de solution réelle\")\nfin si"
+   },
+   "code": null,
+   "explanation": "Δ = b² − 4ac : Δ > 0 → deux racines (−b ± √Δ) / (2a) ; Δ = 0 → racine double −b/(2a) ; Δ < 0 → pas de solution réelle. Cas limite : a = 0 → équation du premier degré bx + c = 0 (à traiter avant, sinon division par 0).",
+   "common_mistakes": [
+    "Oublier le cas a = 0 (division par zéro).",
+    "Utiliser √Δ quand Δ < 0.",
+    "Ne pas prévoir l'affichage d'un message quand il n'y a pas de solution réelle."
+   ]
+  },
+  "tags": [
+   "construction",
+   "td1",
+   "mathematiques"
+  ],
+  "status": "validated"
+ }
+]

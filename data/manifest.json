@@ -1,0 +1,115 @@
+{
+  "version": "1.0.0",
+  "generated": "2026-11-28",
+  "bank": "ALGO QUEST — INF111 — Banque d'exercices",
+  "totals": {
+    "exercises": 240,
+    "challenges": 30,
+    "grand_total": 270
+  },
+  "modules": [
+    {
+      "id": "variables",
+      "name": "Module 1 — Objets, variables, types et actions élémentaires",
+      "count": 30,
+      "file": "exercises/variables.json"
+    },
+    {
+      "id": "operators",
+      "name": "Module 2 — Opérateurs et expressions",
+      "count": 20,
+      "file": "exercises/operators.json"
+    },
+    {
+      "id": "conditions",
+      "name": "Module 3 — Structures alternatives",
+      "count": 30,
+      "file": "exercises/conditions.json"
+    },
+    {
+      "id": "loops",
+      "name": "Module 4 — Boucles et itérations",
+      "count": 30,
+      "file": "exercises/loops.json"
+    },
+    {
+      "id": "functions",
+      "name": "Module 5 — Fonctions et procédures",
+      "count": 10,
+      "file": "exercises/functions.json"
+    },
+    {
+      "id": "arrays",
+      "name": "Module 6 — Tableaux et listes : remplissage et manipulation",
+      "count": 40,
+      "file": "exercises/arrays.json"
+    },
+    {
+      "id": "searching",
+      "name": "Module 7 — Recherche : séquentielle, sentinelle, pivot, minimum, maximum, décalage",
+      "count": 20,
+      "file": "exercises/searching.json"
+    },
+    {
+      "id": "sorting",
+      "name": "Module 8 — Tris : bulles, insertion, sélection, rapide, fusion, comptage, fusionner, partitionner",
+      "count": 20,
+      "file": "exercises/sorting.json"
+    },
+    {
+      "id": "strings",
+      "name": "Module 9 — Chaînes de caractères",
+      "count": 20,
+      "file": "exercises/strings.json"
+    },
+    {
+      "id": "stacks_queues",
+      "name": "Module 10 — Piles et files",
+      "count": 20,
+      "file": "exercises/stacks_queues.json"
+    }
+  ],
+  "by_type": {
+    "mcq": 48,
+    "trace": 48,
+    "debug": 48,
+    "code_completion": 36,
+    "coding": 24,
+    "algorithm_construction": 36
+  },
+  "by_difficulty": {
+    "easy": 96,
+    "medium": 100,
+    "hard": 44
+  },
+  "by_language": {
+    "algorithmique": 48,
+    "python": 120,
+    "c": 72
+  },
+  "challenges_by_type": {
+    "coding": 23,
+    "trace": 3,
+    "debug": 2,
+    "algorithm_construction": 2
+  },
+  "challenges_by_difficulty": {
+    "easy": 8,
+    "medium": 14,
+    "hard": 8
+  },
+  "files": [
+    "courses.json",
+    "exercises/variables.json",
+    "exercises/operators.json",
+    "exercises/conditions.json",
+    "exercises/loops.json",
+    "exercises/functions.json",
+    "exercises/arrays.json",
+    "exercises/searching.json",
+    "exercises/sorting.json",
+    "exercises/strings.json",
+    "exercises/stacks_queues.json",
+    "challenges/transversal_challenges.json"
+  ]
+}

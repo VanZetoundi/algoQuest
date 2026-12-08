@@ -1,0 +1,981 @@
+[
+ {
+  "id": "ALG-FUN-001",
+  "title": "return ou print ?",
+  "module_id": "functions",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "On exécute :\ndef f1(x):\n    print(x * 2)\ny = f1(3)\nprint(y)\nQue vaut y ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "code": "def f1(x):\n    print(x * 2)\ny = f1(3)\nprint(y)",
+   "options": [
+    {
+     "id": "A",
+     "text": "6"
+    },
+    {
+     "id": "B",
+     "text": "None"
+    },
+    {
+     "id": "C",
+     "text": "3"
+    },
+    {
+     "id": "D",
+     "text": "erreur"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "B"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "f1 affiche 6 mais ne renvoie rien : une fonction sans return renvoie None. print est fait pour afficher, return pour transmettre une valeur au programme appelant.",
+   "common_mistakes": [
+    "Confondre affichage et retour.",
+    "Croire que print(x * 2) renvoie la valeur."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "return"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-FUN-002",
+  "title": "Anatomie d'une fonction en pseudo-code",
+  "module_id": "functions",
+  "type": "mcq",
+  "language": "algorithmique",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Dans l'en-tête « Fonction aire(L, l : réel) : réel », quelles sont les trois informations qu'il contient ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "le nom, les paramètres formels, le type du résultat"
+    },
+    {
+     "id": "B",
+     "text": "le nom, les arguments réels, le type du résultat"
+    },
+    {
+     "id": "C",
+     "text": "le nom, le corps, le type du résultat"
+    },
+    {
+     "id": "D",
+     "text": "les paramètres, les variables locales, le résultat"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "L'en-tête donne le nom (aire), les paramètres formels (L, l : réel) et le type du résultat (le second : réel). Les arguments (5, 3) n'apparaissent qu'au moment de l'appel.",
+   "common_mistakes": [
+    "Confondre paramètres formels et arguments.",
+    "Oublier que le type du résultat fait partie de l'en-tête."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "pseudo-code"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-FUN-003",
+  "title": "Appels de fonctions imbriqués",
+  "module_id": "functions",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer le programme et donner chaque affichage :\ndef double(n): return n * 2\ndef max2(a, b): ...",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "def double(n):\n    return n * 2\n\ndef max2(a, b):\n    if a > b:\n        return a\n    else:\n        return b\n\nprint(double(4))\nprint(max2(7, 3))\nprint(max2(double(2), 5))",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qu'affiche la première ligne ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Qu'affiche la deuxième ligne ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Qu'affiche la troisième ligne ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Dans max2(double(2), 5), quelle valeur est transmise comme premier argument ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "8"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "7"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "5"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "4"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "8",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "7",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "5",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "4",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "double(4) renvoie 8 ; max2(7, 3) renvoie 7 ; pour le troisième appel, double(2) est d'abord évalué en 4, puis max2(4, 5) renvoie 5. Les arguments sont toujours évalués avant l'appel.",
+   "common_mistakes": [
+    "Oublier d'évaluer l'argument double(2).",
+    "Croire que max2 affiche au lieu de renvoyer."
+   ]
+  },
+  "tags": [
+   "trace",
+   "appels"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-FUN-004",
+  "title": "Fonctions en C : cube et somme des carrés",
+  "module_id": "functions",
+  "type": "trace",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer les appels :\nint cube(int n) { return n * n * n; }\nint somme_carres(int n) { int s = 0; for (int i = 1; i <= n; i++) { s += i * i; } return s; }\nprintf(\"%d\\n\", cube(3));\nprintf(\"%d\\n\", cube(2) + cube(1));\nprintf(\"%d\\n\", somme_carres(3));",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "int cube(int n) {\n    return n * n * n;\n}\nint somme_carres(int n) {\n    int s = 0;\n    for (int i = 1; i <= n; i++) {\n        s += i * i;\n    }\n    return s;\n}\nprintf(\"%d\\n\", cube(3));\nprintf(\"%d\\n\", cube(2) + cube(1));\nprintf(\"%d\\n\", somme_carres(3));",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut cube(3) ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut cube(2) + cube(1) ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut somme_carres(3) ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Combien de tours fait la boucle interne de somme_carres(3) ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "27"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "9"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "14"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "3"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "27",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "9",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "14",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "3",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "cube(3) = 27 ; cube(2) + cube(1) = 8 + 1 = 9 ; somme_carres(3) = 1 + 4 + 9 = 14. La variable s est locale : elle existe seulement pendant l'appel.",
+   "common_mistakes": [
+    "Oublier que return met fin à la fonction.",
+    "Confondre variable locale et variable globale."
+   ]
+  },
+  "tags": [
+   "trace",
+   "c",
+   "fonctions"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-FUN-005",
+  "title": "Return oublié",
+  "module_id": "functions",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "La fonction carre devrait renvoyer le carré de n (course G1) :\ndef carre(n):\n    resultat = n * n\nprint(carre(4))",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "def carre(n):\n    resultat = n * n\nprint(carre(4))",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qu'affiche le programme ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "Quel est le problème ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "le return est oublié : la fonction ne renvoie rien"
+      },
+      {
+       "id": "B",
+       "text": "resultat n'est pas initialisée"
+      },
+      {
+       "id": "C",
+       "text": "le nom carre est réservé"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "remplacer la ligne par return n * n (ou ajouter return resultat)"
+      },
+      {
+       "id": "B",
+       "text": "remplacer print(carre(4)) par carre(4)"
+      },
+      {
+       "id": "C",
+       "text": "déclarer resultat globale"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "None"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "return présent.",
+    "Affichage 16."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "None",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "def carre(n):\n    resultat = n * n\n    return resultat\nprint(carre(4))",
+   "explanation": "resultat est calculée puis perdue : sans return, la fonction renvoie None. Le print du programme appelant affiche ce que la fonction renvoie, pas ce qu'elle calcule.",
+   "common_mistakes": [
+    "Confondre calculer et renvoyer.",
+    "Ajouter print(resultat) dans la fonction au lieu de return."
+   ]
+  },
+  "tags": [
+   "debug",
+   "return"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-FUN-006",
+  "title": "Initialisation refaite à chaque tour (C)",
+  "module_id": "functions",
+  "type": "debug",
+  "language": "c",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "La fonction factorielle devrait renvoyer n! mais elle est fautive :\nint factorielle(int n) {\n    int f = 1;\n    for (int i = 1; i <= n; i++) {\n        f = 1;\n        f = f * i;\n    }\n    return f;\n}\nprintf(\"%d\", factorielle(5));",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "int factorielle(int n) {\n    int f = 1;\n    for (int i = 1; i <= n; i++) {\n        f = 1;\n        f = f * i;\n    }\n    return f;\n}\nprintf(\"%d\", factorielle(5));",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que renvoie factorielle(5) ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle est l'erreur ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "l'initialisation f = 1 est répétée à chaque tour : elle écrase le produit accumulé"
+      },
+      {
+       "id": "B",
+       "text": "la boucle démarre à 0"
+      },
+      {
+       "id": "C",
+       "text": "le return est dans la boucle"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "supprimer la ligne f = 1 qui est dans la boucle"
+      },
+      {
+       "id": "B",
+       "text": "remplacer f = f * i par f = i"
+      },
+      {
+       "id": "C",
+       "text": "mettre return dans la boucle"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Que devrait renvoyer factorielle(5) ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "5"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "120"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "Une seule initialisation, avant la boucle.",
+    "factorielle(5) renvoie 120."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "5",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "120",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "int factorielle(int n) {\n    int f = 1;\n    for (int i = 1; i <= n; i++) {\n        f = f * i;\n    }\n    return f;\n}\nprintf(\"%d\", factorielle(5));",
+   "explanation": "L'initialisation d'un accumulateur se fait une seule fois, avant la boucle. Refaite à chaque tour, elle efface le travail des tours précédents : f garde la dernière valeur i = 5.",
+   "common_mistakes": [
+    "Déplacer f = 1 après la boucle (f n'existe plus).",
+    "Confondre avec le cas où l'initialisation est dans l'en-tête du for."
+   ]
+  },
+  "tags": [
+   "debug",
+   "c",
+   "accumulateur"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-FUN-007",
+  "title": "Compléter max2 et max3",
+  "module_id": "functions",
+  "type": "code_completion",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les deux trous. max3(5, 9, 2) doit renvoyer 9.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "def max2(a, b):\n    if ____:\n        return a\n    else:\n        return b\n\ndef max3(a, b, c):\n    return max2(____, max2(b, c))",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "condition pour renvoyer a",
+     "accepted": [
+      "a > b"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "hint": "premier argument de l'appel externe",
+     "accepted": [
+      "a",
+      "max2(a, b)",
+      "max2(a,b)"
+     ],
+     "points": 5
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "a > b"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "a",
+      "max2(a, b)",
+      "max2(a,b)"
+     ],
+     "points": 5
+    }
+   ],
+   "criteria": [
+    "max3(5, 9, 2) renvoie 9 ; max3(4, 1, 4) renvoie 4."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "def max2(a, b):\n    if a > b:\n        return a\n    else:\n        return b\n\ndef max3(a, b, c):\n    return max2(a, max2(b, c))",
+   "explanation": "max2 compare et renvoie le plus grand. max3 réutilise max2 : le max des trois est le plus grand de a et du max de b et c. Les appels s'imbriquent sans duplication de code.",
+   "common_mistakes": [
+    "Écrire a >= b (fonctionne aussi, mais la comparaison stricte suffit).",
+    "Appeler max3 récursivement sans définir max2."
+   ]
+  },
+  "tags": [
+   "completion",
+   "fonctions"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-FUN-008",
+  "title": "Fonction prix TTC en C",
+  "module_id": "functions",
+  "type": "code_completion",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les deux trous : prix_ttc(1000) doit afficher 1192.50.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "double prix_ttc(double ht) {\n    const ____ TVA = 0.1925;\n    return ht ____ (1 + TVA);\n}\nprintf(\"%.2f\", prix_ttc(1000));",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "type de la constante TVA",
+     "accepted": [
+      "double"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "hint": "opérateur du produit",
+     "accepted": [
+      "*"
+     ],
+     "points": 5
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "double"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "*"
+     ],
+     "points": 5
+    }
+   ],
+   "criteria": [
+    "prix_ttc(1000) vaut 1192.50."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "double prix_ttc(double ht) {\n    const double TVA = 0.1925;\n    return ht * (1 + TVA);\n}\nprintf(\"%.2f\", prix_ttc(1000));",
+   "explanation": "Le taux est une constante locale : const empêche toute modification. La fonction renvoie ht × (1 + TVA) ; l'affichage se fait avec %.2f.",
+   "common_mistakes": [
+    "Modifier la constante dans la fonction.",
+    "Oublier le return (la valeur transmise serait indéterminée)."
+   ]
+  },
+  "tags": [
+   "completion",
+   "c",
+   "constantes"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-FUN-009",
+  "title": "Le plus grand de deux nombres via une fonction",
+  "module_id": "functions",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Écrire une fonction max2(a, b) qui renvoie le plus grand des deux, puis un programme qui lit deux entiers et affiche le plus grand en appelant max2.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "2 lignes : deux entiers a et b.",
+   "output_format": "1 ligne : le plus grand des deux."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "12\n45\n",
+     "expected_output": "45"
+    },
+    {
+     "input": "45\n12\n",
+     "expected_output": "45"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "7\n7\n",
+     "expected_output": "7"
+    },
+    {
+     "input": "-5\n-2\n",
+     "expected_output": "-2"
+    },
+    {
+     "input": "0\n-1\n",
+     "expected_output": "0"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "def max2(a, b):\n    if a > b:\n        return a\n    else:\n        return b\n\na = int(input())\nb = int(input())\nprint(max2(a, b))",
+   "explanation": "La fonction contient la logique (un if et deux return) ; le programme principal lit les entrées et affiche le résultat renvoyé. Les égalités sont gérées : max2(7, 7) renvoie 7.",
+   "common_mistakes": [
+    "Mettre print dans la fonction au lieu de return.",
+    "Lire les entrées dans la fonction."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "fonctions"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-FUN-010",
+  "title": "Concevoir la fonction somme_carres",
+  "module_id": "functions",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Concevoir la fonction somme_carres(n) qui renvoie 1² + 2² + … + n² (pseudo-code, conventions du cours).",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel est le type du paramètre et du résultat ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "prompt": "Avec quelle valeur initialiser l'accumulateur s ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle mise à jour effectuer dans la boucle ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Quelle instruction renvoie le résultat ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "Que renvoie somme_carres(3) ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "entier"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "0"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "s ← s + i*i",
+      "s ← s + i × i",
+      "s←s+i*i",
+      "s ← s + i^2"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "retourner s",
+      "retourner(s)",
+      "return s"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "14"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": [
+       "entier"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": [
+       "0"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "s ← s + i*i",
+       "s ← s + i × i",
+       "s←s+i*i",
+       "s ← s + i^2"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "retourner s",
+       "retourner(s)",
+       "return s"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": [
+       "14"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Spécification : somme_carres(n : entier) : entier. Corps : s ← 0 ; pour i ← 1 à n faire s ← s + i × i ; fin pour ; retourner s. Pour n = 3 : 1 + 4 + 9 = 14. La variable s est locale à la fonction.",
+   "common_mistakes": [
+    "Déclarer s globale.",
+    "Retourner dans la boucle (résultat partiel).",
+    "Oublier l'initialisation (valeur indéterminée)."
+   ]
+  },
+  "tags": [
+   "construction",
+   "fonctions",
+   "pseudo-code"
+  ],
+  "status": "validated"
+ }
+]

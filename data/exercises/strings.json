@@ -1,0 +1,2096 @@
+[
+ {
+  "id": "ALG-STR-001",
+  "title": "Indices d'une chaîne",
+  "module_id": "strings",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Avec mot = \"Douala\", que valent len(mot), mot[0] et mot[-1] ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "6, 'D', 'a'"
+    },
+    {
+     "id": "B",
+     "text": "5, 'D', 'a'"
+    },
+    {
+     "id": "C",
+     "text": "6, 'a', 'D'"
+    },
+    {
+     "id": "D",
+     "text": "7, 'D', 'a'"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Une chaîne se manipule comme une liste de caractères : 6 lettres, mot[0] = 'D' (premier), mot[-1] = 'a' (dernier, indice négatif).",
+   "common_mistakes": [
+    "Oublier que len compte chaque lettre.",
+    "Croire que mot[-1] est une erreur."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "chaines"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STR-002",
+  "title": "Concaténation et répétition",
+  "module_id": "strings",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Que valent \"ab\" * 3 et \"INF\" + \"111\" ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "\"ababab\" et \"INF111\""
+    },
+    {
+     "id": "B",
+     "text": "\"ababab\" et 111"
+    },
+    {
+     "id": "C",
+     "text": "3 et \"INF111\""
+    },
+    {
+     "id": "D",
+     "text": "erreur pour les deux"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "* répète la chaîne, + concatène : \"ab\"*3 = \"ababab\", \"INF\"+\"111\" = \"INF111\". + ne s'applique qu'entre chaînes (\"INF\" + 111 serait une erreur).",
+   "common_mistakes": [
+    "Croire que * multiplie des nombres dans la chaîne.",
+    "Concaténer une chaîne et un nombre."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "chaines"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STR-003",
+  "title": "La fin d'une chaîne en C",
+  "module_id": "strings",
+  "type": "mcq",
+  "language": "c",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Comment une chaîne C comme char mot[] = \"INF111\" indique-t-elle sa fin ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "par le caractère '\\0' (code 0) rangé après la dernière lettre"
+    },
+    {
+     "id": "B",
+     "text": "par un compteur de longueur rangé dans la variable"
+    },
+    {
+     "id": "C",
+     "text": "elle n'a pas de fin marquée"
+    },
+    {
+     "id": "D",
+     "text": "par le caractère '\\n'"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "En C, une chaîne se termine par le caractère nul '\\0' : \"INF111\" occupe 7 octets (6 lettres + '\\0'). C'est lui qui permet aux boucles de savoir où s'arrêter.",
+   "common_mistakes": [
+    "Oublier le '\\0' quand on construit une chaîne à la main.",
+    "Confondre '\\0' et '\\n'."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "c",
+   "chaines"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STR-004",
+  "title": "Chaîne = tableau de caractères",
+  "module_id": "strings",
+  "type": "mcq",
+  "language": "algorithmique",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "En pseudo-code, comment traite-t-on une chaîne de caractères ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "comme un nombre indivisible"
+    },
+    {
+     "id": "B",
+     "text": "comme un tableau de caractères : mot[i] donne le caractère d'indice i"
+    },
+    {
+     "id": "C",
+     "text": "comme un tableau de nombres"
+    },
+    {
+     "id": "D",
+     "text": "on ne peut pas la parcourir"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "B"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Une chaîne est un tableau de caractères : on la parcourt case par case avec une boucle, du premier caractère au dernier (en C, jusqu'au '\\0').",
+   "common_mistakes": [
+    "Oublier que chaque caractère est une unité manipulable.",
+    "Confondre le mot entier et ses lettres."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "pseudo-code",
+   "chaines"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STR-005",
+  "title": "Expressions sur une chaîne",
+  "module_id": "strings",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "On exécute mot = \"Douala\". Donner le résultat de chaque expression.",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "mot = \"Douala\"\nprint(len(mot))\nprint(mot[0])\nprint(mot[-1])\nprint(mot[1:4])\nprint(mot[0] + mot[2])",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut len(mot) ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut mot[1:4] ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut mot[0] + mot[2] ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Que se passe-t-il avec mot[6] ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "IndexError : les indices valides vont de 0 à 5"
+      },
+      {
+       "id": "B",
+       "text": "il affiche 'a'"
+      },
+      {
+       "id": "C",
+       "text": "il ajoute une lettre"
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "prompt": "Que vaut mot[-1] ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "6"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "oua"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "Du"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "a"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "6",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "oua",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "Du",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": "a",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "len donne 6 ; mot[1:4] = caractères d'indices 1, 2, 3 (borne 4 exclue) = \"oua\" ; mot[0] + mot[2] concatène 'D' et 'u' = \"Du\" ; mot[-1] est le dernier caractère.",
+   "common_mistakes": [
+    "Inclure la borne finale dans le slicing.",
+    "Confondre indice et lettre."
+   ]
+  },
+  "tags": [
+   "trace",
+   "chaines"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STR-006",
+  "title": "Compter les voyelles d'un mot",
+  "module_id": "strings",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer le compteur de voyelles (a, e, i, o, u, y) du mot \"cameroun\" (sujet 3 du cours) :\nmot = \"cameroun\"\nv = 0\nfor ch in mot:\n    if ch in \"aeiouy\":\n        v += 1\nprint(v)",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "mot = \"cameroun\"\nv = 0\nfor ch in mot:\n    if ch in \"aeiouy\":\n        v += 1\nprint(v)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut v après le premier tour (c) ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut v après le deuxième tour (a) ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Combien de tours fait la boucle ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Qu'affiche le programme ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "0"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "1"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "8"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "4"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "0",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "1",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "8",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "4",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "La boucle parcourt les 8 lettres ; a, e, o, u sont voyelles → v = 4. L'opérateur in teste si le caractère appartient à la chaîne \"aeiouy\".",
+   "common_mistakes": [
+    "Oublier le y dans les voyelles.",
+    "Incrémenter v hors du if."
+   ]
+  },
+  "tags": [
+   "trace",
+   "voyelles"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STR-007",
+  "title": "Longueur d'une chaîne en C : le rôle du \\0",
+  "module_id": "strings",
+  "type": "trace",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer le calcul de la longueur de \"cacao\" sans strlen :\nchar mot[10] = \"cacao\";\nint lg = 0;\nwhile (mot[lg] != '\\0') {\n    lg++;\n}\nprintf(\"%d\", lg);",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "char mot[10] = \"cacao\";\nint lg = 0;\nwhile (mot[lg] != '\\0') {\n    lg++;\n}\nprintf(\"%d\", lg);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Combien de tours fait la boucle ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Qu'affiche le programme ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Quel est le rôle du caractère '\\0' ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "marquer la fin de la chaîne et arrêter la boucle"
+      },
+      {
+       "id": "B",
+       "text": "compter les lettres"
+      },
+      {
+       "id": "C",
+       "text": "ajouter un espace"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Que vaut mot[5] ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "5"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "5"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "\\0",
+      "'\\0'"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "5",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "5",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "\\0",
+       "'\\0'"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "\"cacao\" occupe 6 octets : 5 lettres (indices 0 à 4) puis '\\0' à l'indice 5. La boucle s'arrête quand elle rencontre ce marqueur : lg = 5.",
+   "common_mistakes": [
+    "Compter le '\\0' dans la longueur.",
+    "Partir de lg = 1."
+   ]
+  },
+  "tags": [
+   "trace",
+   "c",
+   "chaines"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STR-008",
+  "title": "Inverser une chaîne en C",
+  "module_id": "strings",
+  "type": "trace",
+  "language": "c",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Ce programme inverse le mot \"abcde\" par échanges symétriques :\nchar mot[6] = \"abcde\";\nint i = 0, j = 4;\nchar t;\nwhile (i < j) {\n    t = mot[i]; mot[i] = mot[j]; mot[j] = t;\n    i++; j--;\n}\nprintf(\"%s\", mot);",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "char mot[6] = \"abcde\";\nint i = 0, j = 4;\nchar t;\nwhile (i < j) {\n    t = mot[i]; mot[i] = mot[j]; mot[j] = t;\n    i++; j--;\n}\nprintf(\"%s\", mot);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel est le mot après le premier échange ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Combien d'échanges sont effectués ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Qu'affiche le programme ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Pourquoi la condition i < j (et pas i <= j) ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "au-delà, on ré-échangerait les paires déjà traitées"
+      },
+      {
+       "id": "B",
+       "text": "pour éviter un dépassement mémoire"
+      },
+      {
+       "id": "C",
+       "text": "aucune raison"
+      }
+     ]
+    }
+   ],
+   "expected_table": [
+    {
+     "echange": "tour 1 (i=0, j=4)",
+     "mot": "ebcda"
+    },
+    {
+     "echange": "tour 2 (i=1, j=3)",
+     "mot": "edcba"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "ebcda"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "2"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "edcba"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "ebcda",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "2",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "edcba",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ],
+    "Table de suivi complète": [
+     {
+      "echange": "tour 1 (i=0, j=4)",
+      "mot": "ebcda"
+     },
+     {
+      "echange": "tour 2 (i=1, j=3)",
+      "mot": "edcba"
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Échange a/e puis b/d : le caractère central (c) reste en place. Aller au-delà de la moitié ré-échangerait les paires et annulerait l'inversion.",
+   "common_mistakes": [
+    "Utiliser i <= j (double échange).",
+    "Oublier la variable temporaire t."
+   ]
+  },
+  "tags": [
+   "trace",
+   "c",
+   "inversion"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STR-009",
+  "title": "Parcours qui saute la première lettre",
+  "module_id": "strings",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce code veut afficher chaque lettre de \"mbeng\" sur une ligne :\nmot = \"mbeng\"\nfor i in range(1, len(mot)):\n    print(mot[i])",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "mot = \"mbeng\"\nfor i in range(1, len(mot)):\n    print(mot[i])",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Combien de lettres sont affichées ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle est l'erreur ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "la boucle démarre à l'indice 1 : le premier caractère (m) est sauté"
+      },
+      {
+       "id": "B",
+       "text": "range ne marche pas sur les chaînes"
+      },
+      {
+       "id": "C",
+       "text": "print est mal placé"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "range(len(mot))"
+      },
+      {
+       "id": "B",
+       "text": "range(1, len(mot) + 1)"
+      },
+      {
+       "id": "C",
+       "text": "range(len(mot) - 1)"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "4"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Parcours de 0 à len - 1.",
+    "Les 5 lettres sont affichées."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "4",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "mot = \"mbeng\"\nfor i in range(len(mot)):\n    print(mot[i])",
+   "explanation": "range(1, len(mot)) produit les indices 1 à 4 : la lettre d'indice 0 manque. Le parcours complet est range(len(mot)) ; on peut aussi parcourir directement les caractères : for ch in mot.",
+   "common_mistakes": [
+    "Décaler les indices au lieu de corriger la borne.",
+    "Utiliser range(1, len(mot) + 1) qui dépasse."
+   ]
+  },
+  "tags": [
+   "debug",
+   "parcours"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STR-010",
+  "title": "Concaténation dans le mauvais sens",
+  "module_id": "strings",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce code veut recopier le mot \"ALGO\" dans r mais il le reconstruit à l'envers :\nmot = \"ALGO\"\nr = \"\"\nfor ch in mot:\n    r = ch + r\nprint(r)",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "mot = \"ALGO\"\nr = \"\"\nfor ch in mot:\n    r = ch + r\nprint(r)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qu'affiche le programme ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle est l'erreur ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "r = ch + r place chaque nouveau caractère devant : on construit l'inverse"
+      },
+      {
+       "id": "B",
+       "text": "r devrait être un nombre"
+      },
+      {
+       "id": "C",
+       "text": "la boucle va trop vite"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction recopie le mot dans l'ordre ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "r = r + ch"
+      },
+      {
+       "id": "B",
+       "text": "r = ch + r reste correct"
+      },
+      {
+       "id": "C",
+       "text": "supprimer r = \"\""
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Ce même code (ch + r) serait-il utile ailleurs ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "oui : c'est exactement le moyen de construire le mot inversé"
+      },
+      {
+       "id": "B",
+       "text": "non, jamais"
+      },
+      {
+       "id": "C",
+       "text": "seulement pour les nombres"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "OGLA"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "Concaténation dans le bon ordre.",
+    "Sortie ALGO."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "OGLA",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "mot = \"ALGO\"\nr = \"\"\nfor ch in mot:\n    r = r + ch\nprint(r)",
+   "explanation": "L'ordre de la concaténation décide du sens : r = r + ch ajoute à la fin (copie), r = ch + r ajoute au début (inverse). Les deux versions sont utiles selon le but.",
+   "common_mistakes": [
+    "Confondre les deux ordres de concaténation.",
+    "Oublier d'initialiser r = \"\"."
+   ]
+  },
+  "tags": [
+   "debug",
+   "concatenation"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STR-011",
+  "title": "%c et %s confondus (C)",
+  "module_id": "strings",
+  "type": "debug",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce programme doit afficher le mot puis sa deuxième lettre :\nchar mot[10] = \"INF111\";\nprintf(\"%c\\n\", mot);\nprintf(\"%s\\n\", mot[1]);",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "char mot[10] = \"INF111\";\nprintf(\"%c\\n\", mot);\nprintf(\"%s\\n\", mot[1]);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel problème présente printf(\"%c\\n\", mot) ?",
+     "kind": "choice",
+     "points": 4,
+     "options": [
+      {
+       "id": "A",
+       "text": "%c attend un caractère : mot est une adresse, l'affichage est indéterminé"
+      },
+      {
+       "id": "B",
+       "text": "mot n'existe pas"
+      },
+      {
+       "id": "C",
+       "text": "%c affiche toute la chaîne"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Quel problème présente printf(\"%s\\n\", mot[1]) ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "%s attend l'adresse d'une chaîne : mot[1] est un caractère (code 78 = 'N')"
+      },
+      {
+       "id": "B",
+       "text": "%s n'existe pas"
+      },
+      {
+       "id": "C",
+       "text": "mot[1] vaut 'I'"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "printf(\"%s\\n\", mot); printf(\"%c\\n\", mot[1]);"
+      },
+      {
+       "id": "B",
+       "text": "printf(\"%c\\n\", mot); printf(\"%s\\n\", mot[1]); reste correct"
+      },
+      {
+       "id": "C",
+       "text": "utiliser %d pour les deux"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "%s avec la chaîne complète.",
+    "%c avec un seul caractère.",
+    "Affichage INF111 puis N."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "char mot[10] = \"INF111\";\nprintf(\"%s\\n\", mot);\nprintf(\"%c\\n\", mot[1]);",
+   "explanation": "%s affiche une chaîne (adresse de son début), %c un seul caractère. Inverser les deux produit des affichages indéterminés ou faux.",
+   "common_mistakes": [
+    "Utiliser %s sur un caractère.",
+    "Utiliser %c sur le tableau entier."
+   ]
+  },
+  "tags": [
+   "debug",
+   "c",
+   "formats"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STR-012",
+  "title": "Compter au-delà de la fin de chaîne",
+  "module_id": "strings",
+  "type": "debug",
+  "language": "c",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce programme doit afficher la longueur de la chaîne saisie (TD n°1, exercice 31) :\nchar mot[50];\nint lg = 0;\nscanf(\"%s\", mot);\nfor (int i = 0; i <= 50; i++) {\n    if (mot[i] != '\\0')\n        lg++;\n}\nprintf(\"%d\", lg);",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "char mot[50];\nint lg = 0;\nscanf(\"%s\", mot);\nfor (int i = 0; i <= 50; i++) {\n    if (mot[i] != '\\0')\n        lg++;\n}\nprintf(\"%d\", lg);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Pourquoi le résultat peut-il être faux ?",
+     "kind": "choice",
+     "points": 4,
+     "options": [
+      {
+       "id": "A",
+       "text": "après le '\\0', les cases du tableau contiennent n'importe quoi : elles sont comptées aussi"
+      },
+      {
+       "id": "B",
+       "text": "le tableau est trop grand"
+      },
+      {
+       "id": "C",
+       "text": "scanf ne remplit rien"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "De quel type est l'erreur ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "logique : le comptage ne s'arrête pas à la fin de la chaîne"
+      },
+      {
+       "id": "B",
+       "text": "syntaxe"
+      },
+      {
+       "id": "C",
+       "text": "exécution certaine"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "s'arrêter au '\\0' : while (mot[lg] != '\\0') lg++;"
+      },
+      {
+       "id": "B",
+       "text": "compter jusqu'à 50 et soustraire 1"
+      },
+      {
+       "id": "C",
+       "text": "utiliser printf"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Arrêt au '\\0'.",
+    "Longueur 8 pour \"cameroun\"."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "char mot[50];\nint lg = 0;\nscanf(\"%s\", mot);\nwhile (mot[lg] != '\\0') {\n    lg++;\n}\nprintf(\"%d\", lg);",
+   "explanation": "Seules les cases avant le '\\0' font partie de la chaîne ; les suivantes sont indéterminées. La boucle doit s'arrêter dès que mot[lg] vaut '\\0'.",
+   "common_mistakes": [
+    "Compter un nombre de cases fixe (50).",
+    "Inclure le '\\0' dans la longueur."
+   ]
+  },
+  "tags": [
+   "debug",
+   "c",
+   "chaines"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STR-013",
+  "title": "Compléter le compteur de voyelles",
+  "module_id": "strings",
+  "type": "code_completion",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les deux trous (sujet 3 du cours). Pour \"cameroun\", le programme affiche 4.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "mot = input()\nv = 0\nfor ch in mot:\n    if ch ____ \"aeiouy\":\n        v ____ 1\nprint(v)",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "opérateur d'appartenance",
+     "accepted": [
+      "in"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "hint": "incrémentation du compteur",
+     "accepted": [
+      "+=",
+      "+ ="
+     ],
+     "points": 5
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "in"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "+=",
+      "+ ="
+     ],
+     "points": 5
+    }
+   ],
+   "criteria": [
+    "Entrée cameroun → 4 ; entrée bcdfg → 0."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "mot = input()\nv = 0\nfor ch in mot:\n    if ch in \"aeiouy\":\n        v += 1\nprint(v)",
+   "explanation": "for ch in mot donne chaque lettre ; ch in \"aeiouy\" teste l'appartenance ; v += 1 compte. Le y compte comme voyelle (convention du cours).",
+   "common_mistakes": [
+    "Écrire == \"aeiouy\" (compare la lettre au mot entier).",
+    "Incrémenter hors du if."
+   ]
+  },
+  "tags": [
+   "completion",
+   "voyelles"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STR-014",
+  "title": "Compléter le test de palindrome",
+  "module_id": "strings",
+  "type": "code_completion",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les deux trous : on construit le mot inversé puis on le compare au mot saisi.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "mot = input()\nr = \"\"\nfor ch in mot:\n    r = ____ + r\nif r ____ mot:\n    print(\"palindrome\")\nelse:\n    print(\"non palindrome\")",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "façon de construire l'inverse (le caractère se place devant)",
+     "accepted": [
+      "ch"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "hint": "opérateur de comparaison",
+     "accepted": [
+      "=="
+     ],
+     "points": 5
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "ch"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "=="
+     ],
+     "points": 5
+    }
+   ],
+   "criteria": [
+    "kayak → palindrome ; kmer → non palindrome."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "mot = input()\nr = \"\"\nfor ch in mot:\n    r = ch + r\nif r == mot:\n    print(\"palindrome\")\nelse:\n    print(\"non palindrome\")",
+   "explanation": "r = ch + r construit l'inverse du mot ; un palindrome est égal à son inverse (kayak → kayak). La comparaison se fait avec ==.",
+   "common_mistakes": [
+    "Construire r dans l'ordre (r + ch) : la comparaison échouerait toujours.",
+    "Utiliser = au lieu de == dans le if."
+   ]
+  },
+  "tags": [
+   "completion",
+   "palindrome"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STR-015",
+  "title": "Longueur d'une chaîne sans strlen (C)",
+  "module_id": "strings",
+  "type": "code_completion",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les deux trous (TD n°1, exercice 31) : compter les caractères jusqu'au '\\0'.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "char mot[50];\nint lg = ____;\nscanf(\"%s\", mot);\n____ (mot[lg] != '\\0') {\n    lg++;\n}\nprintf(\"Longueur : %d\\n\", lg);",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "valeur initiale du compteur",
+     "accepted": [
+      "0"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "hint": "mot-clé de la boucle à condition",
+     "accepted": [
+      "while"
+     ],
+     "points": 5
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "0"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "while"
+     ],
+     "points": 5
+    }
+   ],
+   "criteria": [
+    "Longueur 8 pour cameroun ; longueur 1 pour a."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "char mot[50];\nint lg = 0;\nscanf(\"%s\", mot);\nwhile (mot[lg] != '\\0') {\n    lg++;\n}\nprintf(\"Longueur : %d\\n\", lg);",
+   "explanation": "On démarre à 0 et on avance tant que le caractère courant n'est pas le marqueur de fin '\\0'. lg contient alors le nombre de lettres (le '\\0' n'est pas compté).",
+   "common_mistakes": [
+    "Initialiser lg à 1.",
+    "Utiliser un for jusqu'à 50 (compte au-delà de la fin)."
+   ]
+  },
+  "tags": [
+   "completion",
+   "c",
+   "longueur"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STR-016",
+  "title": "Carte d'identité d'un mot",
+  "module_id": "strings",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Lire un mot (non vide) et afficher sa longueur, sa première et sa dernière lettre.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : le mot (non vide).",
+   "output_format": "3 lignes : « Longueur : <n> », « Premier : <c> », « Dernier : <c> »."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "Douala\n",
+     "expected_output": "Longueur : 6\nPremier : D\nDernier : a"
+    },
+    {
+     "input": "INF111\n",
+     "expected_output": "Longueur : 6\nPremier : I\nDernier : 1"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "a\n",
+     "expected_output": "Longueur : 1\nPremier : a\nDernier : a"
+    },
+    {
+     "input": "kmer\n",
+     "expected_output": "Longueur : 4\nPremier : k\nDernier : r"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "mot = input()\nprint(f\"Longueur : {len(mot)}\")\nprint(f\"Premier : {mot[0]}\")\nprint(f\"Dernier : {mot[-1]}\")",
+   "explanation": "len donne la longueur, mot[0] le premier caractère et mot[-1] le dernier. Pour un mot d'une lettre, premier et dernier sont identiques.",
+   "common_mistakes": [
+    "Utiliser mot[len(mot)] (hors de la chaîne) au lieu de mot[-1] ou mot[len(mot) - 1].",
+    "Oublier les deux-points dans les f-strings."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "chaines"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STR-017",
+  "title": "Voyelles et consonnes d'un mot",
+  "module_id": "strings",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Lire un mot en minuscules et afficher le nombre de voyelles (a, e, i, o, u, y — le y compte comme voyelle) et le nombre de consonnes.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : le mot en minuscules.",
+   "output_format": "2 lignes : « Voyelles : <v> » puis « Consonnes : <c> »."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "cameroun\n",
+     "expected_output": "Voyelles : 4\nConsonnes : 4"
+    },
+    {
+     "input": "kayak\n",
+     "expected_output": "Voyelles : 3\nConsonnes : 2"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "bcdfg\n",
+     "expected_output": "Voyelles : 0\nConsonnes : 5"
+    },
+    {
+     "input": "aeiouy\n",
+     "expected_output": "Voyelles : 6\nConsonnes : 0"
+    },
+    {
+     "input": "yaounde\n",
+     "expected_output": "Voyelles : 5\nConsonnes : 2"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "mot = input()\nv = 0\nc = 0\nfor ch in mot:\n    if ch in \"aeiouy\":\n        v += 1\n    else:\n        c += 1\nprint(f\"Voyelles : {v}\")\nprint(f\"Consonnes : {c}\")",
+   "explanation": "Un seul parcours suffit : chaque lettre est soit voyelle (in \"aeiouy\"), soit consonne. Pour kayak : a, y, a sont voyelles → 3 ; k, k sont consonnes → 2.",
+   "common_mistakes": [
+    "Oublier le y côté voyelles.",
+    "Faire deux parcours (correct mais plus long)."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "voyelles"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STR-018",
+  "title": "Substituer un caractère dans un mot",
+  "module_id": "strings",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Remettre dans l'ordre les étapes de l'algorithme qui remplace dans mot toutes les occurrences du caractère a par le caractère b (TD n°1, exercice 33).",
+  "instructions": [
+   "Remettre les étapes dans l'ordre logique de l'algorithme.",
+   "Aucun intrus : toutes les étapes sont utilisées."
+  ],
+  "content": {
+   "steps": [
+    {
+     "id": "A",
+     "text": "Lire(mot)"
+    },
+    {
+     "id": "B",
+     "text": "Lire(a, b)"
+    },
+    {
+     "id": "C",
+     "text": "pour i ← 0 à longueur(mot) - 1 faire"
+    },
+    {
+     "id": "D",
+     "text": "si mot[i] = a alors mot[i] ← b fin si"
+    },
+    {
+     "id": "E",
+     "text": "fin pour"
+    },
+    {
+     "id": "F",
+     "text": "Écrire(mot)"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "order_match",
+   "correct_answer": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "sub_answers": [
+    {
+     "id": "order",
+     "accepted": [
+      "A>B>C>D>E>F"
+     ],
+     "points": 10
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Ordre correct": "A → B → C → D → E → F",
+    "Corrigé": null,
+    "Intrus à écarter": null
+   },
+   "code": null,
+   "explanation": "On lit le mot et les deux caractères, on parcourt chaque position, on remplace mot[i] quand il vaut a, puis on affiche le mot modifié. Toutes les occurrences sont traitées.",
+   "common_mistakes": [
+    "S'arrêter à la première occurrence.",
+    "Oublier le fin pour."
+   ]
+  },
+  "tags": [
+   "construction",
+   "substitution",
+   "td1"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STR-019",
+  "title": "Concevoir le test de palindrome",
+  "module_id": "strings",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Concevoir l'algorithme qui détermine si un mot est un palindrome (identique à son inverse : kayak, radar).",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Comment construire l'inverse du mot ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "ajouter chaque caractère au début d'une nouvelle chaîne"
+      },
+      {
+       "id": "B",
+       "text": "ajouter chaque caractère à la fin"
+      },
+      {
+       "id": "C",
+       "text": "trier les lettres"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Comment conclure ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "comparer l'inverse au mot avec l'égalité : identiques → palindrome"
+      },
+      {
+       "id": "B",
+       "text": "compter les lettres"
+      },
+      {
+       "id": "C",
+       "text": "comparer la première et la dernière lettre seulement"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle est la conclusion pour \"kayak\" ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Quelle est la conclusion pour \"kmer\" ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "Combien de lettres a l'inverse de \"radar\" ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "palindrome"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "non palindrome"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "5"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "palindrome"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "non palindrome"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": [
+       "5"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Algorithme : inverse ← chaîne vide ; pour chaque caractère ch du mot : inverse ← ch + inverse ; si inverse = mot alors « palindrome » sinon « non palindrome ». Un mot est palindrome si et seulement s'il est égal à son inverse.",
+   "common_mistakes": [
+    "Comparer seulement la première et la dernière lettre (kmaak passerait).",
+    "Construire l'inverse dans l'ordre."
+   ]
+  },
+  "tags": [
+   "construction",
+   "palindrome"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-STR-020",
+  "title": "Occurrences d'une lettre dans un mot",
+  "module_id": "strings",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Concevoir l'algorithme qui compte combien de fois la lettre a apparaît dans un mot (pseudo-code).",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Avec quelle valeur initialiser le compteur c ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "prompt": "Que parcourt la boucle ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "chaque caractère du mot (indices 0 à longueur - 1)"
+      },
+      {
+       "id": "B",
+       "text": "seulement les voyelles"
+      },
+      {
+       "id": "C",
+       "text": "les mots de la phrase"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quel test déclenche l'incrémentation ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Combien de fois la lettre a apparaît-elle dans \"banane\" ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "Pourquoi ne pas s'arrêter à la première occurrence ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "on veut toutes les occurrences, pas seulement la première"
+      },
+      {
+       "id": "B",
+       "text": "pour économiser la mémoire"
+      },
+      {
+       "id": "C",
+       "text": "aucune raison"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "0"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "mot[i] = a",
+      "mot[i]=a",
+      "mot[i] = 'a'"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "2"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": [
+       "0"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "mot[i] = a",
+       "mot[i]=a",
+       "mot[i] = 'a'"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "2"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "c ← 0 ; pour i ← 0 à longueur(mot) - 1 : si mot[i] = a alors c ← c + 1 ; Écrire(c). Dans \"banane\", la lettre a apparaît 2 fois (indices 1 et 3).",
+   "common_mistakes": [
+    "Sortir de la boucle après la première occurrence.",
+    "Oublier d'initialiser le compteur."
+   ]
+  },
+  "tags": [
+   "construction",
+   "occurrences"
+  ],
+  "status": "validated"
+ }
+]

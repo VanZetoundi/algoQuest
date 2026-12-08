@@ -1,0 +1,491 @@
+{
+ "type": "course",
+ "id": "INF111",
+ "version": "1.1.0",
+ "generated": "2026-11-28",
+ "title": "INF111 — Introduction à l'algorithmique et à la programmation",
+ "description": "Banque d'exercices ALGO QUEST : 240 exercices de progression obligatoire et 30 défis transversaux. Public : L1 Informatique (Cameroun). Langages : Python (Pyodide), C (hors exécution) et pseudo-code.",
+ "modules": [
+  {
+   "id": "variables",
+   "name": "Module 1 — Objets, variables, types et actions élémentaires",
+   "count": 30,
+   "file": "exercises/variables.json",
+   "summary": "Tout programme manipule des données. Ce module apprend à les nommer, les typer, les lire, les afficher et les faire évoluer par affectation, en pseudo-code, en Python et en C.",
+   "objectives": [
+    "Citer les trois attributs d'une donnée : identificateur, valeur, type.",
+    "Déclarer, initialiser, lire et afficher des variables et des constantes.",
+    "Distinguer typage dynamique (Python) et typage statique (C).",
+    "Convertir correctement entre texte, entiers et réels.",
+    "Tracer une suite d'affectations et écrire un échange de deux variables."
+   ],
+   "sections": [
+    {
+     "title": "Une donnée = identificateur + valeur + type",
+     "body": "Une donnée manipulée par un algorithme est caractérisée par **trois attributs** :\n\n- l'**identificateur** : son nom (`prix`, `note1`) ;\n- la **valeur** : son contenu à un instant donné ;\n- le **type** : l'ensemble des valeurs possibles et des opérations permises.\n\nUne **variable** peut changer de valeur pendant l'exécution ; une **constante** garde la même valeur du début à la fin (un taux de TVA, par exemple).\n\n| Pseudo-code | Python | C | Exemple de valeur |\n|---|---|---|---|\n| entier | int | int | 42 |\n| réel | float | float / double | 3,14 |\n| booléen | bool | bool (`stdbool.h`) | vrai / faux |\n| caractère | str (longueur 1) | char | 'A' |\n| chaîne | str | `char[]` (tableau) | \"Douala\" |\n\n**Règles pour les identificateurs** (Python) : lettres, chiffres et `_` ; ne commence pas par un chiffre ; pas d'espace ni de tiret ; pas de mot réservé (`if`, `for`, `class`…) ; les majuscules comptent (`Note` ≠ `note`). Choisissez des noms parlants : `prix_ttc` plutôt que `x`."
+    },
+    {
+     "title": "Déclarer, lire, affecter, afficher",
+     "body": "L'**affectation** range une valeur dans une variable : on évalue d'abord le membre de droite, puis on stocke le résultat à gauche.\n\n```pseudo\nvar note1, note2, moyenne : réel\nconstante TVA = 0,1925\nLire(note1)\nLire(note2)\nmoyenne ← (note1 + note2) / 2\nÉcrire(moyenne)\n```\n\n```python\nTVA = 0.1925                       # convention : constante en majuscules\nnote1 = float(input())\nnote2 = float(input())\nmoyenne = (note1 + note2) / 2\nprint(f\"Moyenne : {moyenne:.2f}\")   # f-string, 2 décimales\n```\n\n```c\n#include <stdio.h>\n#define TVA 0.1925\nint main(void) {\n    float note1, note2, moyenne;\n    scanf(\"%f\", &note1);\n    scanf(\"%f\", &note2);\n    moyenne = (note1 + note2) / 2;\n    printf(\"Moyenne : %.2f\\n\", moyenne);\n    return 0;\n}\n```\n\nEn C, `scanf` demande l'**adresse** de la variable (`&note1`) et un **format** adapté au type : `%d` (int), `%f` (float), `%lf` (double), `%c` (char), `%s` (chaîne, sans `&`)."
+    },
+    {
+     "title": "Typage dynamique ou statique, conversions",
+     "body": "- **Python** : typage *dynamique*. Le type est attaché à la valeur ; une même variable peut changer de type (`x = 5` puis `x = \"cinq\"`).\n- **C** : typage *statique*. Le type est fixé à la déclaration et ne change jamais ; il faut déclarer avant d'utiliser.\n\n**`input()` renvoie toujours du texte** (`str`). Il faut convertir pour calculer :\n\n```python\nage = int(input())        # entier\ntaille = float(input())   # réel\nprint(\"25\" + \"5\")         # '255' : concaténation de textes\nprint(int(\"25\") + 5)      # 30   : addition d'entiers\n```\n\nEn C, le **cast** force la conversion d'un type vers un autre : `(float) total / 3`. Attention : `5 / 2` vaut `2` (division entière), alors que `(float) 5 / 2` vaut `2.5`. Le cast s'applique à l'opérande qui le suit immédiatement."
+    },
+    {
+     "title": "La chaîne de caractères en C",
+     "body": "Le C n'a pas de type « chaîne » : une chaîne est un **tableau de `char` terminé par le caractère `'\\0'`**.\n\n```c\nchar nom[] = \"Douala\";\n/* cases : 'D' 'o' 'u' 'a' 'l' 'a' '\\0'  → sizeof(nom) = 7, strlen(nom) = 6 */\n```\n\n- `strlen` (de `<string.h>`) ne compte pas le `'\\0'` ; `sizeof` le compte.\n- `'A'` (apostrophes) est **un caractère** ; `\"A\"` (guillemets) est **une chaîne** de deux cases (`'A'` et `'\\0'`)."
+    },
+    {
+     "title": "Schémas classiques et trace d'exécution",
+     "body": "**Tracer** un programme, c'est noter, instruction après instruction, la valeur de chaque variable.\n\n```python\na = 5\nb = 8\na = b          # a vaut 8, b vaut 8  → l'ancienne valeur de a est perdue !\nb = a\n```\n\n**Échange de deux variables** : il faut une variable auxiliaire.\n\n```pseudo\naux ← a\na ← b\nb ← aux\n```\n\n**Rotation de trois variables** (a ← b, b ← c, c ← ancien a) : une seule auxiliaire suffit si on sauvegarde `a` d'abord. **Échange sans auxiliaire** (entiers) : `a ← a + b ; b ← a - b ; a ← a - b`.\n\nEn Python, `a, b = b, a` fait l'échange directement."
+    }
+   ],
+   "key_points": [
+    "Une donnée = identificateur + valeur + type.",
+    "L'affectation évalue la droite puis écrit à gauche ; elle écrase l'ancienne valeur.",
+    "`input()` renvoie du texte : convertir avec `int()` ou `float()`.",
+    "En C : déclarer le type, `&` dans `scanf`, `'\\0'` à la fin des chaînes.",
+    "Échange = trois affectations avec une variable auxiliaire."
+   ],
+   "pitfalls": [
+    "Écrire `a = b` puis `b = a` en croyant échanger : la valeur de `a` est déjà perdue.",
+    "Oublier le `&` dans `scanf` ou utiliser un mauvais format (`%d` pour un `float`).",
+    "Additionner des textes au lieu de nombres (oubli du `int(...)` après `input()`).",
+    "Croire que `strlen` compte le `'\\0'` ou que `'A'` et `\"A\"` sont identiques."
+   ]
+  },
+  {
+   "id": "operators",
+   "name": "Module 2 — Opérateurs et expressions",
+   "count": 20,
+   "file": "exercises/operators.json",
+   "summary": "Les opérateurs permettent de former des expressions : calculs, comparaisons, conditions logiques. Savoir les évaluer dans le bon ordre est indispensable pour tracer et déboguer.",
+   "objectives": [
+    "Utiliser la division entière, le reste et la division réelle.",
+    "Appliquer correctement les priorités des opérateurs et les parenthèses.",
+    "Construire et évaluer des expressions booléennes (`and`, `or`, `not`).",
+    "Employer les affectations composées.",
+    "Extraire les chiffres d'un nombre avec le quotient et le reste."
+   ],
+   "sections": [
+    {
+     "title": "Opérateurs arithmétiques",
+     "body": "| Opération | Pseudo-code | Python | C |\n|---|---|---|---|\n| addition, soustraction, produit | `+ - *` | `+ - *` | `+ - *` |\n| division réelle | `/` | `/` | `/` sur des réels |\n| quotient entier | `div` | `//` | `/` sur des entiers |\n| reste | `mod` | `%` | `%` |\n| puissance | — | `**` | `pow()` (`<math.h>`) |\n\nExemples avec 17 et 5 : `17 // 5` → 3 ; `17 % 5` → 2 ; `17 / 5` → 3.4 en Python.\n\n**Piège du C** : si les deux opérandes sont entiers, `/` fait une **division entière** : `17 / 5` donne `3`. Pour obtenir `3.4`, au moins un opérande doit être réel : `17 / 5.0` ou `(float) 17 / 5`. Le format d'affichage compte aussi : `%d` pour un entier, `%f` pour un réel.\n\nRelation fondamentale : `n = (n div d) × d + (n mod d)`, avec `0 ≤ n mod d < d`."
+    },
+    {
+     "title": "Priorité des opérateurs",
+     "body": "Du plus prioritaire au moins prioritaire :\n\n1. parenthèses `( )` ;\n2. puissance ;\n3. `*`, `/`, `//`, `%` (de gauche à droite) ;\n4. `+`, `-` ;\n5. comparaisons (`<`, `<=`, `==`, `!=`…) ;\n6. `not`, puis `and`, puis `or`.\n\n```python\nmoyenne = a + b / 2       # = a + (b / 2)     ← probablement pas voulu\nmoyenne = (a + b) / 2     # moyenne correcte\n```\n\nEn cas de doute, **ajoutez des parenthèses** : elles ne coûtent rien et rendent l'intention lisible."
+    },
+    {
+     "title": "Comparaisons et expressions booléennes",
+     "body": "Une comparaison produit un **booléen** (vrai/faux). `=` affecte, `==` compare.\n\n| Pseudo-code | Python | C |\n|---|---|---|\n| `=` (égalité) | `==` | `==` |\n| `≠` | `!=` | `!=` |\n| `et` / `ou` / `non` | `and` / `or` / `not` | `&&` / `||` / `!` |\n\nTables de vérité à connaître : `A and B` est vrai seulement si les deux sont vrais ; `A or B` est faux seulement si les deux sont faux ; `not` inverse.\n\n```python\nx = 15\nprint(x > 10 and x < 20)   # True\nprint(x % 2 == 0)          # False (15 est impair)\nprint(not (x == 15))       # False\n```\n\n**Piège du C** : `if (x = 5)` *affecte* 5 à `x` puis teste la valeur (toujours vraie). Il faut écrire `if (x == 5)`."
+    },
+    {
+     "title": "Affectations composées",
+     "body": "Raccourcis pour modifier une variable à partir d'elle-même :\n\n| Forme longue | Forme composée |\n|---|---|\n| `s = s + 5` | `s += 5` |\n| `n = n - 1` | `n -= 1` |\n| `p = p * 2` | `p *= 2` |\n| `n = n // 10` | `n //= 10` |\n\nEn C, on dispose aussi de `i++` et `i--` (ajoute/retire 1). Ces écritures sont les briques des compteurs et des accumulateurs du module 4."
+    },
+    {
+     "title": "Extraire les chiffres d'un nombre",
+     "body": "Le **reste par 10** donne le dernier chiffre ; le **quotient par 10** supprime le dernier chiffre.\n\n```pseudo\nLire(n)                 { par exemple 347 }\nunite ← n mod 10        { 7 }\nn ← n div 10            { 34 }\ndizaine ← n mod 10      { 4 }\nn ← n div 10            { 3 }\ncentaine ← n            { 3 }\n```\n\nMême idée pour convertir des secondes : `h = s // 3600`, `reste = s % 3600`, `m = reste // 60`, `sec = reste % 60`. Ou rendre la monnaie : billets de 10 000 = `montant // 10000`, puis `montant % 10000` pour la suite."
+    }
+   ],
+   "key_points": [
+    "`div`/`//` donne le quotient, `mod`/`%` le reste, `/` la division réelle.",
+    "En C, deux entiers divisés donnent un entier.",
+    "Priorités : parenthèses, puissance, `* /`, `+ -`, comparaisons, `not`, `and`, `or`.",
+    "`=` affecte, `==` compare.",
+    "`n mod 10` extrait le dernier chiffre, `n div 10` le retire."
+   ],
+   "pitfalls": [
+    "Oublier les parenthèses : `a + b / 2` n'est pas la moyenne.",
+    "Afficher un résultat réel avec `%d` en C, ou diviser deux entiers en attendant un réel.",
+    "Écrire `=` à la place de `==` dans une condition.",
+    "Confondre `//` (Python) avec `div` (pseudo-code) dans un algorithme rendu en pseudo-code."
+   ]
+  },
+  {
+   "id": "conditions",
+   "name": "Module 3 — Structures alternatives",
+   "count": 30,
+   "file": "exercises/conditions.json",
+   "summary": "Une structure alternative permet d'exécuter une instruction ou une autre selon une condition. C'est la base de tout programme qui prend des décisions.",
+   "objectives": [
+    "Écrire des alternatives simples, doubles et en cascade dans les trois notations.",
+    "Distinguer le si imbriqué de la cascade `sinon si` / `elif`.",
+    "Ordonner correctement des tests de seuils.",
+    "Utiliser `switch` en C, avec `break`.",
+    "Construire des conditions composées (année bissextile, intervalles)."
+   ],
+   "sections": [
+    {
+     "title": "Alternative simple et double",
+     "body": "```pseudo\nsi note ≥ 10 alors\n    Écrire(\"Admis\")\nsinon\n    Écrire(\"Ajourné\")\nfin si\n```\n\n```python\nif note >= 10:\n    print(\"Admis\")\nelse:\n    print(\"Ajourné\")\n```\n\n```c\nif (note >= 10) {\n    printf(\"Admis\\n\");\n} else {\n    printf(\"Ajourné\\n\");\n}\n```\n\nPython marque les blocs par l'**indentation** et le deux-points `:` ; C utilise les accolades `{ }` et met la condition entre parenthèses ; le pseudo-code ferme avec `fin si`."
+    },
+    {
+     "title": "Cascade : sinon si / elif",
+     "body": "Quand il y a plus de deux cas, on enchaîne les tests. **Le premier test vrai l'emporte, les suivants sont ignorés.**\n\n```pseudo\nsi n ≥ 16 alors Écrire(\"Très bien\")\nsinon si n ≥ 14 alors Écrire(\"Bien\")\nsinon si n ≥ 12 alors Écrire(\"Assez bien\")\nsinon si n ≥ 10 alors Écrire(\"Passable\")\nsinon Écrire(\"Insuffisant\")\nfin si\n```\n\n```python\nif n >= 16:   print(\"Très bien\")\nelif n >= 14: print(\"Bien\")\nelif n >= 12: print(\"Assez bien\")\nelif n >= 10: print(\"Passable\")\nelse:         print(\"Insuffisant\")\n```\n\n**L'ordre compte.** On teste du seuil le plus exigeant au moins exigeant : si l'on teste `n >= 10` en premier, une note de 18 reçoit « Passable ». Un test toujours vrai placé trop tôt masque tous les suivants."
+    },
+    {
+     "title": "Si imbriqué",
+     "body": "Un **si imbriqué** est un `si` placé *dans* la branche d'un autre `si` : on n'examine le second critère que si le premier est satisfait.\n\n```python\nif age >= 18:\n    if permis:\n        print(\"Peut conduire\")\n    else:\n        print(\"Doit passer le permis\")\nelse:\n    print(\"Trop jeune\")\n```\n\nÀ ne pas confondre avec `sinon si`, qui enchaîne des cas *exclusifs* au même niveau. Un si imbriqué peut souvent se réécrire avec `and` : `if age >= 18 and permis:`."
+    },
+    {
+     "title": "Conditions composées",
+     "body": "On combine des comparaisons avec `et`, `ou`, `non`.\n\n**Appartenance à un intervalle** : `a <= x and x <= b` (en Python : `a <= x <= b`). En C on ne peut pas écrire `a <= x <= b` : il faut `a <= x && x <= b`.\n\n**Année bissextile** : divisible par 4 et non par 100, ou divisible par 400.\n\n```python\nbissextile = (an % 4 == 0 and an % 100 != 0) or an % 400 == 0\n```\n\nVérifications : 2024 → vrai ; 1900 → faux ; 2000 → vrai.\n\n**Élément médian de trois nombres** : celui qui n'est ni le plus petit ni le plus grand ; on teste les cas `a ≤ b ≤ c`, `c ≤ b ≤ a`, etc., ou on trie les trois valeurs par échanges."
+    },
+    {
+     "title": "switch en C",
+     "body": "Pour choisir selon **la valeur d'un entier ou d'un caractère**, le C propose `switch` :\n\n```c\nswitch (jour) {\n    case 1: printf(\"Lundi\\n\");    break;\n    case 2: printf(\"Mardi\\n\");    break;\n    case 6:\n    case 7: printf(\"Week-end\\n\"); break;\n    default: printf(\"Jour invalide\\n\");\n}\n```\n\n- `break` termine le `case`. **Sans `break`, l'exécution continue dans les `case` suivants** (« fall-through ») : c'est la faute la plus fréquente.\n- `default` traite tous les autres cas.\n- `switch` ne teste que l'égalité avec des constantes : pas d'intervalle (`n >= 10`) ni de réel.\n- Une calculatrice se code naturellement avec `switch (operateur)` sur un `char`."
+    }
+   ],
+   "key_points": [
+    "Le premier test vrai de la cascade est le seul exécuté.",
+    "Tester d'abord les seuils les plus exigeants.",
+    "Si imbriqué ≠ sinon si : le premier vérifie un critère dans un autre.",
+    "Bissextile : `(an % 4 == 0 and an % 100 != 0) or an % 400 == 0`.",
+    "`break` à la fin de chaque `case` d'un `switch`."
+   ],
+   "pitfalls": [
+    "Oublier les deux-points ou l'indentation en Python.",
+    "Écrire `=` au lieu de `==` dans la condition.",
+    "Mettre un test trop général en premier (`n >= 10` avant `n >= 16`).",
+    "Oublier `break` dans un `switch` ; oublier `&` dans un `scanf` précédant le test."
+   ]
+  },
+  {
+   "id": "loops",
+   "name": "Module 4 — Boucles et itérations",
+   "count": 30,
+   "file": "exercises/loops.json",
+   "summary": "Une boucle répète un bloc d'instructions. Choisir la bonne boucle, initialiser, tester et mettre à jour correctement : ce sont les quatre gestes de ce module.",
+   "objectives": [
+    "Choisir entre `pour` (nombre de tours connu) et `tant que` (condition d'arrêt).",
+    "Lire exactement les bornes de `range` et du `for` en C.",
+    "Écrire accumulateurs, compteurs et boucles à sentinelle.",
+    "Imbriquer des boucles (tables, figures).",
+    "Traduire un `pour` en `tant que` et inversement."
+   ],
+   "sections": [
+    {
+     "title": "La boucle pour",
+     "body": "Quand on **connaît le nombre de tours**, on utilise `pour`.\n\n```pseudo\npour i ← 1 à n faire\n    s ← s + i\nfin pour\n```\n\n```python\nfor i in range(1, n + 1):   # i = 1, 2, …, n\n    s += i\n```\n\n```c\nfor (i = 1; i <= n; i++) {\n    s += i;\n}\n```\n\n**`range(a, b)` va de `a` inclus à `b` exclu.** `range(5)` donne 0, 1, 2, 3, 4 ; `range(1, 5)` donne 1, 2, 3, 4 ; `range(10, 0, -2)` donne 10, 8, 6, 4, 2. Le `for` du C a trois parties : **initialisation ; condition ; mise à jour** — `for (i = 0; i < 5; i++)` exécute 5 tours."
+    },
+    {
+     "title": "La boucle tant que",
+     "body": "Quand on ne connaît **pas** le nombre de tours, on répète *tant qu'*une condition est vraie.\n\n```pseudo\ntant que n > 0 faire\n    Écrire(n)\n    n ← n - 1\nfin tant que\n```\n\n```python\nwhile n > 0:\n    print(n)\n    n -= 1          # mise à jour indispensable\n```\n\nLes quatre gestes : **initialiser** avant la boucle, **tester** la condition, **exécuter** le corps, **mettre à jour** la variable testée. Oublier la mise à jour donne une **boucle infinie**. Le corps peut ne jamais s'exécuter si la condition est fausse dès le départ.\n\nEn C, `do { … } while (condition);` exécute le corps **au moins une fois** puis teste : idéal pour redemander une saisie tant qu'elle est invalide."
+    },
+    {
+     "title": "Accumulateur, compteur, sentinelle",
+     "body": "**Accumulateur** : une variable initialisée à l'élément neutre (0 pour une somme, 1 pour un produit) puis mise à jour à chaque tour.\n\n```python\ns = 0                    # initialisation AVANT la boucle\nfor i in range(1, n + 1):\n    s += i               # et non  s = i\n```\n\n**Compteur** : même principe avec `c += 1` quand une condition est remplie.\n\n**Sentinelle (marqueur de fin)** : une valeur spéciale qui arrête la saisie.\n\n```python\nsomme = 0\nx = int(input())\nwhile x >= 0:            # un nombre négatif termine la suite\n    somme += x\n    x = int(input())\nprint(somme)\n```\n\nLa première lecture se fait *avant* la boucle, les suivantes *à la fin* du corps."
+    },
+    {
+     "title": "Boucles imbriquées",
+     "body": "Une boucle dans une boucle : le corps interne s'exécute entièrement à chaque tour de la boucle externe. Avec `n` tours externes et `m` internes, le corps interne s'exécute `n × m` fois.\n\n```python\nfor i in range(1, 4):          # lignes\n    for j in range(i):          # étoiles de la ligne\n        print(\"*\", end=\"\")\n    print()                     # retour à la ligne\n```\n\nAffiche une pyramide : 1, 2 puis 3 étoiles. Les tables de multiplication se construisent de la même façon."
+    },
+    {
+     "title": "Pour ↔ tant que, et algorithmes types",
+     "body": "Tout `pour` se réécrit en `tant que` :\n\n```pseudo\ni ← 1\ntant que i ≤ n faire\n    s ← s + i\n    i ← i + 1\nfin tant que\n```\n\n**Factorielle** : `f ← 1` puis `f ← f * i` pour `i` de 2 à `n`.\n\n**Nombre premier** : tester les diviseurs de 2 à √n ; dès qu'un reste vaut 0, ce n'est pas un nombre premier.\n\n**Algorithme d'Euclide (PGCD)** :\n\n```pseudo\ntant que b ≠ 0 faire\n    r ← a mod b\n    a ← b\n    b ← r\nfin tant que\nÉcrire(a)\n```\n\nL'algorithme se termine car le reste décroît strictement."
+    }
+   ],
+   "key_points": [
+    "`pour` si le nombre de tours est connu, `tant que` sinon.",
+    "`range(a, b)` exclut `b` ; le `for` du C : initialisation ; condition ; mise à jour.",
+    "Initialiser avant la boucle ; mettre à jour dans la boucle.",
+    "Somme : accumulateur à 0 ; produit : accumulateur à 1.",
+    "`do-while` exécute au moins une fois."
+   ],
+   "pitfalls": [
+    "Boucle infinie : variable de la condition jamais modifiée.",
+    "Erreur d'un tour : `range(1, n)` au lieu de `range(1, n + 1)`.",
+    "`s = i` au lieu de `s += i` ; accumulateur remis à zéro dans la boucle.",
+    "Dépasser la taille d'un tableau en C avec `<=` au lieu de `<`."
+   ]
+  },
+  {
+   "id": "functions",
+   "name": "Module 5 — Fonctions et procédures",
+   "count": 10,
+   "file": "exercises/functions.json",
+   "summary": "Une fonction est un sous-programme nommé qui reçoit des paramètres et renvoie un résultat. Elle évite de recopier du code et rend un programme lisible, testable et réutilisable.",
+   "objectives": [
+    "Lire l'en-tête d'une fonction : nom, paramètres formels, type du résultat.",
+    "Distinguer `return` et `print`.",
+    "Différencier paramètres formels et arguments d'appel.",
+    "Écrire des fonctions simples en pseudo-code, Python et C.",
+    "Suivre une trace d'appels imbriqués."
+   ],
+   "sections": [
+    {
+     "title": "Anatomie d'une fonction",
+     "body": "L'**en-tête** donne trois informations : le **nom**, les **paramètres formels** (avec leur type) et le **type du résultat**.\n\n```pseudo\nfonction aire(L, l : réel) : réel\n    retourner L * l\nfin fonction\n```\n\n```python\ndef aire(L, l):\n    return L * l\n```\n\n```c\nfloat aire(float L, float l) {\n    return L * l;\n}\n```\n\nEn C, le type du résultat s'écrit **avant** le nom et chaque paramètre est typé ; `void` indique qu'une fonction ne renvoie rien (une **procédure**)."
+    },
+    {
+     "title": "Paramètres, arguments et appel",
+     "body": "Les **paramètres formels** (`L`, `l`) sont les noms utilisés dans la définition ; les **arguments** (valeurs réelles) apparaissent à l'**appel** :\n\n```python\nsurface = aire(5, 3)     # arguments : 5 et 3 → surface vaut 15\n```\n\nLes arguments sont associés aux paramètres **dans l'ordre**. Le résultat de l'appel est une valeur qu'on peut ranger dans une variable, afficher ou utiliser dans une expression : `aire(2, 3) + aire(1, 1)`.\n\nLes variables créées dans une fonction sont **locales** : elles n'existent qu'à l'intérieur et disparaissent à la fin de l'appel."
+    },
+    {
+     "title": "return ou print ?",
+     "body": "- `return` **renvoie** une valeur à l'appelant et **termine** la fonction.\n- `print` **affiche** à l'écran mais ne renvoie rien (la fonction renvoie alors `None` en Python).\n\n```python\ndef double(x):\n    print(2 * x)       # affiche, mais renvoie None\n\ny = double(4) + 1      # TypeError : None + 1\n```\n\nÉcrivez des fonctions qui **calculent et renvoient** ; affichez dans le programme principal. Oublier `return` est l'erreur classique.\n\nFonction qui calcule un maximum :\n\n```python\ndef max2(a, b):\n    if a > b:\n        return a\n    return b\n\ndef max3(a, b, c):\n    return max2(a, max2(b, c))     # une fonction peut en appeler une autre\n```"
+    },
+    {
+     "title": "Initialisations et accumulateurs dans une fonction",
+     "body": "L'initialisation d'un accumulateur se fait **avant** la boucle, pas dedans :\n\n```c\nint somme_carres(int n) {\n    int s = 0;                       /* une seule fois */\n    for (int i = 1; i <= n; i++)\n        s += i * i;\n    return s;\n}\n```\n\nPlacer `s = 0` dans la boucle remet la somme à zéro à chaque tour : seul le dernier terme est conservé. En C, une fonction doit être **déclarée avant** son premier appel (définie plus haut, ou annoncée par un prototype `int somme_carres(int n);`)."
+    }
+   ],
+   "key_points": [
+    "En-tête = nom + paramètres formels + type du résultat.",
+    "`return` renvoie et arrête ; `print` ne fait qu'afficher.",
+    "Arguments associés aux paramètres dans l'ordre.",
+    "Variables locales : invisibles hors de la fonction.",
+    "Une fonction peut en appeler une autre."
+   ],
+   "pitfalls": [
+    "Oublier `return` (le résultat vaut `None`).",
+    "Utiliser `print` à la place de `return` puis réutiliser le résultat.",
+    "Réinitialiser l'accumulateur à chaque tour de boucle.",
+    "Inverser l'ordre des arguments à l'appel."
+   ]
+  },
+  {
+   "id": "arrays",
+   "name": "Module 6 — Tableaux et listes : remplissage et manipulation",
+   "count": 40,
+   "file": "exercises/arrays.json",
+   "summary": "Un tableau (liste en Python) range plusieurs valeurs du même usage sous un seul nom, accessibles par leur indice. Les parcours de tableaux sont la matière première de presque tous les algorithmes.",
+   "objectives": [
+    "Manier les indices (de 0 à n-1), le slicing et les méthodes de liste.",
+    "Éviter les accès hors bornes.",
+    "Écrire les parcours types : somme, moyenne, compteur, maximum, minimum.",
+    "Inverser un tableau, décaler, insérer et supprimer.",
+    "Remplir un tableau avec contrôle de saisie."
+   ],
+   "sections": [
+    {
+     "title": "Indices et accès",
+     "body": "**La convention du cours : les indices commencent à 0.** Un tableau de `n` éléments a pour indices `0, 1, …, n-1` ; le dernier est `T[n-1]`.\n\n```python\nT = [12, 7, 45, 3, 28]\nT[0]     # 12   (premier)\nT[4]     # 28   (dernier)\nT[-1]    # 28   (indice négatif : on compte depuis la fin)\nT[5]     # IndexError : l'indice 5 dépasse (0 à 4)\nlen(T)   # 5\n```\n\n```c\nint T[5] = {12, 7, 45, 3, 28};   /* taille fixée à la déclaration */\nT[2] = 50;                       /* modification d'une case */\n```\n\nEn C, **aucune vérification** : `T[5]` ou `T[-1]` lit ou écrit hors du tableau (comportement indéfini, souvent sans message). La taille doit être connue et on la garde dans une variable (`n`)."
+    },
+    {
+     "title": "Listes Python : slicing et méthodes",
+     "body": "**Slicing** : `T[a:b]` va de `a` inclus à `b` **exclu**.\n\n```python\nT = [12, 7, 45, 3, 28]\nT[1:3]    # [7, 45]\nT[:2]     # [12, 7]     (équivaut à T[0:2])\nT[2:]     # [45, 3, 28]\nT[::-1]   # [28, 3, 45, 7, 12]   (liste inversée)\n```\n\n| Méthode | Effet |\n|---|---|\n| `T.append(x)` | ajoute `x` à la fin |\n| `T.pop()` | retire et renvoie le dernier |\n| `T.insert(i, x)` | insère `x` à l'indice `i` |\n| `T.sort()` | trie **la liste elle-même** (renvoie `None`) |\n| `x in T` | `True` si `x` est dans la liste |\n| `max(T)`, `min(T)`, `sum(T)` | maximum, minimum, somme |\n\nAttention : `append` et `sort` **modifient** la liste ; `sorted(T)` renvoie une nouvelle liste triée."
+    },
+    {
+     "title": "Parcours types",
+     "body": "Deux façons de parcourir en Python : par **indice** (`for i in range(len(T))`) ou par **valeur** (`for x in T`).\n\n```python\n# Somme et moyenne\ns = 0\nfor x in T:\n    s += x\nmoyenne = s / len(T)\n\n# Compter les éléments pairs\nc = 0\nfor x in T:\n    if x % 2 == 0:\n        c += 1\n\n# Maximum : initialiser avec le PREMIER élément, pas avec 0\nm = T[0]\nfor i in range(1, len(T)):\n    if T[i] > m:\n        m = T[i]\n```\n\nPour le minimum, même schéma avec `<`. Initialiser le maximum à 0 est faux si tous les éléments sont négatifs.\n\n**Remplir avec contrôle de saisie** : on redemande tant que la valeur lue est invalide.\n\n```pseudo\npour i ← 0 à N-1 faire\n    Lire(x)\n    tant que x < 0 faire\n        Lire(x)\n    fin tant que\n    T[i] ← x\nfin pour\n```"
+    },
+    {
+     "title": "Inverser, décaler, insérer, supprimer",
+     "body": "**Inversion** : on échange `T[i]` et `T[n-1-i]` pour `i` allant de 0 à `n//2 - 1` seulement (**la moitié** des cases ; sinon chaque paire est échangée deux fois et le tableau revient à l'état initial).\n\n```python\nn = len(T)\nfor i in range(n // 2):\n    T[i], T[n - 1 - i] = T[n - 1 - i], T[i]\n```\n\n**Décalage à droite d'un cran** (pour libérer une place) : on part de la **fin** pour ne rien écraser.\n\n```pseudo\ni ← n - 1\ntant que i ≥ p faire\n    T[i+1] ← T[i]\n    i ← i - 1\nfin tant que\nT[p] ← x\nn ← n + 1\n```\n\n**Suppression en position p** : décaler vers la gauche les éléments de `p+1` à `n-1` (`T[i] ← T[i+1]`), puis `n ← n - 1`.\n\n**Permutation circulaire** : sauvegarder la dernière case, décaler tout le reste d'un cran, puis replacer la sauvegarde en première case."
+    }
+   ],
+   "key_points": [
+    "Indices de 0 à n-1 ; dernier élément `T[n-1]`.",
+    "Slicing : borne de fin exclue.",
+    "`append`, `pop`, `sort` modifient la liste.",
+    "Maximum/minimum : initialiser avec `T[0]`.",
+    "Décaler vers la droite en partant de la fin."
+   ],
+   "pitfalls": [
+    "`IndexError` : indice égal à la taille (`range(1, 4)` sur 3 éléments).",
+    "Accumulateur de somme initialisé à 1 au lieu de 0.",
+    "Modifier une liste pendant qu'on la parcourt.",
+    "Inverser sur toutes les cases au lieu de la moitié ; saisir plus de valeurs que la taille du tableau en C."
+   ]
+  },
+  {
+   "id": "searching",
+   "name": "Module 7 — Recherche : séquentielle, sentinelle, pivot, minimum, maximum, décalage",
+   "count": 20,
+   "file": "exercises/searching.json",
+   "summary": "Chercher une valeur dans un tableau est l'une des opérations les plus fréquentes. On étudie la recherche séquentielle (avec indicateur, arrêt ou sentinelle), le comptage d'occurrences, le couple maximum/minimum et la dichotomie sur tableau trié.",
+   "objectives": [
+    "Écrire une recherche séquentielle correcte (avec et sans arrêt).",
+    "Utiliser un indicateur de succès ou une sentinelle.",
+    "Compter ou lister toutes les occurrences.",
+    "Trouver maximum et minimum en un seul parcours.",
+    "Appliquer et tracer la dichotomie ; insérer dans un tableau trié."
+   ],
+   "sections": [
+    {
+     "title": "Recherche séquentielle",
+     "body": "On compare `x` à chaque case, de la première à la dernière, **jusqu'à trouver** ou jusqu'à épuisement du tableau.\n\n```python\ndef chercher(T, x):\n    for i in range(len(T)):\n        if T[i] == x:\n            return i          # trouvé : on s'arrête\n    return -1                 # APRÈS la boucle : parcours terminé sans succès\n```\n\n**Erreur classique** : mettre `return -1` dans la boucle (au premier élément différent) : on conclut « absent » alors qu'on n'a regardé qu'une case. La conclusion « absent » n'est possible qu'**après** avoir tout parcouru.\n\nVersion avec **indicateur** (booléen de succès) :\n\n```c\nint pos = -1;\nbool trouve = false;\nfor (int i = 0; i < n && !trouve; i++) {\n    if (T[i] == x) { trouve = true; pos = i; }   /* mettre l'indicateur à jour ! */\n}\n```\n\nComplexité : au pire `n` comparaisons."
+    },
+    {
+     "title": "La sentinelle",
+     "body": "On place `x` dans une **case supplémentaire** `T[n]` : la boucle `tant que T[i] ≠ x` s'arrête alors **toujours**, sans tester la fin du tableau à chaque tour.\n\n```pseudo\nT[n] ← x\ni ← 0\ntant que T[i] ≠ x faire\n    i ← i + 1\nfin tant que\nsi i < n alors Écrire(\"trouvé en \", i)\nsinon Écrire(\"absent\")\nfin si\n```\n\nAprès la boucle : `i < n` signifie **trouvé**, `i = n` signifie **absent** (on est tombé sur la sentinelle). Oublier ce second test donne une réponse fausse quand `x` est absent. Le tableau doit avoir une case de réserve."
+    },
+    {
+     "title": "Occurrences, maximum et minimum",
+     "body": "**Compter** les occurrences : parcourir *tout* le tableau avec un compteur. **Lister les positions** : ajouter `i` dans une liste à chaque égalité.\n\n```python\npositions = []\nfor i in range(len(T)):\n    if T[i] == x:\n        positions.append(i)\n```\n\n**Maximum et minimum en un seul parcours** : initialiser `max` et `min` avec `T[0]`, puis comparer chaque élément aux deux.\n\n```pseudo\nmax ← T[0]\nmin ← T[0]\npour i ← 1 à n-1 faire\n    si T[i] > max alors max ← T[i] fin si\n    si T[i] < min alors min ← T[i] fin si\nfin pour\n```"
+    },
+    {
+     "title": "Recherche dichotomique",
+     "body": "**Précondition : le tableau est trié.** On regarde la case du milieu et on élimine la moitié qui ne peut pas contenir `x`.\n\n```c\nint g = 0, d = n - 1, pos = -1;\nwhile (g <= d && pos == -1) {\n    int m = (g + d) / 2;\n    if (T[m] == x)      pos = m;\n    else if (T[m] < x)  g = m + 1;   /* x est à droite */\n    else                d = m - 1;   /* x est à gauche */\n}\n```\n\nExemple : `T = {3, 8, 12, 17, 23, 31, 40, 55}`, `x = 40` : `m = 3` (17 < 40) → `g = 4` ; `m = 5` (31 < 40) → `g = 6` ; `m = 6` → trouvé. Trois comparaisons au lieu de sept.\n\nChaque tour divise la zone par 2 : environ log₂(n) comparaisons. **Inverser `g` et `d` ou les mises à jour** fait boucler ou rate la valeur."
+    },
+    {
+     "title": "Insérer dans un tableau trié",
+     "body": "Pour garder le tableau trié : 1) **trouver** la position `p` (premier élément supérieur à `x`) ; 2) **décaler** vers la droite les éléments de `p` à `n-1` en partant de la fin ; 3) écrire `x` en `T[p]` ; 4) `n ← n + 1`."
+    }
+   ],
+   "key_points": [
+    "Séquentielle : « absent » se conclut après tout le parcours.",
+    "Indicateur ou sentinelle : penser à les mettre à jour / tester `i < n`.",
+    "Maximum et minimum : initialiser avec `T[0]`.",
+    "Dichotomie : tableau trié obligatoire, zone divisée par 2.",
+    "Insertion triée : décaler à droite en partant de la fin."
+   ],
+   "pitfalls": [
+    "`return -1` placé dans la boucle.",
+    "Indicateur de succès jamais mis à jour.",
+    "Sentinelle : ne pas distinguer `i < n` de `i = n`.",
+    "Dichotomie sur un tableau non trié ; bornes `g` et `d` mal mises à jour."
+   ]
+  },
+  {
+   "id": "sorting",
+   "name": "Module 8 — Tris : bulles, insertion, sélection, rapide, fusion, comptage, fusionner, partitionner",
+   "count": 20,
+   "file": "exercises/sorting.json",
+   "summary": "Trier, c'est ranger les éléments d'un tableau dans l'ordre. On étudie plusieurs méthodes élémentaires (sélection, bulles, insertion), le tri rapide par partition, la fusion de listes triées et le tri par comptage.",
+   "objectives": [
+    "Expliquer et tracer les tris par sélection, à bulles et par insertion.",
+    "Écrire l'échange de deux cases en Python et en C.",
+    "Compter comparaisons et échanges.",
+    "Comprendre la partition du tri rapide et la fusion de deux listes triées.",
+    "Connaître le principe du tri par comptage."
+   ],
+   "sections": [
+    {
+     "title": "Échanger deux cases",
+     "body": "Tous les tris reposent sur l'échange.\n\n```python\nT[i], T[j] = T[j], T[i]\n```\n\n```c\nint aux = T[i];\nT[i] = T[j];\nT[j] = aux;        /* l'auxiliaire est indispensable en C */\n```"
+    },
+    {
+     "title": "Tri par sélection",
+     "body": "**Principe** : pour chaque position `i`, chercher le **plus petit** élément de la zone `T[i..n-1]` puis l'échanger avec `T[i]`.\n\n```python\ndef tri_selection(T):\n    n = len(T)\n    for i in range(n - 1):\n        imin = i\n        for j in range(i + 1, n):\n            if T[j] < T[imin]:      # on compare au MINIMUM courant\n                imin = j\n        T[i], T[imin] = T[imin], T[i]\n```\n\nTrace sur `[64, 25, 12, 22]` : i=0 → min 12, échange → `[12, 25, 64, 22]` ; i=1 → min 22 → `[12, 22, 64, 25]` ; i=2 → min 25 → `[12, 22, 25, 64]`.\n\n**Coût** : pour 5 éléments, 4+3+2+1 = **10 comparaisons** quel que soit le contenu, et **au plus 4 échanges** (n-1). En général n(n-1)/2 comparaisons."
+    },
+    {
+     "title": "Tri à bulles",
+     "body": "**Principe** : comparer les voisins `T[j]` et `T[j+1]` et les échanger s'ils sont dans le mauvais ordre. Après chaque **passe**, le plus grand élément de la zone est à sa place, tout à droite.\n\n```python\ndef tri_bulles(T):\n    n = len(T)\n    for passe in range(n - 1):\n        echange = False\n        for j in range(n - 1 - passe):      # la borne diminue à chaque passe\n            if T[j] > T[j + 1]:\n                T[j], T[j + 1] = T[j + 1], T[j]\n                echange = True\n        if not echange:                      # aucun échange : déjà trié\n            break\n```\n\nLa borne `n - 1 - passe` évite de lire `T[j+1]` hors du tableau. L'**indicateur d'échange** permet de s'arrêter dès qu'une passe ne modifie plus rien : un tableau déjà trié se traite en une seule passe. Inverser le sens de la comparaison (`<` au lieu de `>`) trie en ordre décroissant."
+    },
+    {
+     "title": "Tri par insertion",
+     "body": "**Principe** : la partie gauche `T[0..i-1]` est triée ; on prend `T[i]` et on l'**insère** à sa place en décalant vers la droite les éléments plus grands.\n\n```python\ndef tri_insertion(T):\n    for i in range(1, len(T)):\n        x = T[i]\n        j = i - 1\n        while j >= 0 and T[j] > x:\n            T[j + 1] = T[j]       # décalage vers la DROITE\n            j -= 1\n        T[j + 1] = x\n```\n\nOn décale **vers la droite** pour faire de la place ; décaler dans l'autre sens écrase des valeurs. Trace sur `[5, 2, 4]` : i=1, x=2 → `[2, 5, 4]` ; i=2, x=4 → `[2, 4, 5]`."
+    },
+    {
+     "title": "Tri rapide : la partition",
+     "body": "On choisit un **pivot** (ici le dernier élément) et on regroupe à gauche les éléments plus petits, à droite les autres (méthode de Lomuto) ; le pivot est alors **à sa place définitive**. On recommence sur les deux zones.\n\n```python\ndef partition(T, lo, hi):\n    pivot = T[hi]\n    i = lo - 1\n    for j in range(lo, hi):\n        if T[j] < pivot:\n            i += 1\n            T[i], T[j] = T[j], T[i]\n    T[i + 1], T[hi] = T[hi], T[i + 1]\n    return i + 1                    # position finale du pivot\n```\n\nSur `[7, 2, 9, 4, 3]`, pivot 3 : seul 2 est inférieur → `[2, 3, 9, 4, 7]`, pivot en position 1."
+    },
+    {
+     "title": "Fusion et tri par comptage",
+     "body": "**Fusionner deux listes triées** `A` et `B` : on avance dans les deux avec deux indices, en recopiant à chaque fois le plus petit des deux éléments courants ; quand l'une est épuisée, on recopie le reste de l'autre.\n\n```python\ndef fusion(A, B):\n    R, i, j = [], 0, 0\n    while i < len(A) and j < len(B):\n        if A[i] <= B[j]: R.append(A[i]); i += 1\n        else:            R.append(B[j]); j += 1\n    return R + A[i:] + B[j:]\n```\n\n**Tri par comptage** (valeurs entières dans un petit intervalle, par exemple des notes de 0 à 20) : un tableau `C` compte combien de fois chaque valeur apparaît, puis on réécrit chaque valeur autant de fois qu'elle a été comptée, dans l'ordre croissant. Pas de comparaison entre éléments."
+    }
+   ],
+   "key_points": [
+    "Sélection : n(n-1)/2 comparaisons, au plus n-1 échanges.",
+    "Bulles : la plus grande valeur remonte à chaque passe ; indicateur d'échange pour s'arrêter.",
+    "Insertion : décalage vers la droite puis placement de `x`.",
+    "Partition : le pivot finit à sa place définitive.",
+    "Fusion : deux indices, on recopie le plus petit."
+   ],
+   "pitfalls": [
+    "Sélection : comparer à `T[i]` au lieu du minimum courant.",
+    "Bulles : boucle interne qui va jusqu'à `n-1` et lit `T[j+1]` hors du tableau.",
+    "Comparaison inversée : le tri devient décroissant.",
+    "Insertion : décaler dans le mauvais sens et perdre des valeurs."
+   ]
+  },
+  {
+   "id": "strings",
+   "name": "Module 9 — Chaînes de caractères",
+   "count": 20,
+   "file": "exercises/strings.json",
+   "summary": "Une chaîne est une suite de caractères. En pseudo-code, on la traite comme un tableau de caractères ; en Python, c'est un objet non modifiable ; en C, un tableau terminé par `'\\0'`.",
+   "objectives": [
+    "Accéder aux caractères par indice et par tranche.",
+    "Concaténer, répéter, mesurer une chaîne.",
+    "Parcourir une chaîne : compter des voyelles, inverser, tester un palindrome.",
+    "Gérer le `'\\0'` des chaînes C.",
+    "Utiliser les formats `%c` et `%s`."
+   ],
+   "sections": [
+    {
+     "title": "Indices, longueur, tranches",
+     "body": "Comme un tableau, une chaîne a des indices de 0 à `len-1`.\n\n```python\nmot = \"Yaoundé\"\nlen(mot)       # 7\nmot[0]         # 'Y'\nmot[-1]        # 'é'\nmot[1:4]       # 'aou'\nmot[::-1]      # 'édnuoaY'\n```\n\nUne chaîne Python est **non modifiable** : `mot[0] = \"y\"` provoque une erreur. Pour « modifier », on construit une **nouvelle** chaîne."
+    },
+    {
+     "title": "Concaténation et répétition",
+     "body": "```python\n\"Ya\" + \"oundé\"      # 'Yaoundé'\n\"ab\" * 3            # 'ababab'\n\"5\" + \"3\"           # '53'   (texte !)\nint(\"5\") + int(\"3\") # 8\n```\n\nPour **inverser** un mot en construisant le résultat caractère par caractère, **le nouveau caractère se place devant** :\n\n```python\ninv = \"\"\nfor c in mot:\n    inv = c + inv       # et non  inv + c  (qui recopierait le mot à l'endroit)\n```"
+    },
+    {
+     "title": "Parcourir une chaîne",
+     "body": "**Compter les voyelles** :\n\n```python\nn = 0\nfor c in mot.lower():\n    if c in \"aeiouy\":\n        n += 1\n```\n\n**Parcours sans sauter la première lettre** : `for i in range(len(mot))` commence à 0 ; `range(1, len(mot))` oublie `mot[0]`.\n\n**Occurrences d'une lettre** : même schéma avec `if c == lettre: n += 1`.\n\n**Substituer un caractère** : construire une chaîne résultat en recopiant chaque caractère, sauf celui à remplacer.\n\n**Palindrome** (mot identique à l'endroit et à l'envers : « radar ») : comparer `mot[i]` et `mot[len-1-i]` pour `i` de 0 à `len//2 - 1`, ou comparer `mot == mot[::-1]`."
+    },
+    {
+     "title": "Les chaînes en C",
+     "body": "```c\nchar mot[20] = \"radar\";       /* r a d a r \\0 + cases libres */\n```\n\n- La chaîne se termine par `'\\0'` : **c'est ce caractère qui marque la fin**, pas la taille du tableau.\n- Calculer la longueur sans `strlen` : `int n = 0; while (mot[n] != '\\0') n++;`\n- Parcourir : `for (i = 0; mot[i] != '\\0'; i++)`. Ne pas dépasser la fin : lire au-delà du `'\\0'` donne des valeurs aléatoires.\n- **`%c`** affiche **un caractère**, **`%s`** une **chaîne** : `printf(\"%c\", mot[0]);` mais `printf(\"%s\", mot);`. Les confondre donne des affichages absurdes.\n- Inverser une chaîne en C : échanger `mot[i]` et `mot[n-1-i]` pour `i < n/2`."
+    }
+   ],
+   "key_points": [
+    "Indices de 0 à `len-1` ; `mot[-1]` est le dernier caractère.",
+    "Les chaînes Python ne se modifient pas : on en construit de nouvelles.",
+    "Pour inverser : `inv = c + inv`.",
+    "En C, le `'\\0'` marque la fin ; `strlen` ne le compte pas.",
+    "`%c` pour un caractère, `%s` pour une chaîne."
+   ],
+   "pitfalls": [
+    "Concaténer dans le mauvais sens : le mot n'est pas inversé.",
+    "Parcours démarrant à 1 : la première lettre est ignorée.",
+    "`'A'` (caractère) confondu avec `\"A\"` (chaîne).",
+    "Dépasser la fin de chaîne en C ; oublier le `'\\0'` dans la taille du tableau."
+   ]
+  },
+  {
+   "id": "stacks_queues",
+   "name": "Module 10 — Piles et files",
+   "count": 20,
+   "file": "exercises/stacks_queues.json",
+   "summary": "Pile et file sont deux structures de données qui contrôlent l'ordre d'entrée et de sortie des éléments. Elles modélisent des situations courantes : annuler une action, vérifier des parenthèses, gérer une file d'attente.",
+   "objectives": [
+    "Énoncer les principes LIFO (pile) et FIFO (file).",
+    "Réaliser une pile et une file avec une liste Python et avec un tableau C.",
+    "Gérer pile vide et pile pleine.",
+    "Tracer une suite d'opérations.",
+    "Appliquer la pile : inversion d'un mot, parenthèses équilibrées, annulation."
+   ],
+   "sections": [
+    {
+     "title": "Deux principes",
+     "body": "- **Pile** (stack) : *dernier entré, premier sorti* (**LIFO**). Comme une pile d'assiettes : on empile et on dépile **par le sommet**. Exemple : le bouton « annuler » d'un éditeur.\n- **File** (queue) : *premier entré, premier sorti* (**FIFO**). Comme la file d'attente d'un guichet : on arrive à la **queue**, on est servi à la **tête**.\n\n| | Pile | File |\n|---|---|---|\n| Ajout | `empiler` au sommet | `enfiler` à la queue |\n| Retrait | `dépiler` au sommet | `défiler` à la tête |\n| Premier sorti | le dernier arrivé | le premier arrivé |"
+    },
+    {
+     "title": "Pile avec une liste Python",
+     "body": "La fin de la liste joue le rôle de sommet.\n\n```python\ndef empiler(p, x):\n    p.append(x)\n\ndef depiler(p):\n    if len(p) == 0:               # toujours tester AVANT de retirer\n        return \"erreur : pile vide\"\n    return p.pop()\n\np = []\nempiler(p, 3)\nempiler(p, 7)\ndepiler(p)      # 7 : le dernier entré sort le premier\nlen(p)          # 1\n```\n\nUne **file** se code avec `append` (enfiler) et `pop(0)` (défiler, retire le premier). Utiliser `pop()` sans argument pour une file la transforme en **pile** : erreur classique. Pour de grosses files, `collections.deque` avec `popleft()` est plus efficace."
+    },
+    {
+     "title": "Pile avec un tableau en C",
+     "body": "On garde un tableau et l'indice du **sommet** (`-1` quand la pile est vide).\n\n```c\n#define MAX 5\nint P[MAX];\nint sommet = -1;\n\nint vide(void)  { return sommet == -1; }\nint pleine(void){ return sommet == MAX - 1; }\n\nvoid empiler(int x) {\n    if (!pleine()) {\n        sommet = sommet + 1;      /* 1) avancer le sommet */\n        P[sommet] = x;            /* 2) puis écrire */\n    }\n}\nint depiler(void) {\n    int x = P[sommet];            /* lire AVANT de reculer */\n    sommet = sommet - 1;\n    return x;                     /* à n'appeler que si !vide() */\n}\n```\n\nRègle d'empilement : `sommet ← sommet + 1` **puis** `P[sommet] ← x`. Sans l'incrément, on écrit en `P[-1]` : comportement indéfini. Pour une file, on tient aussi la **tête** et la **queue**.\n\nToujours tester **pile vide** avant de dépiler et **pile pleine** avant d'empiler. Le test de vide doit se faire **avant** le retrait, pas après."
+    },
+    {
+     "title": "Applications",
+     "body": "**Inverser un mot** : empiler les lettres une à une, puis dépiler en les concaténant : elles sortent en ordre inverse.\n\n**Parenthèses équilibrées** : parcourir l'expression ; empiler chaque parenthèse ouvrante ; sur une fermante, dépiler (s'il n'y a rien à dépiler, c'est déséquilibré). À la fin, l'expression est correcte **si et seulement si la pile est vide**.\n\n```python\ndef equilibre(s):\n    p = []\n    for c in s:\n        if c == \"(\":\n            p.append(c)\n        elif c == \")\":\n            if len(p) == 0:\n                return False\n            p.pop()\n    return len(p) == 0\n```\n\n**File d'attente d'un guichet** : les clients arrivent (`enfiler`), le guichet appelle le premier (`défiler`) ; l'ordre d'arrivée est respecté."
+    }
+   ],
+   "key_points": [
+    "Pile = LIFO (sommet) ; file = FIFO (tête / queue).",
+    "Pile en Python : `append` / `pop()` ; file : `append` / `pop(0)`.",
+    "En C : `sommet + 1` puis écriture ; tester vide/pleine.",
+    "Parenthèses : correctes si aucune dépile impossible et pile vide à la fin."
+   ],
+   "pitfalls": [
+    "Dépiler une pile vide (`IndexError` en Python).",
+    "Utiliser `pop()` pour une file (c'est le comportement d'une pile).",
+    "Oublier de mettre à jour le sommet en C.",
+    "Tester « pile vide » après le retrait au lieu d'avant."
+   ]
+  }
+ ],
+ "challenges": {
+  "count": 30,
+  "file": "challenges/transversal_challenges.json"
+ }
+}

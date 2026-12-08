@@ -1,0 +1,3468 @@
+[
+ {
+  "id": "ALG-VAR-001",
+  "title": "Les trois attributs d'une donnée",
+  "module_id": "variables",
+  "type": "mcq",
+  "language": "algorithmique",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "En algorithmique, une donnée est manipulée par un algorithme. Quels sont les trois attributs qui la caractérisent ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "un identificateur, une valeur, un type"
+    },
+    {
+     "id": "B",
+     "text": "un nom, une adresse réseau, une taille"
+    },
+    {
+     "id": "C",
+     "text": "un type, un opérateur, un résultat"
+    },
+    {
+     "id": "D",
+     "text": "une variable, une constante, une expression"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Identificateur (le nom), valeur (le contenu), type (l'ensemble des valeurs et des opérations permises). L'adresse et la taille sont des propriétés de l'emplacement mémoire ; opérateur et résultat appartiennent aux expressions.",
+   "common_mistakes": [
+    "Confondre « type » et « valeur ».",
+    "Croire que le nom suffit à définir la donnée."
+   ]
+  },
+  "tags": [
+   "concepts",
+   "donnees"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-002",
+  "title": "Identificateurs valides en Python",
+  "module_id": "variables",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Parmi les noms suivants, lesquels sont des noms de variables valides en Python ?",
+  "instructions": [
+   "Choisir une ou plusieurs réponses."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "age2"
+    },
+    {
+     "id": "B",
+     "text": "2age"
+    },
+    {
+     "id": "C",
+     "text": "mon age"
+    },
+    {
+     "id": "D",
+     "text": "_note"
+    },
+    {
+     "id": "E",
+     "text": "taux-tva"
+    },
+    {
+     "id": "F",
+     "text": "for"
+    },
+    {
+     "id": "G",
+     "text": "Prix"
+    },
+    {
+     "id": "H",
+     "text": "prix_TTC"
+    }
+   ],
+   "multiple": true
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A",
+    "D",
+    "G",
+    "H"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Règles : lettres/chiffres/tiret bas, ne pas commencer par un chiffre, pas d'espace ni de tiret, pas de mot réservé (for), sensible à la casse (Prix ≠ prix).",
+   "common_mistakes": [
+    "Accepter taux-tva (lu comme une soustraction).",
+    "Oublier que for est réservé.",
+    "Croire que _ en tête est interdit."
+   ]
+  },
+  "tags": [
+   "identificateurs"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-003",
+  "title": "Déclarer et initialiser en C",
+  "module_id": "variables",
+  "type": "mcq",
+  "language": "c",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Quelle ligne est une déclaration valide d'une variable entière age initialisée à 19 en C ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "int age = 19;"
+    },
+    {
+     "id": "B",
+     "text": "age int = 19;"
+    },
+    {
+     "id": "C",
+     "text": "int age := 19;"
+    },
+    {
+     "id": "D",
+     "text": "int age = 19"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "En C le type se place avant le nom, l'affectation est = (:= n'existe pas) et chaque instruction se termine par ;.",
+   "common_mistakes": [
+    "Oublier le ; (erreur signalée souvent à la ligne suivante).",
+    "Écrire le type après le nom."
+   ]
+  },
+  "tags": [
+   "declaration",
+   "syntaxe"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-004",
+  "title": "Typage dynamique et typage statique",
+  "module_id": "variables",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "On exécute en Python :\nx = 5\nx = \"cinq\"\nQuelles affirmations sont vraies ?",
+  "instructions": [
+   "Choisir une ou plusieurs réponses."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "Ces deux lignes s'exécutent sans erreur en Python."
+    },
+    {
+     "id": "B",
+     "text": "Après ces lignes, x contient la chaîne \"cinq\"."
+    },
+    {
+     "id": "C",
+     "text": "En Python, il faut écrire le type avant le nom : int x = 5"
+    },
+    {
+     "id": "D",
+     "text": "En C, le type d'une variable est fixé à sa déclaration et ne change plus."
+    },
+    {
+     "id": "E",
+     "text": "En C, la vérification des types se fait uniquement pendant l'exécution."
+    }
+   ],
+   "multiple": true
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A",
+    "B",
+    "D"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Python : typage dynamique, vérification à l'exécution ; C : typage statique, vérification à la compilation. Le type suit la valeur en Python ; en C il est fixé par la déclaration.",
+   "common_mistakes": [
+    "Inverser statique/dynamique.",
+    "Croire que « dynamique » signifie « sans types »."
+   ]
+  },
+  "tags": [
+   "types",
+   "python",
+   "c"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-005",
+  "title": "La chaîne en C",
+  "module_id": "variables",
+  "type": "mcq",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "On déclare char nom[] = \"Douala\"; (avec #include <string.h>). Quelles affirmations sont vraies ?",
+  "instructions": [
+   "Choisir une ou plusieurs réponses."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "sizeof(nom) vaut 7."
+    },
+    {
+     "id": "B",
+     "text": "Le dernier élément du tableau est le caractère '\\0'."
+    },
+    {
+     "id": "C",
+     "text": "'A' et \"A\" désignent exactement la même chose."
+    },
+    {
+     "id": "D",
+     "text": "strlen(nom) vaut 6."
+    },
+    {
+     "id": "E",
+     "text": "En C il existe un type string pour les chaînes."
+    }
+   ],
+   "multiple": true
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A",
+    "B",
+    "D"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "6 lettres + '\\0' = 7 octets (sizeof) ; strlen ne compte pas le '\\0' → 6 ; 'A' est un caractère (1 octet), \"A\" une chaîne de 2 octets ; il n'y a pas de type string en C.",
+   "common_mistakes": [
+    "Oublier le '\\0'.",
+    "Confondre apostrophes et guillemets."
+   ]
+  },
+  "tags": [
+   "c",
+   "chaines"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-006",
+  "title": "Conversions de types en Python",
+  "module_id": "variables",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Quelles affirmations sont vraies ?",
+  "instructions": [
+   "Choisir une ou plusieurs réponses."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "int(\"12\") + 3 vaut 15."
+    },
+    {
+     "id": "B",
+     "text": "str(42) + \"1\" vaut 43."
+    },
+    {
+     "id": "C",
+     "text": "2 + 0.5 vaut 2.5 (conversion implicite en réel)."
+    },
+    {
+     "id": "D",
+     "text": "\"12\" + 3 s'exécute et vaut 15."
+    },
+    {
+     "id": "E",
+     "text": "print(float(\"4\")) affiche 4.0."
+    }
+   ],
+   "multiple": true
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A",
+    "C",
+    "E"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "input renvoie toujours une chaîne : toute lecture numérique impose int(...) ou float(...). str(42)+\"1\" concatène en \"421\" ; \"12\"+3 lève un TypeError.",
+   "common_mistakes": [
+    "Croire que + additionne des chaînes de chiffres.",
+    "Oublier que + concatène les chaînes."
+   ]
+  },
+  "tags": [
+   "conversions",
+   "types"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-007",
+  "title": "Suivre des variables en C",
+  "module_id": "variables",
+  "type": "trace",
+  "language": "c",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer le programme suivant ligne par ligne, puis donner l'affichage exact.\nint a = 4, b;\nb = a + 2;\na = b * 2;\nb = a - b;\nint c = a + b;\nprintf(\"%d %d %d\\n\", a, b, c);",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "int a = 4, b;\nb = a + 2;\na = b * 2;\nb = a - b;\nint c = a + b;\nprintf(\"%d %d %d\\n\", a, b, c);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut b après la ligne « b = a + 2; » ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut a après la ligne « a = b * 2; » ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut c à la fin ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Quelle est la sortie exacte de printf ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ],
+   "expected_table": [
+    {
+     "apres": "int a = 4, b;",
+     "a": "4",
+     "b": "indéterminé",
+     "c": "—"
+    },
+    {
+     "apres": "b = a + 2;",
+     "a": "4",
+     "b": "6",
+     "c": "—"
+    },
+    {
+     "apres": "a = b * 2;",
+     "a": "12",
+     "b": "6",
+     "c": "—"
+    },
+    {
+     "apres": "b = a - b;",
+     "a": "12",
+     "b": "6",
+     "c": "—"
+    },
+    {
+     "apres": "int c = a + b;",
+     "a": "12",
+     "b": "6",
+     "c": "18"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "6"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "12"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "18"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "12 6 18"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "6",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "12",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "18",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "12 6 18",
+      "explanation": ""
+     }
+    ],
+    "Table de suivi complète": [
+     {
+      "apres": "int a = 4, b;",
+      "a": "4",
+      "b": "indéterminé",
+      "c": "—"
+     },
+     {
+      "apres": "b = a + 2;",
+      "a": "4",
+      "b": "6",
+      "c": "—"
+     },
+     {
+      "apres": "a = b * 2;",
+      "a": "12",
+      "b": "6",
+      "c": "—"
+     },
+     {
+      "apres": "b = a - b;",
+      "a": "12",
+      "b": "6",
+      "c": "—"
+     },
+     {
+      "apres": "int c = a + b;",
+      "a": "12",
+      "b": "6",
+      "c": "18"
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "L'affectation lit les valeurs actuelles à droite, puis écrase la variable de gauche. b = 4+2 = 6 ; a = 6*2 = 12 ; b = 12-6 = 6 ; c = 12+6 = 18.",
+   "common_mistakes": [
+    "Utiliser l'ancienne valeur de a à la ligne 3.",
+    "Oublier que b redevient 6 par coïncidence."
+   ]
+  },
+  "tags": [
+   "trace",
+   "affectations"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-008",
+  "title": "L'échange raté",
+  "module_id": "variables",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Deux programmes cherchent à échanger a et b. Tracer chacun puis répondre.",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "# P1\na = 5\nb = 3\na = b\nb = a\nprint(a, b)\n\n# P2\na = 5\nb = 3\nt = a\na = b\nb = t\nprint(a, b)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qu'affiche le programme P1 ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Qu'affiche le programme P2 ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Pourquoi P1 ne réalise pas l'échange ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "a est écrasée par b avant d'avoir été sauvegardée"
+      },
+      {
+       "id": "B",
+       "text": "la variable t n'est pas initialisée"
+      },
+      {
+       "id": "C",
+       "text": "print inverse l'ordre des valeurs"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Que vaut t à la fin de P2 ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ],
+   "expected_table": {
+    "P1": [
+     {
+      "apres": "départ",
+      "a": "5",
+      "b": "3"
+     },
+     {
+      "apres": "a = b",
+      "a": "3",
+      "b": "3"
+     },
+     {
+      "apres": "b = a",
+      "a": "3",
+      "b": "3"
+     }
+    ],
+    "P2": [
+     {
+      "apres": "départ",
+      "t": "—",
+      "a": "5",
+      "b": "3"
+     },
+     {
+      "apres": "t = a",
+      "t": "5",
+      "a": "5",
+      "b": "3"
+     },
+     {
+      "apres": "a = b",
+      "t": "5",
+      "a": "3",
+      "b": "3"
+     },
+     {
+      "apres": "b = t",
+      "t": "5",
+      "a": "3",
+      "b": "5"
+     }
+    ]
+   }
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "3 3"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "3 5"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "5"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "3 3",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "3 5",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "5",
+      "explanation": ""
+     }
+    ],
+    "Table de suivi complète": {
+     "P1": [
+      {
+       "apres": "départ",
+       "a": "5",
+       "b": "3"
+      },
+      {
+       "apres": "a = b",
+       "a": "3",
+       "b": "3"
+      },
+      {
+       "apres": "b = a",
+       "a": "3",
+       "b": "3"
+      }
+     ],
+     "P2": [
+      {
+       "apres": "départ",
+       "t": "—",
+       "a": "5",
+       "b": "3"
+      },
+      {
+       "apres": "t = a",
+       "t": "5",
+       "a": "5",
+       "b": "3"
+      },
+      {
+       "apres": "a = b",
+       "t": "5",
+       "a": "3",
+       "b": "3"
+      },
+      {
+       "apres": "b = t",
+       "t": "5",
+       "a": "3",
+       "b": "5"
+      }
+     ]
+    }
+   },
+   "code": null,
+   "explanation": "P1 écrase a avant de l'avoir sauvegardée : les deux variables finissent à 3. P2 sauvegarde d'abord a dans une variable auxiliaire t. En Python on peut aussi écrire a, b = b, a.",
+   "common_mistakes": [
+    "Croire que a = b puis b = a « échange ».",
+    "Oublier que l'ancienne valeur est perdue."
+   ]
+  },
+  "tags": [
+   "trace",
+   "echange"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-009",
+  "title": "Affectations successives",
+  "module_id": "variables",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer le programme ligne par ligne (x += 3 signifie x = x + 3) et donner l'affichage.",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "x = 4\nx += 3\nx *= 2\nx -= 5\ny = x\ny += x\nx = y - x\nprint(x, y)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut x après « x *= 2 » ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut x après « x -= 5 » ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut y à la fin ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Quelle est la sortie exacte du print ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ],
+   "expected_table": [
+    {
+     "ligne": "x = 4",
+     "x": "4",
+     "y": "—"
+    },
+    {
+     "ligne": "x += 3",
+     "x": "7",
+     "y": "—"
+    },
+    {
+     "ligne": "x *= 2",
+     "x": "14",
+     "y": "—"
+    },
+    {
+     "ligne": "x -= 5",
+     "x": "9",
+     "y": "—"
+    },
+    {
+     "ligne": "y = x",
+     "x": "9",
+     "y": "9"
+    },
+    {
+     "ligne": "y += x",
+     "x": "9",
+     "y": "18"
+    },
+    {
+     "ligne": "x = y - x",
+     "x": "9",
+     "y": "18"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "14"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "9"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "18"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "9 18"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "14",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "9",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "18",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "9 18",
+      "explanation": ""
+     }
+    ],
+    "Table de suivi complète": [
+     {
+      "ligne": "x = 4",
+      "x": "4",
+      "y": "—"
+     },
+     {
+      "ligne": "x += 3",
+      "x": "7",
+      "y": "—"
+     },
+     {
+      "ligne": "x *= 2",
+      "x": "14",
+      "y": "—"
+     },
+     {
+      "ligne": "x -= 5",
+      "x": "9",
+      "y": "—"
+     },
+     {
+      "ligne": "y = x",
+      "x": "9",
+      "y": "9"
+     },
+     {
+      "ligne": "y += x",
+      "x": "9",
+      "y": "18"
+     },
+     {
+      "ligne": "x = y - x",
+      "x": "9",
+      "y": "18"
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Les opérateurs +=, -=, *= sont des raccourcis d'affectation : x = 4 → 7 → 14 → 9 ; y = 9 puis 18 ; la dernière ligne redonne x = 18 - 9 = 9.",
+   "common_mistakes": [
+    "Lire x *= 2 comme x = 2.",
+    "Recalculer avec la valeur initiale de x au lieu de la valeur courante."
+   ]
+  },
+  "tags": [
+   "trace",
+   "affectations-composees"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-010",
+  "title": "Entiers et réels en C (cast)",
+  "module_id": "variables",
+  "type": "trace",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer les calculs puis donner l'affichage exact. Expliquer pourquoi s ne vaut pas 3.5.",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "int a = 7, b = 2;\ndouble q = (double)a / b;\nint r = a / b;\ndouble s = a / b;\ndouble t = a / 2.0;\nprintf(\"%d %.1f %.1f %.1f\\n\", r, q, s, t);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut q ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut r ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut s ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Que vaut t ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "Quelle est la sortie exacte ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "3.5"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "3"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "3.0"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "3.5"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "3 3.5 3.0 3.5"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "3.5",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "3",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "3.0",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "3.5",
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": "3 3.5 3.0 3.5",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "En C, le type du résultat dépend des opérandes : a/b est une division entière (3) même rangée dans un double ; (double)a/b et a/2.0 sont des divisions réelles (3.5).",
+   "common_mistakes": [
+    "Croire que déclarer s en double suffit.",
+    "Écrire (double)(a / b) : le cast arrive trop tard."
+   ]
+  },
+  "tags": [
+   "trace",
+   "c",
+   "cast"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-011",
+  "title": "Rotation de trois variables",
+  "module_id": "variables",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "On exécute :\na = 5\nb = 8\nc = 2\nt = a\na = b\nb = c\nc = t\nprint(a, b, c)\nLe bloc « t = a ; a = b ; b = c ; c = t » est ensuite appliqué trois fois de suite à partir de (5, 8, 2).",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "a = 5\nb = 8\nc = 2\nt = a\na = b\nb = c\nc = t\nprint(a, b, c)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Donner (a, b, c) après une application du bloc (séparées par des espaces).",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Donner (a, b, c) après deux applications.",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Donner (a, b, c) après trois applications.",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Que remarque-t-on après trois applications ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "on retrouve l'état initial (5, 8, 2)"
+      },
+      {
+       "id": "B",
+       "text": "toutes les valeurs sont nulles"
+      },
+      {
+       "id": "C",
+       "text": "les valeurs sont inversées (2, 8, 5)"
+      }
+     ]
+    }
+   ],
+   "expected_table": [
+    {
+     "apres": "initialisation",
+     "t": "—",
+     "a": "5",
+     "b": "8",
+     "c": "2"
+    },
+    {
+     "apres": "t = a",
+     "t": "5",
+     "a": "5",
+     "b": "8",
+     "c": "2"
+    },
+    {
+     "apres": "a = b",
+     "t": "5",
+     "a": "8",
+     "b": "8",
+     "c": "2"
+    },
+    {
+     "apres": "b = c",
+     "t": "5",
+     "a": "8",
+     "b": "2",
+     "c": "2"
+    },
+    {
+     "apres": "c = t",
+     "t": "5",
+     "a": "8",
+     "b": "2",
+     "c": "5"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "8 2 5"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "2 5 8"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "5 8 2"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "8 2 5",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "2 5 8",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "5 8 2",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ],
+    "Table de suivi complète": [
+     {
+      "apres": "initialisation",
+      "t": "—",
+      "a": "5",
+      "b": "8",
+      "c": "2"
+     },
+     {
+      "apres": "t = a",
+      "t": "5",
+      "a": "5",
+      "b": "8",
+      "c": "2"
+     },
+     {
+      "apres": "a = b",
+      "t": "5",
+      "a": "8",
+      "b": "8",
+      "c": "2"
+     },
+     {
+      "apres": "b = c",
+      "t": "5",
+      "a": "8",
+      "b": "2",
+      "c": "2"
+     },
+     {
+      "apres": "c = t",
+      "t": "5",
+      "a": "8",
+      "b": "2",
+      "c": "5"
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Le bloc effectue une permutation circulaire : (5,8,2) → (8,2,5) → (2,5,8) → (5,8,2). Trois applications ramènent à l'état initial ; t est la mémoire temporaire.",
+   "common_mistakes": [
+    "Supprimer t (perte de la valeur de a).",
+    "Changer l'ordre des affectations."
+   ]
+  },
+  "tags": [
+   "trace",
+   "permutation"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-012",
+  "title": "Échange sans variable auxiliaire (arithmétique)",
+  "module_id": "variables",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Trois programmes : A (échange arithmétique), B (variante), C (programme A appliqué à a = -3, b = 5). Tracer chacun et donner l'affichage.",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "# A : échange arithmétique\na = 7\nb = 4\na = a + b\nb = a - b\na = a - b\nprint(a, b)\n\n# B : variante\na = 7\nb = 4\na = a + b\nb = a - b\na = a + b\nprint(a, b)\n\n# C : programme A appliqué à a = -3, b = 5\na = -3\nb = 5\na = a + b\nb = a - b\na = a - b\nprint(a, b)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qu'affiche le programme A ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Qu'affiche le programme B ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Qu'affiche le programme C ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Pourquoi la variante B échoue-t-elle ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "sa dernière ligne ajoute a au lieu de soustraire"
+      },
+      {
+       "id": "B",
+       "text": "la variable b n'est pas initialisée"
+      },
+      {
+       "id": "C",
+       "text": "print affiche dans le mauvais ordre"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "4 7"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "18 7"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "5 -3"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "4 7",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "18 7",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "5 -3",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Après a = a + b, a mémorise la somme ; b = a - b retrouve l'ancien a ; a = a - b retrouve l'ancien b → échange réussi. En B la dernière ligne ajoute au lieu de soustraire : on obtient 18 au lieu de 4. Une suite d'affectations qui « ressemble » à un échange doit être tracée, pas devinée.",
+   "common_mistakes": [
+    "Valider un algorithme sur un seul exemple.",
+    "Se tromper de signe dans la trace."
+   ]
+  },
+  "tags": [
+   "trace",
+   "echange"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-013",
+  "title": "Noms de variables invalides",
+  "module_id": "variables",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce code devrait afficher la somme de deux notes :\n2note = 15\nmoyenne classe = 12.5\nprint(2note + moyenne classe)",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "2note = 15\nmoyenne classe = 12.5\nprint(2note + moyenne classe)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "De quel type sont ces erreurs ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "syntaxe"
+      },
+      {
+       "id": "B",
+       "text": "exécution"
+      },
+      {
+       "id": "C",
+       "text": "logique"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Comment corriger le nom 2note ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Comment corriger le nom « moyenne classe » ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Qu'affiche alors le programme corrigé ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "note2"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "moyenne_classe"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "27.5"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "Identificateur ne commençant pas par un chiffre.",
+    "Pas d'espace dans un identificateur (tiret bas).",
+    "Mêmes noms utilisés dans les trois lignes."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "note2",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "moyenne_classe",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "27.5",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "note2 = 15\nmoyenne_classe = 12.5\nprint(note2 + moyenne_classe)",
+   "explanation": "2note commence par un chiffre et « moyenne classe » contient un espace : deux SyntaxError signalées avant l'exécution. Le message donne la ligne fautive ; corriger aussi les occurrences dans print.",
+   "common_mistakes": [
+    "Corriger la ligne 1 mais oublier print.",
+    "Remplacer l'espace par un tiret (soustraction)."
+   ]
+  },
+  "tags": [
+   "debug",
+   "identificateurs"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-014",
+  "title": "Saisie et type",
+  "module_id": "variables",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Pour la saisie 20, on attend « Dans 5 ans : 25 » :\nage = input(\"Votre age : \")\nage_dans_5_ans = age + 5\nprint(\"Dans 5 ans :\", age_dans_5_ans)",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "age = input(\"Votre age : \")\nage_dans_5_ans = age + 5\nprint(\"Dans 5 ans :\", age_dans_5_ans)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "De quel type est l'erreur ?",
+     "kind": "choice",
+     "points": 4,
+     "options": [
+      {
+       "id": "A",
+       "text": "syntaxe"
+      },
+      {
+       "id": "B",
+       "text": "exécution"
+      },
+      {
+       "id": "C",
+       "text": "logique"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle en est la cause ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "input renvoie une chaîne, on ne peut pas l'additionner à un entier"
+      },
+      {
+       "id": "B",
+       "text": "la variable age n'est pas déclarée"
+      },
+      {
+       "id": "C",
+       "text": "print n'accepte pas deux arguments"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction est correcte ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "age = int(input(\"Votre age : \"))"
+      },
+      {
+       "id": "B",
+       "text": "age_dans_5_ans = int(age + 5)"
+      },
+      {
+       "id": "C",
+       "text": "print(\"Dans 5 ans :\", int(age_dans_5_ans))"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "B"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Conversion int(...) appliquée à la saisie.",
+    "Affichage « Dans 5 ans : 25 » pour la saisie 20."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "B",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "age = int(input(\"Votre age : \"))\nage_dans_5_ans = age + 5\nprint(\"Dans 5 ans :\", age_dans_5_ans)",
+   "explanation": "TypeError à l'exécution : input renvoie toujours une chaîne. Convertir au moment de la lecture ; écrire int(age + 5) ne répare rien car l'addition échoue avant.",
+   "common_mistakes": [
+    "Écrire int(age + 5) (l'erreur subsiste).",
+    "Convertir seulement au moment du print."
+   ]
+  },
+  "tags": [
+   "debug",
+   "input",
+   "types"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-015",
+  "title": "Moyenne de trois notes en C",
+  "module_id": "variables",
+  "type": "debug",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Le programme devrait afficher « Moyenne = 12.33 » pour les notes 12, 15 et 10 :\nint total;\nint a = 12, b = 15, c = 10\ntotal = total + a + b + c;\ndouble moyenne = total / 3;\nprintf(\"Moyenne = %.2f\\n\", moyenne);",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "int total;\nint a = 12, b = 15, c = 10\ntotal = total + a + b + c;\ndouble moyenne = total / 3;\nprintf(\"Moyenne = %.2f\\n\", moyenne);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel type d'erreur provoque « c = 10 » sans point-virgule ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "syntaxe"
+      },
+      {
+       "id": "B",
+       "text": "exécution"
+      },
+      {
+       "id": "C",
+       "text": "logique"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Utiliser total sans l'initialiser est une erreur…",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "syntaxe"
+      },
+      {
+       "id": "B",
+       "text": "exécution"
+      },
+      {
+       "id": "C",
+       "text": "logique"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut total / 3 quand total vaut 37 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Quel cast rend la division réelle ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "C"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "12"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "(double)total / 3",
+      "(double) total / 3",
+      "(double)total/3"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "Point-virgule après la déclaration.",
+    "total initialisé à 0.",
+    "Cast (double) avant la division."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "C",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "12",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "(double)total / 3",
+       "(double) total / 3",
+       "(double)total/3"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "int total = 0;\nint a = 12, b = 15, c = 10;\ntotal = total + a + b + c;\ndouble moyenne = (double)total / 3;\nprintf(\"Moyenne = %.2f\\n\", moyenne);",
+   "explanation": "Trois erreurs : syntaxe (; manquant), logique (total non initialisé), logique (division entière 37/3 = 12). Règle d'or : toujours initialiser ; en C, un cast avant la division évite la troncature.",
+   "common_mistakes": [
+    "Écrire (double)(total / 3) (cast trop tard).",
+    "Initialiser total à 1.",
+    "Croire que déclarer moyenne en double suffit."
+   ]
+  },
+  "tags": [
+   "debug",
+   "c",
+   "division"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-016",
+  "title": "scanf et formats",
+  "module_id": "variables",
+  "type": "debug",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Pour les saisies 36 puis 1.65, on attend « Ada a 36 ans et mesure 1.65 m » :\nint age;\ndouble taille;\nscanf(\"%d\", age);\nscanf(\"%f\", &taille);\nprintf(\"%s a %d ans et mesure %d m\\n\", \"Ada\", age, taille);",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "int age;\ndouble taille;\nscanf(\"%d\", age);\nscanf(\"%f\", &taille);\nprintf(\"%s a %d ans et mesure %d m\\n\", \"Ada\", age, taille);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel problème présente scanf(\"%d\", age) ?",
+     "kind": "choice",
+     "points": 4,
+     "options": [
+      {
+       "id": "A",
+       "text": "il manque & : scanf écrit à une adresse, sinon plantage"
+      },
+      {
+       "id": "B",
+       "text": "%d ne convient pas pour un int"
+      },
+      {
+       "id": "C",
+       "text": "scanf ne peut pas lire un entier"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Quel format faut-il pour lire un double dans scanf ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Quel format faut-il pour afficher taille avec 2 décimales ?",
+     "kind": "exact",
+     "points": 3
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "%lf"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "%.2f"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "& présent dans chaque scanf.",
+    "%lf pour la lecture du double.",
+    "%.2f pour l'affichage du double."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "%lf",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "%.2f",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "int age;\ndouble taille;\nscanf(\"%d\", &age);\nscanf(\"%lf\", &taille);\nprintf(\"%s a %d ans et mesure %.2f m\\n\", \"Ada\", age, taille);",
+   "explanation": "scanf écrit à une adresse (& obligatoire) ; en lecture, un double se lit avec %lf ; en affichage %f (ou %.2f pour fixer les décimales). Avec -Wall, gcc signale les deux premières erreurs.",
+   "common_mistakes": [
+    "Oublier &.",
+    "Mettre %f en lecture d'un double.",
+    "Croire que le compilateur arrête toujours le programme."
+   ]
+  },
+  "tags": [
+   "debug",
+   "c",
+   "scanf"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-017",
+  "title": "Moyenne de trois notes : trois fautes (C)",
+  "module_id": "variables",
+  "type": "debug",
+  "language": "c",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce programme doit calculer la moyenne de 3 notes (12, 15, 10) et afficher « Moyenne = 12.33 » :\n#define NB 3\nint total;\nint a = 12, b = 15, c = 10;\nint moyenne;\ntotal = total + a + b + c;\nNB = 4;\nmoyenne = total / NB;\nprintf(\"Moyenne = %d\\n\", moyenne);",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "#define NB 3\nint total;\nint a = 12, b = 15, c = 10;\nint moyenne;\ntotal = total + a + b + c;\nNB = 4;\nmoyenne = total / NB;\nprintf(\"Moyenne = %d\\n\", moyenne);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quelle faute concerne la variable total ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "elle est utilisée sans avoir été initialisée"
+      },
+      {
+       "id": "B",
+       "text": "elle est déclarée deux fois"
+      },
+      {
+       "id": "C",
+       "text": "son type est double au lieu d'int"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Pourquoi « NB = 4; » est-il refusé par le compilateur ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "NB est une macro constante : NB = 4 devient 3 = 4, ce qui n'a pas de sens"
+      },
+      {
+       "id": "B",
+       "text": "4 est trop grand"
+      },
+      {
+       "id": "C",
+       "text": "il manque un type"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut total / NB quand total vaut 37 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Quel type et quel format donner à la moyenne ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "12"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "double et %.2f",
+      "double et %f",
+      "double"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "total initialisé (ou calculé sans accumulation).",
+    "Aucune affectation à la macro NB.",
+    "moyenne en double avec cast et %.2f."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "12",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "double et %.2f",
+       "double et %f",
+       "double"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "#define NB 3\nint total = 0;\nint a = 12, b = 15, c = 10;\ndouble moyenne;\ntotal = total + a + b + c;\nmoyenne = (double)total / NB;\nprintf(\"Moyenne = %.2f\\n\", moyenne);",
+   "explanation": "Trois erreurs : total non initialisé (logique), affectation à une macro constante (compilation : « 3 = 4 » n'a pas de sens), division entière 37/3 = 12 (logique). Avec (double)total / NB et %.2f : Moyenne = 12.33.",
+   "common_mistakes": [
+    "Corriger total mais garder int moyenne.",
+    "Remplacer NB par 3 en gardant la division entière."
+   ]
+  },
+  "tags": [
+   "debug",
+   "c",
+   "constantes"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-018",
+  "title": "Facture TTC : les erreurs en cascade",
+  "module_id": "variables",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Pour le prix HT 1000, on attend « Prix TTC : 1192.50 » :\nprix_ht = input(\"Prix HT : \")\nTVA = 0.1925\nprix_ttc = prix_ht * (1 + TVA)\nprint(\"Prix TTC : \" + prix_ttc)\nTVA = 0.2",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "prix_ht = input(\"Prix HT : \")\nTVA = 0.1925\nprix_ttc = prix_ht * (1 + TVA)\nprint(\"Prix TTC : \" + prix_ttc)\nTVA = 0.2",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quelle est la première erreur qui se manifeste ?",
+     "kind": "choice",
+     "points": 4,
+     "options": [
+      {
+       "id": "A",
+       "text": "prix_ht est une chaîne : multiplication chaîne × réel impossible"
+      },
+      {
+       "id": "B",
+       "text": "TVA n'est pas définie"
+      },
+      {
+       "id": "C",
+       "text": "print ne peut pas afficher un réel"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle erreur se manifeste ensuite à la ligne 4 ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "on concatène une chaîne et un réel avec +"
+      },
+      {
+       "id": "B",
+       "text": "prix_ttc n'existe pas"
+      },
+      {
+       "id": "C",
+       "text": "le format f\"{prix_ttc:.2f}\" manque pour la concaténation"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quel problème présente la dernière ligne « TVA = 0.2 » ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "elle modifie une constante nommée, ce qui est interdit et dangereux"
+      },
+      {
+       "id": "B",
+       "text": "0.2 n'est pas un réel valide"
+      },
+      {
+       "id": "C",
+       "text": "rien : elle est correcte"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "float(input(...)) pour la saisie.",
+    "TVA non réaffectée.",
+    "Affichage formaté :.2f."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "prix_ht = float(input(\"Prix HT : \"))\nTVA = 0.1925\nprix_ttc = prix_ht * (1 + TVA)\nprint(f\"Prix TTC : {prix_ttc:.2f}\")",
+   "explanation": "Corriger la 1re erreur révèle la 2e : on lit les messages dans l'ordre. Une constante nommée (TVA) n'est pas réaffectée. Sortie pour 1000 : Prix TTC : 1192.50.",
+   "common_mistakes": [
+    "Convertir uniquement au print.",
+    "Écrire str(prix_ttc) sans formatage.",
+    "Oublier :.2f."
+   ]
+  },
+  "tags": [
+   "debug",
+   "constantes",
+   "formatage"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-019",
+  "title": "Lire et afficher une identité",
+  "module_id": "variables",
+  "type": "code_completion",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les quatre trous ____ pour lire un nom et un âge puis afficher « Ada a 36 ans ».",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "nom = ____(\"Votre nom : \")\nage = ____(input(\"Votre age : \"))\nprint(f\"{____} a {____} ans\")",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "fonction qui lit une chaîne au clavier",
+     "accepted": [
+      "input"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b2",
+     "hint": "fonction de conversion en entier",
+     "accepted": [
+      "int"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "hint": "variable contenant le nom, à afficher",
+     "accepted": [
+      "nom"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b4",
+     "hint": "variable contenant l'âge, à afficher",
+     "accepted": [
+      "age"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "input"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "int"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "accepted": [
+      "nom"
+     ],
+     "points": 2
+    },
+    {
+     "id": "b4",
+     "accepted": [
+      "age"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "Le programme complété affiche « Ada a 36 ans » pour (Ada, 36) et « Mbarga a 18 ans » pour (Mbarga, 18)."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "nom = input(\"Votre nom : \")\nage = int(input(\"Votre age : \"))\nprint(f\"{nom} a {age} ans\")",
+   "explanation": "input lit une chaîne ; int convertit en entier ; dans une f-string, les noms de variables vont entre accolades.",
+   "common_mistakes": [
+    "Mettre str au lieu de int.",
+    "Écrire {\"nom\"} : cela affiche le mot « nom »."
+   ]
+  },
+  "tags": [
+   "completion",
+   "input",
+   "f-string"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-020",
+  "title": "Moyenne en C : types et cast",
+  "module_id": "variables",
+  "type": "code_completion",
+  "language": "c",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les quatre trous pour obtenir « Moyenne = 12.33 ».",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "#include <stdio.h>\n#define NB_NOTES 3\nint main(void)\n{\n    ____ total = 0;\n    ____ moyenne;\n    total = 12 + 15 + 10;\n    moyenne = ____ total / NB_NOTES;\n    printf(\"Moyenne = %____\\n\", moyenne);\n    return 0;\n}",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "type de total",
+     "accepted": [
+      "int"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b2",
+     "hint": "type de moyenne (réel)",
+     "accepted": [
+      "double",
+      "float"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "hint": "cast avant la division",
+     "accepted": [
+      "(double)",
+      "(double) "
+     ],
+     "points": 2
+    },
+    {
+     "id": "b4",
+     "hint": "format d'affichage du réel avec 2 décimales",
+     "accepted": [
+      ".2f"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "int"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "double",
+      "float"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "accepted": [
+      "(double)",
+      "(double) "
+     ],
+     "points": 2
+    },
+    {
+     "id": "b4",
+     "accepted": [
+      ".2f"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "Les quatre blancs corrects donnent la sortie attendue Moyenne = 12.33."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "#include <stdio.h>\n#define NB_NOTES 3\nint main(void)\n{\n    int total = 0;\n    double moyenne;\n    total = 12 + 15 + 10;\n    moyenne = (double) total / NB_NOTES;\n    printf(\"Moyenne = %.2f\\n\", moyenne);\n    return 0;\n}",
+   "explanation": "#define nomme une constante sans la typer ; le cast (double) avant la division évite la division entière (37/3 = 12) ; %.2f affiche deux décimales.",
+   "common_mistakes": [
+    "%d pour un double.",
+    "Cast placé après la division : (double)(total / NB_NOTES)."
+   ]
+  },
+  "tags": [
+   "completion",
+   "c",
+   "cast"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-021",
+  "title": "Prix TTC en C",
+  "module_id": "variables",
+  "type": "code_completion",
+  "language": "c",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les trois trous : le programme lit un prix hors taxe (réel) et affiche le prix TTC (TVA = 0,1925). Pour la saisie 1000, la sortie attendue est « Prix TTC : 1192.50 ».",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "#include <stdio.h>\nint main(void)\n{\n    const double TVA = 0.1925;\n    double prixHT, prixTTC;\n    printf(\"Prix hors taxe ? \");\n    scanf(\"____\", &prixHT);\n    prixTTC = prixHT ____ (1 + TVA);\n    printf(\"Prix TTC : %____\\n\", prixTTC);\n    return 0;\n}",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "format de lecture d'un double",
+     "accepted": [
+      "%lf"
+     ],
+     "points": 4
+    },
+    {
+     "id": "b2",
+     "hint": "opérateur du produit",
+     "accepted": [
+      "*"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "hint": "format d'affichage du réel avec 2 décimales",
+     "accepted": [
+      ".2f"
+     ],
+     "points": 3
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "%lf"
+     ],
+     "points": 4
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "*"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "accepted": [
+      ".2f"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Saisie 1000 → « Prix TTC : 1192.50 »."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "#include <stdio.h>\nint main(void)\n{\n    const double TVA = 0.1925;\n    double prixHT, prixTTC;\n    printf(\"Prix hors taxe ? \");\n    scanf(\"%lf\", &prixHT);\n    prixTTC = prixHT * (1 + TVA);\n    printf(\"Prix TTC : %.2f\\n\", prixTTC);\n    return 0;\n}",
+   "explanation": "Un prix est un réel : %lf pour le lire, %.2f pour l'afficher ; le calcul du TTC multiplie par (1 + TVA) : 1000 × 1,1925 = 1192,5.",
+   "common_mistakes": [
+    "Lire un double avec %f (c'est %lf en lecture).",
+    "Utiliser %d pour l'affichage."
+   ]
+  },
+  "tags": [
+   "completion",
+   "c"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-022",
+  "title": "Booléen et longueur d'une chaîne",
+  "module_id": "variables",
+  "type": "code_completion",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les trois trous. Pour l'entrée 17, la sortie attendue est :\nNom : Mbarga - longueur : 6\nMajeur : False",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "nom = \"Mbarga\"\nage = int(input(\"Age : \"))\nmajeur = age ____ 18\nprint(\"Nom :\", nom, \"- longueur :\", ____(nom))\nprint(\"Majeur :\", ____)",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "opérateur de comparaison : majeur ⇔ âge ≥ 18",
+     "accepted": [
+      ">=",
+      "> ="
+     ],
+     "points": 4
+    },
+    {
+     "id": "b2",
+     "hint": "fonction qui donne le nombre de caractères",
+     "accepted": [
+      "len"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "hint": "variable booléenne à afficher",
+     "accepted": [
+      "majeur"
+     ],
+     "points": 3
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      ">=",
+      "> ="
+     ],
+     "points": 4
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "len"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "accepted": [
+      "majeur"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Entrées 17 → False, 18 → True, 20 → True ; longueur 6 pour Mbarga."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "nom = \"Mbarga\"\nage = int(input(\"Age : \"))\nmajeur = age >= 18\nprint(\"Nom :\", nom, \"- longueur :\", len(nom))\nprint(\"Majeur :\", majeur)",
+   "explanation": "Une comparaison produit un booléen qu'on peut ranger dans une variable ; len donne le nombre de caractères ; majeur ⇔ age >= 18 (donc 18 est majeur).",
+   "common_mistakes": [
+    "Écrire > au lieu de >= (18 deviendrait mineur).",
+    "Écrire \"majeur\" (la chaîne) au lieu de la variable."
+   ]
+  },
+  "tags": [
+   "completion",
+   "booleen",
+   "len"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-023",
+  "title": "Fiche étudiant",
+  "module_id": "variables",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Écrire un programme qui lit le nom, l'âge et la moyenne d'un étudiant, puis affiche une phrase de présentation.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "3 lignes : nom (chaîne), âge (entier), moyenne (réel).",
+   "output_format": "1 ligne : <nom> a <age> ans et une moyenne de <moyenne avec 2 décimales>"
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "Ndongo\n20\n13.5\n",
+     "expected_output": "Ndongo a 20 ans et une moyenne de 13.50"
+    },
+    {
+     "input": "Ada\n36\n10\n",
+     "expected_output": "Ada a 36 ans et une moyenne de 10.00"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "Mbarga\n18\n0\n",
+     "expected_output": "Mbarga a 18 ans et une moyenne de 0.00"
+    },
+    {
+     "input": "Fotso\n19\n17.256\n",
+     "expected_output": "Fotso a 19 ans et une moyenne de 17.26"
+    },
+    {
+     "input": "Tchoumi\n21\n20\n",
+     "expected_output": "Tchoumi a 21 ans et une moyenne de 20.00"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "nom = input()\nage = int(input())\nmoyenne = float(input())\nprint(f\"{nom} a {age} ans et une moyenne de {moyenne:.2f}\")",
+   "explanation": "Lire en chaînes, convertir (int, float), afficher avec une f-string et le format :.2f. Premier programme complet entrée–traitement–sortie.",
+   "common_mistakes": [
+    "Oublier float (une moyenne « 13.5 » en chaîne ne se formate pas avec :.2f → ValueError).",
+    "Mettre des messages d'invite dans input(), ce qui pollue la sortie testée."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "entree-sortie"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-024",
+  "title": "Facture simple",
+  "module_id": "variables",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Une boutique de Yaoundé établit une facture. Lire la désignation, le prix unitaire HT en FCFA (réel), la quantité (entier) et le taux de remise en % (réel). TVA : constante TVA = 0.1925. Calculs : brut = prix × quantité ; remise = brut × taux / 100 ; net HT = brut − remise ; tva = net HT × TVA ; TTC = net HT + tva.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "4 lignes : désignation (chaîne), prix unitaire HT (réel), quantité (entier), taux de remise en % (réel).",
+   "output_format": "6 lignes, montants avec 2 décimales et « FCFA » (voir énoncé)."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "Cahier\n500\n10\n10\n",
+     "expected_output": "Article : Cahier\nMontant brut : 5000.00 FCFA\nRemise : 500.00 FCFA\nNet HT : 4500.00 FCFA\nTVA (19.25%) : 866.25 FCFA\nNet a payer TTC : 5366.25 FCFA"
+    },
+    {
+     "input": "Stylo\n150\n4\n0\n",
+     "expected_output": "Article : Stylo\nMontant brut : 600.00 FCFA\nRemise : 0.00 FCFA\nNet HT : 600.00 FCFA\nTVA (19.25%) : 115.50 FCFA\nNet a payer TTC : 715.50 FCFA"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "Ordinateur\n250000\n2\n5.5\n",
+     "expected_output": "Article : Ordinateur\nMontant brut : 500000.00 FCFA\nRemise : 27500.00 FCFA\nNet HT : 472500.00 FCFA\nTVA (19.25%) : 90956.25 FCFA\nNet a payer TTC : 563456.25 FCFA"
+    },
+    {
+     "input": "Eau\n0\n5\n0\n",
+     "expected_output": "Article : Eau\nMontant brut : 0.00 FCFA\nRemise : 0.00 FCFA\nNet HT : 0.00 FCFA\nTVA (19.25%) : 0.00 FCFA\nNet a payer TTC : 0.00 FCFA"
+    },
+    {
+     "input": "Riz\n12500\n0\n20\n",
+     "expected_output": "Article : Riz\nMontant brut : 0.00 FCFA\nRemise : 0.00 FCFA\nNet HT : 0.00 FCFA\nTVA (19.25%) : 0.00 FCFA\nNet a payer TTC : 0.00 FCFA"
+    },
+    {
+     "input": "Savon\n333\n3\n15\n",
+     "expected_output": "Article : Savon\nMontant brut : 999.00 FCFA\nRemise : 149.85 FCFA\nNet HT : 849.15 FCFA\nTVA (19.25%) : 163.46 FCFA\nNet a payer TTC : 1012.61 FCFA"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "TVA = 0.1925\ndesignation = input()\nprix = float(input())\nquantite = int(input())\ntaux = float(input())\n\nbrut = prix * quantite\nremise = brut * taux / 100\nnet = brut - remise\ntva = net * TVA\nttc = net + tva\n\nprint(f\"Article : {designation}\")\nprint(f\"Montant brut : {brut:.2f} FCFA\")\nprint(f\"Remise : {remise:.2f} FCFA\")\nprint(f\"Net HT : {net:.2f} FCFA\")\nprint(f\"TVA (19.25%) : {tva:.2f} FCFA\")\nprint(f\"Net a payer TTC : {ttc:.2f} FCFA\")",
+   "explanation": "Exercice de modélisation : on nomme chaque quantité intermédiaire (brut, remise, net, tva, ttc) au lieu d'écrire une seule formule. Prix ou quantité nuls donnent une facture à zéro sans erreur.",
+   "common_mistakes": [
+    "Oublier de diviser le taux par 100.",
+    "Appliquer la TVA sur le brut au lieu du net.",
+    "Mélanger int et float pour la quantité."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "contexte-camerounais"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-025",
+  "title": "Inventaire d'une boutique",
+  "module_id": "variables",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Écrire un programme qui lit le nom d'un produit, la quantité en stock (entier), le prix unitaire (réel, FCFA) et le seuil de réapprovisionnement (entier). Il affiche la valeur du stock (quantité × prix) et indique par un booléen s'il faut réapprovisionner (quantité strictement inférieure au seuil).",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "4 lignes : produit (chaîne), quantité (entier), prix unitaire (réel), seuil (entier).",
+   "output_format": "3 lignes : Produit : ..., Valeur du stock : <valeur:.2f> FCFA, A reapprovisionner : <True ou False>."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "Savon\n48\n100\n20\n",
+     "expected_output": "Produit : Savon\nValeur du stock : 4800.00 FCFA\nA reapprovisionner : False"
+    },
+    {
+     "input": "Riz\n5\n12500\n10\n",
+     "expected_output": "Produit : Riz\nValeur du stock : 62500.00 FCFA\nA reapprovisionner : True"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "Sucre\n0\n800\n10\n",
+     "expected_output": "Produit : Sucre\nValeur du stock : 0.00 FCFA\nA reapprovisionner : True"
+    },
+    {
+     "input": "Huile\n10\n1500\n10\n",
+     "expected_output": "Produit : Huile\nValeur du stock : 15000.00 FCFA\nA reapprovisionner : False"
+    },
+    {
+     "input": "Sel\n12\n50.5\n10\n",
+     "expected_output": "Produit : Sel\nValeur du stock : 606.00 FCFA\nA reapprovisionner : False"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "produit = input()\nquantite = int(input())\nprix = float(input())\nseuil = int(input())\n\nvaleur = quantite * prix\na_commander = quantite < seuil\n\nprint(f\"Produit : {produit}\")\nprint(f\"Valeur du stock : {valeur:.2f} FCFA\")\nprint(f\"A reapprovisionner : {a_commander}\")",
+   "explanation": "Le booléen est le résultat direct de la comparaison quantite < seuil ; la f-string affiche True/False avec majuscule. Le cas quantité = seuil teste la compréhension de « strictement ».",
+   "common_mistakes": [
+    "Écrire <= au lieu de <.",
+    "Écrire \"Oui\"/\"Non\" au lieu du booléen.",
+    "Oublier la conversion int(input())."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "booleen"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-026",
+  "title": "Ordonner un algorithme",
+  "module_id": "variables",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Les lignes de l'algorithme AireRectangle ont été mélangées. Les remettre dans le bon ordre.",
+  "instructions": [
+   "Remettre les étapes dans l'ordre logique de l'algorithme.",
+   "Aucun intrus : toutes les étapes sont utilisées."
+  ],
+  "content": {
+   "steps": [
+    {
+     "id": "A",
+     "text": "Écrire(\"Aire = \", aire)"
+    },
+    {
+     "id": "B",
+     "text": "début"
+    },
+    {
+     "id": "C",
+     "text": "aire ← L × l"
+    },
+    {
+     "id": "D",
+     "text": "Lire(L, l)"
+    },
+    {
+     "id": "E",
+     "text": "var L, l, aire : réel"
+    },
+    {
+     "id": "F",
+     "text": "fin"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "order_match",
+   "correct_answer": [
+    "E",
+    "B",
+    "D",
+    "C",
+    "A",
+    "F"
+   ],
+   "sub_answers": [
+    {
+     "id": "order",
+     "accepted": [
+      "E>B>D>C>A>F"
+     ],
+     "points": 10
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Ordre correct": "E → B → D → C → A → F",
+    "Corrigé": null,
+    "Intrus à écarter": null
+   },
+   "code": null,
+   "explanation": "Schéma général du cours : en-tête → déclarations → début → entrées → traitements → sorties → fin. On déclare (E), on ouvre le corps (B), on lit (D), on calcule (C), on affiche (A), on ferme (F).",
+   "common_mistakes": [
+    "Calculer avant de lire.",
+    "Déclarer après début."
+   ]
+  },
+  "tags": [
+   "construction",
+   "pseudo-code"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-027",
+  "title": "Choisir les types en C",
+  "module_id": "variables",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Pour gérer la fiche d'un étudiant en C, il faut représenter : son âge, sa moyenne, l'initiale de son prénom, son nom (30 lettres au plus), un indicateur « admis », et le taux de TVA 0,1925 qui ne doit jamais changer. Choisir le type de chaque donnée et justifier.",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Type de l'âge ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "prompt": "Type de la moyenne (réel) ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "prompt": "Type de l'initiale (un seul caractère) ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Taille du tableau char nom[...] pour 30 lettres au plus ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "Type de l'indicateur « admis » (via stdbool.h) ?",
+     "kind": "exact",
+     "points": 1
+    },
+    {
+     "id": "q6",
+     "prompt": "Déclaration du taux TVA qui ne doit jamais changer ?",
+     "kind": "exact",
+     "points": 1
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "int"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "double",
+      "float"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "char"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "31",
+      "char nom[31]",
+      "31 cases"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "bool"
+     ],
+     "points": 1
+    },
+    {
+     "id": "q6",
+     "accepted": [
+      "const double TVA = 0.1925;",
+      "const double TVA = 0.1925",
+      "#define TVA 0.1925"
+     ],
+     "points": 1
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": [
+       "int"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": [
+       "double",
+       "float"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "char"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "31",
+       "char nom[31]",
+       "31 cases"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": [
+       "bool"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q6",
+      "expected": [
+       "const double TVA = 0.1925;",
+       "const double TVA = 0.1925",
+       "#define TVA 0.1925"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Âge → int ; moyenne → double (réel) ; initiale → char (entre apostrophes) ; nom → tableau de 31 char (30 + '\\0') ; admis → bool via <stdbool.h> ; TVA → const (ou #define). Choisir le type, c'est choisir l'ensemble des valeurs et des opérations permises.",
+   "common_mistakes": [
+    "char nom[30] : pas de place pour '\\0'.",
+    "char nom : un seul caractère.",
+    "int moyenne : perte des décimales."
+   ]
+  },
+  "tags": [
+   "construction",
+   "c",
+   "types"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-028",
+  "title": "Remettre un programme Python en ordre",
+  "module_id": "variables",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "On veut lire un prix HT et afficher le prix TTC avec 2 décimales. Cinq lignes mélangées, dont une est un intrus à écarter. Règle imposée : la constante TVA doit être définie en premier.",
+  "instructions": [
+   "Remettre les étapes dans l'ordre logique de l'algorithme.",
+   "Écarter les intrus : E"
+  ],
+  "content": {
+   "steps": [
+    {
+     "id": "A",
+     "text": "print(f\"Prix TTC : {ttc:.2f}\")"
+    },
+    {
+     "id": "B",
+     "text": "TVA = 0.1925"
+    },
+    {
+     "id": "C",
+     "text": "ht = float(input(\"Prix HT : \"))"
+    },
+    {
+     "id": "D",
+     "text": "ttc = ht * (1 + TVA)"
+    },
+    {
+     "id": "E",
+     "text": "ht = input(\"Prix HT : \")"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "order_match",
+   "correct_answer": [
+    "B",
+    "C",
+    "D",
+    "A"
+   ],
+   "sub_answers": [
+    {
+     "id": "order",
+     "accepted": [
+      "B>C>D>A"
+     ],
+     "points": 8
+    },
+    {
+     "id": "intrus",
+     "accepted": [
+      "E"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Ordre correct": "B → C → D → A",
+    "Corrigé": null,
+    "Intrus à écarter": [
+     "E"
+    ]
+   },
+   "code": null,
+   "explanation": "E laisse ht en chaîne : le calcul ttc = ht * (1 + TVA) provoquerait un TypeError. TVA (B) et ht (C) doivent être définis avant D ; A vient en dernier. Pour 1000 : Prix TTC : 1192.50.",
+   "common_mistakes": [
+    "Placer D avant C.",
+    "Garder l'intrus E."
+   ]
+  },
+  "tags": [
+   "construction",
+   "python"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-029",
+  "title": "Remettre un programme C en ordre",
+  "module_id": "variables",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Reconstituer un programme C qui lit deux entiers et affiche leur somme. Onze lignes numérotées, dont deux sont des intrus.",
+  "instructions": [
+   "Remettre les étapes dans l'ordre logique de l'algorithme.",
+   "Écarter les intrus : 3, 8"
+  ],
+  "content": {
+   "steps": [
+    {
+     "id": "1",
+     "text": "printf(\"Somme = %d\\n\", somme);"
+    },
+    {
+     "id": "2",
+     "text": "int main(void)"
+    },
+    {
+     "id": "3",
+     "text": "scanf(\"%d %d\", a, b);"
+    },
+    {
+     "id": "4",
+     "text": "#include <stdio.h>"
+    },
+    {
+     "id": "5",
+     "text": "int a, b, somme;"
+    },
+    {
+     "id": "6",
+     "text": "{"
+    },
+    {
+     "id": "7",
+     "text": "scanf(\"%d %d\", &a, &b);"
+    },
+    {
+     "id": "8",
+     "text": "somme == a + b;"
+    },
+    {
+     "id": "9",
+     "text": "return 0;"
+    },
+    {
+     "id": "10",
+     "text": "}"
+    },
+    {
+     "id": "11",
+     "text": "somme = a + b;"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "order_match",
+   "correct_answer": [
+    "4",
+    "2",
+    "6",
+    "5",
+    "7",
+    "11",
+    "1",
+    "9",
+    "10"
+   ],
+   "sub_answers": [
+    {
+     "id": "order",
+     "accepted": [
+      "4>2>6>5>7>11>1>9>10"
+     ],
+     "points": 8
+    },
+    {
+     "id": "intrus",
+     "accepted": [
+      "3, 8"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Ordre correct": "4 → 2 → 6 → 5 → 7 → 11 → 1 → 9 → 10",
+    "Corrigé": null,
+    "Intrus à écarter": [
+     "3",
+     "8"
+    ]
+   },
+   "code": null,
+   "explanation": "#include d'abord, main ensuite, déclarations, lecture, calcul, affichage, return 0. Ligne 3 : & manquant → plantage. Ligne 8 : == compare au lieu d'affecter ; somme ne serait pas calculée.",
+   "common_mistakes": [
+    "Garder la ligne 3.",
+    "Placer le printf avant le calcul."
+   ]
+  },
+  "tags": [
+   "construction",
+   "c"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-VAR-030",
+  "title": "Convertir FCFA en euros : de la spécification au code",
+  "module_id": "variables",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Un commerçant souhaite convertir un montant en FCFA en euros. Parité officielle fixe : 1 euro = 655,957 FCFA. Spécifier le problème (données, constante, résultat, types), concevoir l'algorithme, prévoir les tests.",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Type du montant en FCFA ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle formule donne le montant en euros ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "montantFCFA / TAUX"
+      },
+      {
+       "id": "B",
+       "text": "montantFCFA × TAUX"
+      },
+      {
+       "id": "C",
+       "text": "TAUX / montantFCFA"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut le montant en euros pour une entrée de 655957 FCFA (2 décimales) ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Que vaut le montant en euros pour une entrée de 100000 FCFA (2 décimales) ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "En C, quel format de scanf faut-il pour lire un montant réel ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "réel",
+      "reel",
+      "double",
+      "float"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "1000.00",
+      "1000",
+      "1000,00"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "152.45"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "%lf"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": [
+       "réel",
+       "reel",
+       "double",
+       "float"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "1000.00",
+       "1000",
+       "1000,00"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "152.45"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": [
+       "%lf"
+      ],
+      "explanation": ""
+     }
+    ],
+    "Pseudo-code de référence": "Algorithme ConversionEuro\nconstante TAUX = 655,957\nvar montantFCFA, montantEUR : réel\ndébut\n  Écrire(\"Montant en FCFA ?\")\n  Lire(montantFCFA)\n  montantEUR ← montantFCFA / TAUX\n  Écrire(\"Montant en euros : \", montantEUR)\nfin",
+    "Jeux d'essai": {
+     "100000": "152.45",
+     "655957": "1000.00",
+     "0": "0.00",
+     "1500.5": "2.29"
+    }
+   },
+   "code": null,
+   "explanation": "Spécification : entrée montantFCFA (réel ≥ 0), constante TAUX = 655,957, sortie montantEUR = montantFCFA / TAUX. Le cas 655957 → exactement 1000,00 sert de vérification ; un montant peut avoir des décimales (réel, pas entier). En C : scanf(\"%lf\", &...) ; le taux s'écrit avec un point en Python/C.",
+   "common_mistakes": [
+    "Typer le montant en entier.",
+    "Oublier & ou %lf en C.",
+    "Diviser par 655 (taux tronqué).",
+    "Écrire 655,957 avec une virgule dans le code Python/C."
+   ]
+  },
+  "tags": [
+   "construction",
+   "specification",
+   "tests"
+  ],
+  "status": "validated"
+ }
+]

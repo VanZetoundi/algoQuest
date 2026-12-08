@@ -1,0 +1,2186 @@
+[
+ {
+  "id": "ALG-SOR-001",
+  "title": "Le principe du tri par sélection",
+  "module_id": "sorting",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "En quoi consiste le tri par sélection ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "comparer les paires adjacentes et les échanger"
+    },
+    {
+     "id": "B",
+     "text": "à chaque tour, chercher le minimum de la zone non triée et l'échanger avec le premier élément de cette zone"
+    },
+    {
+     "id": "C",
+     "text": "insérer chaque élément dans la zone déjà triée"
+    },
+    {
+     "id": "D",
+     "text": "répartir les éléments dans plusieurs tableaux"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "B"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Le tri par sélection sélectionne le minimum restant et le place à sa position définitive. Le nombre d'échanges est au plus n-1.",
+   "common_mistakes": [
+    "Confondre avec le tri à bulles (paires adjacentes).",
+    "Confondre avec le tri par insertion."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "selection"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SOR-002",
+  "title": "Le principe du tri à bulles",
+  "module_id": "sorting",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "En quoi consiste le tri à bulles ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "à chaque tour, chercher le minimum de la zone non triée"
+    },
+    {
+     "id": "B",
+     "text": "comparer les paires d'éléments adjacents et les échanger si elles sont mal ordonnées : les plus grands « remontent » vers la fin"
+    },
+    {
+     "id": "C",
+     "text": "insérer chaque élément au bon endroit"
+    },
+    {
+     "id": "D",
+     "text": "compter les occurrences de chaque valeur"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "B"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Le tri à bulles balaie le tableau en échangeant les paires adjacentes mal ordonnées : après chaque passe, le plus grand élément de la zone atteint sa place finale.",
+   "common_mistakes": [
+    "Croire que les petits éléments descendent d'abord.",
+    "Oublier que les passes raccourcissent la zone."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "bulles"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SOR-003",
+  "title": "L'échange de deux cases en C",
+  "module_id": "sorting",
+  "type": "mcq",
+  "language": "c",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Comment échanger T[i] et T[j] en C ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "T[i] = T[j]; T[j] = T[i];"
+    },
+    {
+     "id": "B",
+     "text": "int t = T[i]; T[i] = T[j]; T[j] = t;"
+    },
+    {
+     "id": "C",
+     "text": "swap(T[i], T[j]);"
+    },
+    {
+     "id": "D",
+     "text": "T[i], T[j] = T[j], T[i];"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "B"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "En C, il faut une variable temporaire : écrire T[i] = T[j] puis T[j] = T[i] écrase la valeur avant de la copier. La syntaxe T[i], T[j] = T[j], T[i] est du Python, pas du C.",
+   "common_mistakes": [
+    "Échanger sans variable temporaire.",
+    "Utiliser la syntaxe Python en C."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "c",
+   "echange"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SOR-004",
+  "title": "Comparaisons et échanges du tri par sélection",
+  "module_id": "sorting",
+  "type": "mcq",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Pour un tableau de 5 éléments, combien de comparaisons minimum/maximum et combien d'échanges au plus fait le tri par sélection ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "10 comparaisons, au plus 4 échanges"
+    },
+    {
+     "id": "B",
+     "text": "5 comparaisons, 5 échanges"
+    },
+    {
+     "id": "C",
+     "text": "20 comparaisons, 10 échanges"
+    },
+    {
+     "id": "D",
+     "text": "10 comparaisons, 10 échanges"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "A"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Les zones de recherche font 4, 3, 2, 1 éléments : 4+3+2+1 = 10 comparaisons quel que soit le tableau. Les échanges (4 au plus pour n = 5) sont toujours les mêmes en nombre.",
+   "common_mistakes": [
+    "Compter n² = 25 comparaisons (c'est le tri à bulles naïf).",
+    "Croire que le nombre d'échanges dépend des données."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "selection",
+   "complexite"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SOR-005",
+  "title": "Tri par sélection : trace complète",
+  "module_id": "sorting",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "On trie T = [29, 10, 14, 37, 13] par sélection : à chaque tour, chercher le minimum de la zone non triée et l'échanger avec le premier élément de cette zone. Compléter la table.",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "T = [29, 10, 14, 37, 13]\nfor i in range(len(T) - 1):\n    m = i\n    for j in range(i + 1, len(T)):\n        if T[j] < T[m]:\n            m = j\n    T[i], T[m] = T[m], T[i]\n    print(T)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel est le tableau après le tour 1 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "prompt": "Quel est le tableau après le tour 2 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "prompt": "Quel minimum est trouvé au tour 3, et que se passe-t-il ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "14 : il est déjà en place, aucun échange utile"
+      },
+      {
+       "id": "B",
+       "text": "13 : il est échangé avec 37"
+      },
+      {
+       "id": "C",
+       "text": "37 : il est échangé avec 29"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Quel est le tableau final ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "Combien de comparaisons au total (4+3+2+1) ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ],
+   "expected_table": [
+    {
+     "tour": "1",
+     "zone_non_triee": "29 10 14 37 13",
+     "min": "10",
+     "apres_echange": "10 29 14 37 13"
+    },
+    {
+     "tour": "2",
+     "zone_non_triee": "29 14 37 13",
+     "min": "13",
+     "apres_echange": "10 13 14 37 29"
+    },
+    {
+     "tour": "3",
+     "zone_non_triee": "14 37 29",
+     "min": "14 (déjà en place)",
+     "apres_echange": "10 13 14 37 29"
+    },
+    {
+     "tour": "4",
+     "zone_non_triee": "37 29",
+     "min": "29",
+     "apres_echange": "10 13 14 29 37"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "10 29 14 37 13"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "10 13 14 37 29"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "10 13 14 29 37"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "10"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "10 29 14 37 13",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "10 13 14 37 29",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "10 13 14 29 37",
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": "10",
+      "explanation": ""
+     }
+    ],
+    "Table de suivi complète": [
+     {
+      "tour": "1",
+      "zone_non_triee": "29 10 14 37 13",
+      "min": "10",
+      "apres_echange": "10 29 14 37 13"
+     },
+     {
+      "tour": "2",
+      "zone_non_triee": "29 14 37 13",
+      "min": "13",
+      "apres_echange": "10 13 14 37 29"
+     },
+     {
+      "tour": "3",
+      "zone_non_triee": "14 37 29",
+      "min": "14 (déjà en place)",
+      "apres_echange": "10 13 14 37 29"
+     },
+     {
+      "tour": "4",
+      "zone_non_triee": "37 29",
+      "min": "29",
+      "apres_echange": "10 13 14 29 37"
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Tour 1 : min = 10, échange avec 29. Tour 2 : min = 13, échange avec 29. Tour 3 : 14 est déjà en place (échange avec lui-même, sans effet). Tour 4 : min = 29, échange avec 37. Total : 10 comparaisons, 3 échanges utiles.",
+   "common_mistakes": [
+    "Oublier l'échange sans effet du tour 3.",
+    "Compter 3 zones au lieu de 4."
+   ]
+  },
+  "tags": [
+   "trace",
+   "selection"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SOR-006",
+  "title": "Une passe du tri à bulles (C)",
+  "module_id": "sorting",
+  "type": "trace",
+  "language": "c",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer une seule passe du tri à bulles sur T = {5, 1, 4, 2, 8} :\nfor (int i = 0; i < 4; i++) {\n    if (T[i] > T[i+1]) { int t = T[i]; T[i] = T[i+1]; T[i+1] = t; }\n}\nfor (int i = 0; i < 5; i++) printf(\"%d \", T[i]);",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "int T[5] = {5, 1, 4, 2, 8};\nfor (int i = 0; i < 4; i++) {\n    if (T[i] > T[i+1]) { int t = T[i]; T[i] = T[i+1]; T[i+1] = t; }\n}\nfor (int i = 0; i < 5; i++) printf(\"%d \", T[i]);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Combien d'échanges pendant cette passe ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "Quel est le tableau après la passe ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Quel élément est à sa place définitive après une passe ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "le plus grand (8) est placé à la fin"
+      },
+      {
+       "id": "B",
+       "text": "le plus petit (1)"
+      },
+      {
+       "id": "C",
+       "text": "aucun"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "3"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "1 4 2 5 8"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "3",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "1 4 2 5 8",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Paires examinées : (5,1) → échange, (5,4) → échange, (5,2) → échange, (5,8) → rien. Après une passe, le plus grand élément « a remonté » jusqu'à la dernière case.",
+   "common_mistakes": [
+    "Oublier un échange.",
+    "Croire que le tableau est déjà trié après une passe."
+   ]
+  },
+  "tags": [
+   "trace",
+   "bulles",
+   "c"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SOR-007",
+  "title": "Tri par insertion : trace complète",
+  "module_id": "sorting",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "On trie T = [8, 3, 12, 5] par insertion : chaque élément est inséré à sa place dans la zone déjà triée, en décalant les plus grands d'une case à droite. Compléter la table.",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "T = [8, 3, 12, 5]\nfor i in range(1, len(T)):\n    x = T[i]\n    j = i - 1\n    while j >= 0 and T[j] > x:\n        T[j + 1] = T[j]\n        j -= 1\n    T[j + 1] = x\n    print(T)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel est le tableau après l'insertion de 3 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "prompt": "Combien de décalages pour insérer 12 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "prompt": "Quel est le tableau après l'insertion de 5 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Combien de décalages au total ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "Pourquoi la première case (8) n'est-elle jamais traitée ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "une case seule est déjà une zone triée"
+      },
+      {
+       "id": "B",
+       "text": "parce que 8 est le plus grand"
+      },
+      {
+       "id": "C",
+       "text": "pour économiser la mémoire"
+      }
+     ]
+    }
+   ],
+   "expected_table": [
+    {
+     "etape": "départ",
+     "element": "—",
+     "apres": "8 | 3 12 5 (zone triée : le 8 seul)"
+    },
+    {
+     "etape": "1",
+     "element": "3",
+     "apres": "3 8 12 5 (1 décalage)"
+    },
+    {
+     "etape": "2",
+     "element": "12",
+     "apres": "3 8 12 5 (0 décalage)"
+    },
+    {
+     "etape": "3",
+     "element": "5",
+     "apres": "3 5 8 12 (2 décalages)"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "3 8 12 5"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "0"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "3 5 8 12"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "3"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "3 8 12 5",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "0",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "3 5 8 12",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "3",
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": "A",
+      "explanation": ""
+     }
+    ],
+    "Table de suivi complète": [
+     {
+      "etape": "départ",
+      "element": "—",
+      "apres": "8 | 3 12 5 (zone triée : le 8 seul)"
+     },
+     {
+      "etape": "1",
+      "element": "3",
+      "apres": "3 8 12 5 (1 décalage)"
+     },
+     {
+      "etape": "2",
+      "element": "12",
+      "apres": "3 8 12 5 (0 décalage)"
+     },
+     {
+      "etape": "3",
+      "element": "5",
+      "apres": "3 5 8 12 (2 décalages)"
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Insérer 3 : 8 se décale d'une case (1 décalage). Insérer 12 : rien à décaler. Insérer 5 : 12 et 8 se décalent (2 décalages). Total : 3 décalages. Le pire cas (tableau décroissant) fait 6 décalages pour 4 éléments ; le meilleur (déjà trié) en fait 0.",
+   "common_mistakes": [
+    "Compter les comparaisons au lieu des décalages.",
+    "Traiter la première case."
+   ]
+  },
+  "tags": [
+   "trace",
+   "insertion"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SOR-008",
+  "title": "Partition du tri rapide (pivot = dernier)",
+  "module_id": "sorting",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Partitionner T = [7, 2, 9, 4, 3] autour du pivot = dernier élément (3) : les éléments < pivot à gauche, les autres à droite (méthode de Lomuto).",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "T = [7, 2, 9, 4, 3]\npivot = T[4]\ni = -1\nfor j in range(4):\n    if T[j] < pivot:\n        i += 1\n        T[i], T[j] = T[j], T[i]\nT[i + 1], T[4] = T[4], T[i + 1]\nprint(T)\nprint(i + 1)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel est le pivot ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Quel échange se produit quand j parcourt T[1] = 2 ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "T[0] et T[1] s'échangent → 2 7 9 4 3"
+      },
+      {
+       "id": "B",
+       "text": "T[1] et T[4] s'échangent"
+      },
+      {
+       "id": "C",
+       "text": "aucun échange"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "À quelle position finale se place le pivot ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Quel est le tableau après le partitionnement ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "3"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "1"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "2 3 9 4 7"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "3",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "1",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "2 3 9 4 7",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Les éléments < 3 (seulement 2) sont regroupés à gauche ; à la fin, le pivot s'échange avec T[1] : T = [2, 3, 9, 4, 7]. Le pivot est à sa place définitive (position 1) ; on partitionne ensuite récursivement les deux sous-zones [2] et [9, 4, 7].",
+   "common_mistakes": [
+    "Prendre le premier élément comme pivot.",
+    "Oublier l'échange final du pivot."
+   ]
+  },
+  "tags": [
+   "trace",
+   "rapide",
+   "partition"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SOR-009",
+  "title": "Sélection : mauvais candidat de comparaison",
+  "module_id": "sorting",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce tri par sélection est fautif : le résultat devrait être [10, 13, 14, 29, 37] :\nT = [29, 10, 14, 37, 13]\nfor i in range(len(T) - 1):\n    m = i\n    for j in range(i + 1, len(T)):\n        if T[j] < T[i]:\n            m = j\n    T[i], T[m] = T[m], T[i]\nprint(T)",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "T = [29, 10, 14, 37, 13]\nfor i in range(len(T) - 1):\n    m = i\n    for j in range(i + 1, len(T)):\n        if T[j] < T[i]:\n            m = j\n    T[i], T[m] = T[m], T[i]\nprint(T)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qu'affiche le programme fautif ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle est l'erreur ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "on compare T[j] à T[i] au lieu de T[m] : le minimum courant n'est pas suivi"
+      },
+      {
+       "id": "B",
+       "text": "la boucle interne démarre à i"
+      },
+      {
+       "id": "C",
+       "text": "l'échange est faux"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "remplacer T[j] < T[i] par T[j] < T[m]"
+      },
+      {
+       "id": "B",
+       "text": "remplacer m = j par m = i"
+      },
+      {
+       "id": "C",
+       "text": "retirer la ligne m = i"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "13 10 14 29 37"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Comparaison avec T[m].",
+    "Résultat [10, 13, 14, 29, 37]."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "13 10 14 29 37",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "T = [29, 10, 14, 37, 13]\nfor i in range(len(T) - 1):\n    m = i\n    for j in range(i + 1, len(T)):\n        if T[j] < T[m]:\n            m = j\n    T[i], T[m] = T[m], T[i]\nprint(T)",
+   "explanation": "m mémorise l'indice du minimum courant : la comparaison doit se faire contre T[m], pas contre T[i]. Avec T[i], chaque élément plus petit que T[i] réinitialise m : on finit par prendre le dernier candidat vu, pas le plus petit.",
+   "common_mistakes": [
+    "Confondre l'indice de zone (i) et l'indice du minimum (m).",
+    "Corriger en changeant l'échange."
+   ]
+  },
+  "tags": [
+   "debug",
+   "selection"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SOR-010",
+  "title": "Bulles : dépassement dans la boucle interne",
+  "module_id": "sorting",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce tri à bulles plante :\nT = [5, 1, 4, 2, 8]\nn = len(T)\nfor i in range(n):\n    for j in range(n):\n        if T[j] > T[j + 1]:\n            T[j], T[j + 1] = T[j + 1], T[j]\nprint(T)",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "T = [5, 1, 4, 2, 8]\nn = len(T)\nfor i in range(n):\n    for j in range(n):\n        if T[j] > T[j + 1]:\n            T[j], T[j + 1] = T[j + 1], T[j]\nprint(T)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel type d'erreur se produit ?",
+     "kind": "choice",
+     "points": 4,
+     "options": [
+      {
+       "id": "A",
+       "text": "exécution : IndexError, car j atteint n-1 et compare T[n-1] avec T[n] qui n'existe pas"
+      },
+      {
+       "id": "B",
+       "text": "syntaxe"
+      },
+      {
+       "id": "C",
+       "text": "aucune, le tri fonctionne"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle correction du range interne ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "range(n - 1) (ou mieux : range(n - 1 - i) pour raccourcir les passes)"
+      },
+      {
+       "id": "B",
+       "text": "range(n + 1)"
+      },
+      {
+       "id": "C",
+       "text": "range(i)"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quel avantage apporte range(n - 1 - i) ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "après i passes, les i derniers éléments sont en place : inutile de les re-parcourir"
+      },
+      {
+       "id": "B",
+       "text": "aucun"
+      },
+      {
+       "id": "C",
+       "text": "ça évite l'échange"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Bornes de la boucle interne corrigées.",
+    "Résultat [1, 2, 4, 5, 8]."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "T = [5, 1, 4, 2, 8]\nn = len(T)\nfor i in range(n - 1):\n    for j in range(n - 1 - i):\n        if T[j] > T[j + 1]:\n            T[j], T[j + 1] = T[j + 1], T[j]\nprint(T)",
+   "explanation": "Comparer T[j] avec T[j+1] exige j + 1 ≤ n-1, donc j ≤ n-2 : la boucle interne va jusqu'à n-2 (range(n - 1)). En diminuant la zone à chaque passe (n - 1 - i), on ne re-parcourt pas les éléments déjà placés.",
+   "common_mistakes": [
+    "Corriger avec range(n) sans -1.",
+    "Oublier que l'erreur apparaît dès la première passe."
+   ]
+  },
+  "tags": [
+   "debug",
+   "bulles",
+   "bornes"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SOR-011",
+  "title": "Bulles : sens de comparaison inversé (C)",
+  "module_id": "sorting",
+  "type": "debug",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Ce tri devrait produire l'ordre croissant :\nint T[5] = {5, 1, 4, 2, 8};\nfor (int i = 0; i < 4; i++) {\n    for (int j = 0; j < 4 - i; j++) {\n        if (T[j] < T[j+1]) { int t = T[j]; T[j] = T[j+1]; T[j+1] = t; }\n    }\n}\nfor (int j = 0; j < 5; j++) printf(\"%d \", T[j]);",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "int T[5] = {5, 1, 4, 2, 8};\nfor (int i = 0; i < 4; i++) {\n    for (int j = 0; j < 4 - i; j++) {\n        if (T[j] < T[j+1]) { int t = T[j]; T[j] = T[j+1]; T[j+1] = t; }\n    }\n}\nfor (int j = 0; j < 5; j++) printf(\"%d \", T[j]);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qu'affiche le programme ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle est l'erreur ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "la comparaison T[j] < T[j+1] trie en ordre décroissant : il faut > pour l'ordre croissant"
+      },
+      {
+       "id": "B",
+       "text": "les bornes sont fausses"
+      },
+      {
+       "id": "C",
+       "text": "l'échange est faux"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "remplacer < par > dans le if"
+      },
+      {
+       "id": "B",
+       "text": "inverser les bornes"
+      },
+      {
+       "id": "C",
+       "text": "supprimer l'échange"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "8 5 4 2 1"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Comparaison > pour l'ordre croissant.",
+    "Sortie 1 2 4 5 8."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "8 5 4 2 1",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "int T[5] = {5, 1, 4, 2, 8};\nfor (int i = 0; i < 4; i++) {\n    for (int j = 0; j < 4 - i; j++) {\n        if (T[j] > T[j+1]) { int t = T[j]; T[j] = T[j+1]; T[j+1] = t; }\n    }\n}\nfor (int j = 0; j < 5; j++) printf(\"%d \", T[j]);",
+   "explanation": "On échange quand la paire est mal ordonnée : pour croissant, c'est T[j] > T[j+1]. Le code fautif échange les paires bien ordonnées et produit l'ordre décroissant (8 5 4 2 1).",
+   "common_mistakes": [
+    "Confondre ordre croissant et décroissant.",
+    "Changer le sens de la boucle externe pour corriger."
+   ]
+  },
+  "tags": [
+   "debug",
+   "c",
+   "bulles"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SOR-012",
+  "title": "Insertion : décalage dans le mauvais sens",
+  "module_id": "sorting",
+  "type": "debug",
+  "language": "algorithmique",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "L'algorithme d'insertion est fautif (conventions du cours) :\npour i ← 1 à n-1 faire\n  x ← T[i]\n  j ← i - 1\n  tant que j >= 0 et T[j] > x faire\n    T[j] ← T[j+1]\n    j ← j - 1\n  fin tant que\n  T[j+1] ← x\nfin pour",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "pour i ← 1 à n-1 faire\n  x ← T[i]\n  j ← i - 1\n  tant que j >= 0 et T[j] > x faire\n    T[j] ← T[j+1]\n    j ← j - 1\n  fin tant que\n  T[j+1] ← x\nfin pour",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qu'obtient-on pour T = [8, 3, 12, 5] ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle est la faute ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "le décalage écrase T[j] : il faut T[j+1] ← T[j] (décaler vers la droite)"
+      },
+      {
+       "id": "B",
+       "text": "x ← T[i] est faux"
+      },
+      {
+       "id": "C",
+       "text": "la condition du tant que est fausse"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Que protège le test j >= 0 ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "contre l'accès à T[-1], hors du tableau"
+      },
+      {
+       "id": "B",
+       "text": "contre une boucle infinie"
+      },
+      {
+       "id": "C",
+       "text": "rien"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Combien de valeurs sont perdues avec la faute ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "3 3 5 5"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "2"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "Décalage T[j+1] ← T[j].",
+    "Résultat trié pour [8, 3, 12, 5] : 3 5 8 12."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "3 3 5 5",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "2"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "pour i ← 1 à n-1 faire\n  x ← T[i]\n  j ← i - 1\n  tant que j >= 0 et T[j] > x faire\n    T[j+1] ← T[j]\n    j ← j - 1\n  fin tant que\n  T[j+1] ← x\nfin pour",
+   "explanation": "Insérer x demande de décaler les plus grands vers la droite : T[j+1] ← T[j]. Écrire T[j] ← T[j+1] écrase les valeurs de gauche à droite : pour [8, 3, 12, 5] on perd 8 et 12 et on obtient [3, 3, 5, 5] au lieu de [3, 5, 8, 12].",
+   "common_mistakes": [
+    "Inverser le sens du décalage.",
+    "Retirer le test j >= 0."
+   ]
+  },
+  "tags": [
+   "debug",
+   "insertion",
+   "pseudo-code"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SOR-013",
+  "title": "Compléter le tri par sélection",
+  "module_id": "sorting",
+  "type": "code_completion",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les deux trous.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "T = [29, 10, 14, 37, 13]\nfor i in range(len(T) - 1):\n    m = ____\n    for j in range(____, len(T)):\n        if T[j] < T[m]:\n            m = j\n    T[i], T[m] = T[m], T[i]\nprint(T)",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "indice de départ de la zone non triée",
+     "accepted": [
+      "i"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "hint": "indice de départ de la recherche (juste après i)",
+     "accepted": [
+      "i + 1",
+      "i+1",
+      "i +1"
+     ],
+     "points": 5
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "i"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "i + 1",
+      "i+1",
+      "i +1"
+     ],
+     "points": 5
+    }
+   ],
+   "criteria": [
+    "Sortie : [10, 13, 14, 29, 37]."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "T = [29, 10, 14, 37, 13]\nfor i in range(len(T) - 1):\n    m = i\n    for j in range(i + 1, len(T)):\n        if T[j] < T[m]:\n            m = j\n    T[i], T[m] = T[m], T[i]\nprint(T)",
+   "explanation": "m démarre à i (candidat = premier de la zone) et la recherche commence à i + 1. À la fin de la recherche, l'échange place le minimum en position i.",
+   "common_mistakes": [
+    "Démarrer la recherche à i (auto-comparaison inutile mais sans effet).",
+    "Écrire m = 0."
+   ]
+  },
+  "tags": [
+   "completion",
+   "selection"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SOR-014",
+  "title": "Tri à bulles avec indicateur d'échange",
+  "module_id": "sorting",
+  "type": "code_completion",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les deux trous : la boucle externe s'arrête dès qu'une passe ne fait aucun échange.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "int T[5] = {5, 1, 4, 2, 8};\nint echange = 1;\nfor (int i = 0; i < 4 ____ echange; i++) {\n    echange = 0;\n    for (int j = 0; j < 4 - i; j++) {\n        if (T[j] > T[j+1]) {\n            int t = T[j]; T[j] = T[j+1]; T[j+1] = t;\n            echange = ____;\n        }\n    }\n}\nfor (int j = 0; j < 5; j++) printf(\"%d \", T[j]);",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "opérateur logique entre les deux conditions",
+     "accepted": [
+      "&&"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "hint": "valeur qui signale qu'un échange a eu lieu",
+     "accepted": [
+      "1"
+     ],
+     "points": 5
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "&&"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "1"
+     ],
+     "points": 5
+    }
+   ],
+   "criteria": [
+    "Sortie : 1 2 4 5 8 ; le tri s'arrête avant les passes inutiles."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "int T[5] = {5, 1, 4, 2, 8};\nint echange = 1;\nfor (int i = 0; i < 4 && echange; i++) {\n    echange = 0;\n    for (int j = 0; j < 4 - i; j++) {\n        if (T[j] > T[j+1]) {\n            int t = T[j]; T[j] = T[j+1]; T[j+1] = t;\n            echange = 1;\n        }\n    }\n}\nfor (int j = 0; j < 5; j++) printf(\"%d \", T[j]);",
+   "explanation": "L'indicateur echange repart à 0 à chaque passe et repasse à 1 dès un échange : si une passe se termine sans échange, le tableau est trié et la boucle s'arrête.",
+   "common_mistakes": [
+    "Réinitialiser echange à 1 dans la passe.",
+    "Utiliser || au lieu de &&."
+   ]
+  },
+  "tags": [
+   "completion",
+   "bulles",
+   "c"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SOR-015",
+  "title": "Compléter le tri par insertion (C)",
+  "module_id": "sorting",
+  "type": "code_completion",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les deux trous.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "int T[5] = {8, 3, 12, 5, 1};\nfor (int i = 1; i < 5; i++) {\n    int x = T[i];\n    int j = ____;\n    while (j >= 0 && T[j] > x) {\n        T[j + 1] = T[j];\n        j = j - 1;\n    }\n    T[____] = x;\n}\nfor (int j = 0; j < 5; j++) printf(\"%d \", T[j]);",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "indice de départ de la comparaison (juste avant i)",
+     "accepted": [
+      "i - 1",
+      "i-1",
+      "i -1"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "hint": "indice où poser x après les décalages",
+     "accepted": [
+      "j + 1",
+      "j+1"
+     ],
+     "points": 5
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "i - 1",
+      "i-1",
+      "i -1"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "j + 1",
+      "j+1"
+     ],
+     "points": 5
+    }
+   ],
+   "criteria": [
+    "Sortie : 1 3 5 8 12."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "int T[5] = {8, 3, 12, 5, 1};\nfor (int i = 1; i < 5; i++) {\n    int x = T[i];\n    int j = i - 1;\n    while (j >= 0 && T[j] > x) {\n        T[j + 1] = T[j];\n        j = j - 1;\n    }\n    T[j + 1] = x;\n}\nfor (int j = 0; j < 5; j++) printf(\"%d \", T[j]);",
+   "explanation": "x est sauvegardé, les éléments plus grands se décalent vers la droite tant que j ≥ 0, puis x se pose à la case j+1 laissée libre.",
+   "common_mistakes": [
+    "Poser x en T[j] (écraserait un élément).",
+    "Démarrer j à i (auto-comparaison)."
+   ]
+  },
+  "tags": [
+   "completion",
+   "insertion",
+   "c"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SOR-016",
+  "title": "Trier les notes par sélection",
+  "module_id": "sorting",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Lire n puis n entiers (notes d'un contrôle) et les trier par ordre croissant avec le tri par sélection. Afficher la liste triée.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : n (entier ≥ 1), puis n lignes : les entiers.",
+   "output_format": "1 ligne : « Liste triee : » suivie des valeurs triées séparées par des espaces."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "5\n29\n10\n14\n37\n13\n",
+     "expected_output": "Liste triee : 10 13 14 29 37 "
+    },
+    {
+     "input": "3\n9\n8\n7\n",
+     "expected_output": "Liste triee : 7 8 9 "
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "4\n1\n1\n1\n1\n",
+     "expected_output": "Liste triee : 1 1 1 1 "
+    },
+    {
+     "input": "3\n-2\n5\n-7\n",
+     "expected_output": "Liste triee : -7 -2 5 "
+    },
+    {
+     "input": "1\n42\n",
+     "expected_output": "Liste triee : 42 "
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\nT = []\nfor i in range(n):\n    T.append(int(input()))\n\nfor i in range(n - 1):\n    m = i\n    for j in range(i + 1, n):\n        if T[j] < T[m]:\n            m = j\n    T[i], T[m] = T[m], T[i]\n\nprint(\"Liste triee :\", end=\" \")\nfor v in T:\n    print(v, end=\" \")\nprint()",
+   "explanation": "Le tri par sélection cherche à chaque tour le minimum de la zone non triée et l'échange avec le premier élément de la zone : 10 comparaisons pour n = 5.",
+   "common_mistakes": [
+    "Comparer avec T[i] au lieu de T[m].",
+    "Utiliser T.sort() (l'exercice demande d'écrire le tri)."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "selection"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SOR-017",
+  "title": "Tri à bulles avec comptage des échanges",
+  "module_id": "sorting",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Lire n puis n entiers et les trier par ordre croissant avec le tri à bulles (avec l'indicateur d'échange pour s'arrêter plus tôt). Afficher la liste triée puis le nombre total d'échanges effectués.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : n (entier ≥ 1), puis n lignes : les entiers.",
+   "output_format": "2 lignes : « Liste triee : ... » puis « Echanges : <k> »."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "5\n5\n1\n4\n2\n8\n",
+     "expected_output": "Liste triee : 1 2 4 5 8 \nEchanges : 4"
+    },
+    {
+     "input": "3\n2\n1\n3\n",
+     "expected_output": "Liste triee : 1 2 3 \nEchanges : 1"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "4\n1\n2\n3\n4\n",
+     "expected_output": "Liste triee : 1 2 3 4 \nEchanges : 0"
+    },
+    {
+     "input": "4\n9\n7\n5\n3\n",
+     "expected_output": "Liste triee : 3 5 7 9 \nEchanges : 6"
+    },
+    {
+     "input": "2\n5\n5\n",
+     "expected_output": "Liste triee : 5 5 \nEchanges : 0"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\nT = []\nfor i in range(n):\n    T.append(int(input()))\n\nechanges = 0\nfor i in range(n - 1):\n    trie = True\n    for j in range(n - 1 - i):\n        if T[j] > T[j + 1]:\n            T[j], T[j + 1] = T[j + 1], T[j]\n            echanges += 1\n            trie = False\n    if trie:\n        break\n\nprint(\"Liste triee :\", end=\" \")\nfor v in T:\n    print(v, end=\" \")\nprint()\nprint(f\"Echanges : {echanges}\")",
+   "explanation": "Chaque échange incrémente le compteur ; l'indicateur trie permet d'arrêter dès qu'une passe n'échange rien (le cas déjà trié fait 0 échange et une seule passe). Pour [9, 7, 5, 3] : 6 échanges (pire cas pour n = 4).",
+   "common_mistakes": [
+    "Compter les comparaisons au lieu des échanges.",
+    "Oublier la vérification trie → break."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "bulles"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SOR-018",
+  "title": "Fusionner deux listes triées",
+  "module_id": "sorting",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Remettre dans l'ordre les étapes de l'algorithme qui fusionne deux listes triées A (na éléments) et B (nb éléments) en une liste C triée.",
+  "instructions": [
+   "Remettre les étapes dans l'ordre logique de l'algorithme.",
+   "Aucun intrus : toutes les étapes sont utilisées."
+  ],
+  "content": {
+   "steps": [
+    {
+     "id": "A",
+     "text": "i ← 0 ; j ← 0 ; k ← 0"
+    },
+    {
+     "id": "B",
+     "text": "tant que i < na et j < nb faire"
+    },
+    {
+     "id": "C",
+     "text": "si A[i] ≤ B[j] alors C[k] ← A[i] ; i ← i + 1 sinon C[k] ← B[j] ; j ← j + 1 fin si"
+    },
+    {
+     "id": "D",
+     "text": "k ← k + 1"
+    },
+    {
+     "id": "E",
+     "text": "fin tant que"
+    },
+    {
+     "id": "F",
+     "text": "recopier les éléments restants de la liste non épuisée"
+    },
+    {
+     "id": "G",
+     "text": "Écrire(C)"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "order_match",
+   "correct_answer": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "sub_answers": [
+    {
+     "id": "order",
+     "accepted": [
+      "A>B>C>D>E>F>G"
+     ],
+     "points": 10
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Ordre correct": "A → B → C → D → E → F → G",
+    "Corrigé": null,
+    "Intrus à écarter": null
+   },
+   "code": null,
+   "explanation": "On compare les têtes des deux listes, on recopie la plus petite dans C et on avance le pointeur correspondant. Quand une liste s'épuise, on recopie la fin de l'autre (déjà triée). Fusion de [1, 4, 7] et [2, 3, 9] : C = [1, 2, 3, 4, 7, 9].",
+   "common_mistakes": [
+    "Oublier d'avancer k après chaque recopie.",
+    "Oublier la recopie du reste."
+   ]
+  },
+  "tags": [
+   "construction",
+   "fusion"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SOR-019",
+  "title": "Concevoir le partitionnement du tri rapide",
+  "module_id": "sorting",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Concevoir le partitionnement du tri rapide : réorganiser T autour du pivot = dernier élément, éléments plus petits à gauche, plus grands à droite.",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quel élément sert de pivot ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "prompt": "Quel est l'objectif après le partitionnement ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "les éléments < pivot à gauche, les autres à droite, le pivot entre les deux"
+      },
+      {
+       "id": "B",
+       "text": "un tableau complètement trié"
+      },
+      {
+       "id": "C",
+       "text": "un tableau de compteurs"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Pour T = [7, 2, 9, 4, 3], à quelle position le pivot se place-t-il ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Quel est le tableau après le partitionnement de [7, 2, 9, 4, 3] ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "Que fait-on ensuite ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "on partitionne récursivement les deux sous-zones à gauche et à droite du pivot"
+      },
+      {
+       "id": "B",
+       "text": "on trie à bulles"
+      },
+      {
+       "id": "C",
+       "text": "on s'arrête"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "le dernier element",
+      "T[n-1]",
+      "le dernier"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "1"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "2 3 9 4 7",
+      "2,3,9,4,7"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": [
+       "le dernier element",
+       "T[n-1]",
+       "le dernier"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "1"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "2 3 9 4 7",
+       "2,3,9,4,7"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Partition (pivot = T[n-1]) : parcourir les n-1 premiers éléments ; chaque élément < pivot est échangé au début de la zone ; en fin de parcours, le pivot s'échange avec le premier élément ≥ pivot. Pour [7, 2, 9, 4, 3] : pivot 3, échanges sur 2 puis échange final → [2, 3, 9, 4, 7], pivot en position 1.",
+   "common_mistakes": [
+    "Choisir un pivot non présent dans le tableau.",
+    "Oublier l'échange final du pivot."
+   ]
+  },
+  "tags": [
+   "construction",
+   "rapide",
+   "partition"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SOR-020",
+  "title": "Concevoir le tri par comptage",
+  "module_id": "sorting",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Concevoir le tri par comptage pour n notes entières comprises entre 0 et 20 : compter, puis reconstituer.",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Quelle précondition rend le tri par comptage possible ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "les valeurs appartiennent à un petit intervalle connu (ici 0 à 20)"
+      },
+      {
+       "id": "B",
+       "text": "le tableau est déjà presque trié"
+      },
+      {
+       "id": "C",
+       "text": "les valeurs sont uniques"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Quel tableau auxiliaire utilise-t-on ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "prompt": "Que fait la première phase ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Que fait la deuxième phase ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "Combien de comparaisons fait ce tri ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "un tableau de compteurs",
+      "compteurs",
+      "tableau de compteurs",
+      "compteur"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "compter les occurrences de chaque valeur",
+      "compter les occurrences",
+      "incrementer compteurs[T[i]",
+      "compter chaque valeur"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "reconstituer la liste triee en parcourant les compteurs",
+      "reconstituer la liste triee",
+      "parcourir les compteurs et remplir",
+      "parcourir les compteurs"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "0",
+      "zero",
+      "aucune"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": [
+       "un tableau de compteurs",
+       "compteurs",
+       "tableau de compteurs",
+       "compteur"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "compter les occurrences de chaque valeur",
+       "compter les occurrences",
+       "incrementer compteurs[T[i]",
+       "compter chaque valeur"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "reconstituer la liste triee en parcourant les compteurs",
+       "reconstituer la liste triee",
+       "parcourir les compteurs et remplir",
+       "parcourir les compteurs"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": [
+       "0",
+       "zero",
+       "aucune"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Phase 1 : compteurs[v] ← compteurs[v] + 1 pour chaque note v. Phase 2 : pour v de 0 à 20, écrire compteurs[v] fois la valeur v. Aucune comparaison : le classement vient du comptage. Limite : n'a de sens que si l'intervalle des valeurs est petit.",
+   "common_mistakes": [
+    "Utiliser le tri par comptage sur des valeurs non bornées.",
+    "Oublier de réinitialiser les compteurs entre les deux phases."
+   ]
+  },
+  "tags": [
+   "construction",
+   "comptage"
+  ],
+  "status": "validated"
+ }
+]

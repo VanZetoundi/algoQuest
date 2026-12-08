@@ -1,0 +1,2112 @@
+[
+ {
+  "id": "ALG-SEA-001",
+  "title": "Le principe de la recherche séquentielle",
+  "module_id": "searching",
+  "type": "mcq",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Pour chercher une valeur x dans une liste non triée, quelle méthode s'impose ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "la recherche dichotomique"
+    },
+    {
+     "id": "B",
+     "text": "la recherche séquentielle : comparer x aux éléments du début à la fin"
+    },
+    {
+     "id": "C",
+     "text": "trier d'abord puis lire le premier élément"
+    },
+    {
+     "id": "D",
+     "text": "aucune méthode ne fonctionne"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "B"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Sans ordre connu, on doit comparer x à chaque élément jusqu'à le trouver (ou arriver à la fin). La dichotomie exige un tableau trié.",
+   "common_mistakes": [
+    "Utiliser la dichotomie sur un tableau non trié.",
+    "Croire que la recherche s'arrête automatiquement."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "recherche-sequentielle"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SEA-002",
+  "title": "L'indicateur de succès",
+  "module_id": "searching",
+  "type": "mcq",
+  "language": "c",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Dans une recherche en C, quel indicateur mémorise que la valeur a été trouvée ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "un entier qui compte les éléments"
+    },
+    {
+     "id": "B",
+     "text": "un booléen (trouve) mis à 1 quand la valeur est repérée"
+    },
+    {
+     "id": "C",
+     "text": "la taille du tableau"
+    },
+    {
+     "id": "D",
+     "text": "le compteur de la boucle"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "B"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "Le booléen trouve (0 = non trouvé, 1 = trouvé) sert à arrêter la boucle et à décider du message final. La position est stockée à part.",
+   "common_mistakes": [
+    "Confondre le compteur de boucle et l'indicateur.",
+    "Oublier d'initialiser trouve à 0."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "c",
+   "booleen"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SEA-003",
+  "title": "Le principe de la sentinelle",
+  "module_id": "searching",
+  "type": "mcq",
+  "language": "algorithmique",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Une recherche avec sentinelle consiste à…",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "trier le tableau avant de chercher"
+    },
+    {
+     "id": "B",
+     "text": "poser x dans une case supplémentaire (T[n]) pour garantir l'arrêt de la boucle"
+    },
+    {
+     "id": "C",
+     "text": "chercher deux fois"
+    },
+    {
+     "id": "D",
+     "text": "arrêter la recherche à la moitié du tableau"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "B"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "La sentinelle T[n] = x garantit que la boucle tant que T[i] ≠ x s'arrête toujours : après la boucle, i < n signifie trouvé, i = n signifie absent.",
+   "common_mistakes": [
+    "Confondre sentinelle et marqueur de fin de saisie.",
+    "Oublier de tester i < n après la boucle."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "sentinelle"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SEA-004",
+  "title": "Précondition de la dichotomie",
+  "module_id": "searching",
+  "type": "mcq",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 3,
+  "statement": "Quelle condition le tableau doit-il vérifier pour que la recherche dichotomique fonctionne ?",
+  "instructions": [
+   "Choisir une seule réponse."
+  ],
+  "content": {
+   "options": [
+    {
+     "id": "A",
+     "text": "être de taille paire"
+    },
+    {
+     "id": "B",
+     "text": "être trié (croissant ici)"
+    },
+    {
+     "id": "C",
+     "text": "contenir x"
+    },
+    {
+     "id": "D",
+     "text": "avoir des valeurs positives"
+    }
+   ],
+   "multiple": false
+  },
+  "evaluation": {
+   "method": "exact",
+   "correct_answer": [
+    "B"
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": null,
+   "explanation": "La dichotomie compare x à l'élément central pour éliminer une moitié : cela n'a de sens que si le tableau est trié. Le calcul du milieu est m = (g + d) / 2 (division entière).",
+   "common_mistakes": [
+    "Appliquer la dichotomie à un tableau non trié.",
+    "Calculer le milieu avec une division réelle."
+   ]
+  },
+  "tags": [
+   "qcm",
+   "dichotomie",
+   "c"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SEA-005",
+  "title": "Tracer la recherche séquentielle",
+  "module_id": "searching",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer les deux appels (structure F3 du cours) :\ndef chercher(T, x):\n    for i in range(len(T)):\n        if T[i] == x:\n            return i\n    return -1\nprint(chercher([5, 9, 2], 9))\nprint(chercher([5, 9, 2], 7))",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "def chercher(T, x):\n    for i in range(len(T)):\n        if T[i] == x:\n            return i\n    return -1\n\nprint(chercher([5, 9, 2], 9))\nprint(chercher([5, 9, 2], 7))",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que renvoie chercher([5, 9, 2], 9) ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Que renvoie chercher([5, 9, 2], 7) ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Quel est le rôle du return final (hors de la boucle) ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "renvoyer -1 quand aucun élément ne correspond : la valeur n'est pas présente"
+      },
+      {
+       "id": "B",
+       "text": "renvoyer la position du dernier élément"
+      },
+      {
+       "id": "C",
+       "text": "redémarrer la recherche"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Pourquoi return i sort-il de la boucle ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "dès qu'on a trouvé, continuer ne sert à rien"
+      },
+      {
+       "id": "B",
+       "text": "parce que la boucle est terminée"
+      },
+      {
+       "id": "C",
+       "text": "pour afficher le résultat"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "1"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "-1"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "1",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "-1",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "9 est à l'indice 1 → chercher renvoie 1. 7 n'existe pas : la boucle se termine et le return final renvoie -1 (convention « non trouvé »). Le return interrompt la fonction dès la première correspondance.",
+   "common_mistakes": [
+    "Poursuivre la boucle après avoir trouvé.",
+    "Renvoyer 0 pour « non trouvé » (0 est un indice valide)."
+   ]
+  },
+  "tags": [
+   "trace",
+   "recherche-sequentielle"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SEA-006",
+  "title": "Compter les occurrences",
+  "module_id": "searching",
+  "type": "trace",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer le comptage du nombre de fois où 4 apparaît :\nT = [4, 2, 7, 4, 9, 4]\nc = 0\nfor x in T:\n    if x == 4:\n        c += 1\nprint(c)",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "T = [4, 2, 7, 4, 9, 4]\nc = 0\nfor x in T:\n    if x == 4:\n        c += 1\nprint(c)",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut c après le premier tour ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut c après le troisième tour ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Qu'affiche le programme ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Ce programme s'arrête-t-il à la première occurrence ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "non : il parcourt tout le tableau pour toutes les compter"
+      },
+      {
+       "id": "B",
+       "text": "oui, comme chercher"
+      },
+      {
+       "id": "C",
+       "text": "ça dépend des valeurs"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "1"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "1"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "3"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "1",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "1",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "3",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Contrairement à chercher, on ne sort pas à la première occurrence : le compteur parcourt tout le tableau. Ici 4 apparaît aux indices 0, 3 et 5 → c = 3.",
+   "common_mistakes": [
+    "Sortir de la boucle après la première occurrence.",
+    "Oublier l'initialisation du compteur."
+   ]
+  },
+  "tags": [
+   "trace",
+   "occurrences"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SEA-007",
+  "title": "Recherche séquentielle avec arrêt (C)",
+  "module_id": "searching",
+  "type": "trace",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tracer la recherche de 45 dans {12, 7, 45, 3, 28} :\nint T[5] = {12, 7, 45, 3, 28};\nint x = 45;\nint pos = -1;\nfor (int i = 0; i < 5 && pos == -1; i++) {\n    if (T[i] == x) pos = i;\n}\nprintf(\"%d\", pos);",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "int T[5] = {12, 7, 45, 3, 28};\nint x = 45;\nint pos = -1;\nfor (int i = 0; i < 5 && pos == -1; i++) {\n    if (T[i] == x) pos = i;\n}\nprintf(\"%d\", pos);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut pos au départ ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Que vaut pos à la fin ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Pourquoi la condition contient-elle pos == -1 ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "pour arrêter la boucle dès que la valeur est trouvée"
+      },
+      {
+       "id": "B",
+       "text": "pour compter les éléments"
+      },
+      {
+       "id": "C",
+       "text": "pour éviter un dépassement"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Combien de tours fait la boucle ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "-1"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "2"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "3"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "-1",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "2",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "3",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "pos reste -1 tant que x n'est pas vu ; à i = 2, T[2] = 45 → pos = 2 et la condition pos == -1 devient fausse : la boucle s'arrête après 3 tours.",
+   "common_mistakes": [
+    "Continuer la boucle après la découverte.",
+    "Initialiser pos à 0."
+   ]
+  },
+  "tags": [
+   "trace",
+   "c",
+   "recherche-sequentielle"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SEA-008",
+  "title": "Dichotomie : chercher 40 (trace exacte)",
+  "module_id": "searching",
+  "type": "trace",
+  "language": "c",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 6,
+  "statement": "Tableau trié T = {3, 8, 12, 17, 23, 31, 40, 55} (indices 0 à 7). On cherche x = 40 avec g = 0, d = 7 et m = (g + d) / 2 (division entière). Compléter la table de trace.",
+  "instructions": [
+   "Tracer le programme ligne par ligne (ou instruction par instruction).",
+   "Répondre à chaque question par une valeur exacte."
+  ],
+  "content": {
+   "code": "int T[8] = {3, 8, 12, 17, 23, 31, 40, 55};\nint x = 40, g = 0, d = 7, pos = -1;\nwhile (g <= d && pos == -1) {\n    int m = (g + d) / 2;\n    if (T[m] == x) pos = m;\n    else if (T[m] < x) g = m + 1;\n    else d = m - 1;\n}\nprintf(\"%d\", pos);",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Que vaut m au tour 1 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "prompt": "Au tour 1, T[3] = 17 < 40 : que fait-on ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "g ← m + 1 (on élimine la moitié gauche)"
+      },
+      {
+       "id": "B",
+       "text": "d ← m - 1"
+      },
+      {
+       "id": "C",
+       "text": "on renvoie -1"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Que vaut m au tour 3 ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Que vaut pos à la fin ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "prompt": "Combien de comparaisons avec T[m] ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ],
+   "expected_table": [
+    {
+     "tour": "1",
+     "g": "0",
+     "d": "7",
+     "m": "3",
+     "decision": "T[3] = 17 < 40 : g ← 4"
+    },
+    {
+     "tour": "2",
+     "g": "4",
+     "d": "7",
+     "m": "5",
+     "decision": "T[5] = 31 < 40 : g ← 6"
+    },
+    {
+     "tour": "3",
+     "g": "6",
+     "d": "7",
+     "m": "6",
+     "decision": "T[6] = 40 : pos ← 6"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "3"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "6"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "6"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q5",
+     "accepted": [
+      "3"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "3",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "6",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "6",
+      "explanation": ""
+     },
+     {
+      "id": "q5",
+      "expected": "3",
+      "explanation": ""
+     }
+    ],
+    "Table de suivi complète": [
+     {
+      "tour": "1",
+      "g": "0",
+      "d": "7",
+      "m": "3",
+      "decision": "T[3] = 17 < 40 : g ← 4"
+     },
+     {
+      "tour": "2",
+      "g": "4",
+      "d": "7",
+      "m": "5",
+      "decision": "T[5] = 31 < 40 : g ← 6"
+     },
+     {
+      "tour": "3",
+      "g": "6",
+      "d": "7",
+      "m": "6",
+      "decision": "T[6] = 40 : pos ← 6"
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "Tour 1 : m = 3, 17 < 40 → g = 4. Tour 2 : m = (4+7)/2 = 5, 31 < 40 → g = 6. Tour 3 : m = (6+7)/2 = 6, T[6] = 40 → trouvé. La dichotomie divise la zone par 2 à chaque tour : 3 comparaisons ici.",
+   "common_mistakes": [
+    "Calculer m = (g + d) / 2 en gardant la fraction (division entière).",
+    "Mettre à jour d au lieu de g."
+   ]
+  },
+  "tags": [
+   "trace",
+   "dichotomie",
+   "c"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SEA-009",
+  "title": "return -1 dans la boucle",
+  "module_id": "searching",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "chercher([5, 9, 2], 2) devrait renvoyer 2 :\ndef chercher(T, x):\n    for i in range(len(T)):\n        if T[i] == x:\n            return i\n        else:\n            return -1\nprint(chercher([5, 9, 2], 2))",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "def chercher(T, x):\n    for i in range(len(T)):\n        if T[i] == x:\n            return i\n        else:\n            return -1\nprint(chercher([5, 9, 2], 2))",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qu'affiche le programme ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle est l'erreur ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "le else renvoie -1 dès le premier élément : la boucle ne fait qu'un tour"
+      },
+      {
+       "id": "B",
+       "text": "return i est faux"
+      },
+      {
+       "id": "C",
+       "text": "la liste est trop courte"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "sortir le return -1 de la boucle (après le for)"
+      },
+      {
+       "id": "B",
+       "text": "supprimer le return i"
+      },
+      {
+       "id": "C",
+       "text": "remplacer else par elif"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "-1"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "return -1 placé après la boucle.",
+    "chercher([5, 9, 2], 2) renvoie 2."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "-1",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "def chercher(T, x):\n    for i in range(len(T)):\n        if T[i] == x:\n            return i\n    return -1\nprint(chercher([5, 9, 2], 2))",
+   "explanation": "Un return quitte immédiatement la fonction : avec le else, la première valeur comparée décide de tout. Le « non trouvé » se déclare seulement après avoir comparé tous les éléments.",
+   "common_mistakes": [
+    "Placer le return final dans la boucle.",
+    "Utiliser break sans tester après."
+   ]
+  },
+  "tags": [
+   "debug",
+   "recherche-sequentielle"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SEA-010",
+  "title": "Bornes de la dichotomie inversées",
+  "module_id": "searching",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "dicho([3, 8, 12, 17, 23, 31, 40, 55], 40) devrait renvoyer 6 :\ndef dicho(T, x):\n    g, d = 0, len(T) - 1\n    while g <= d:\n        m = (g + d) // 2\n        if T[m] == x:\n            return m\n        elif T[m] < x:\n            d = m - 1\n        else:\n            g = m + 1\n    return -1\nprint(dicho([3, 8, 12, 17, 23, 31, 40, 55], 40))",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "def dicho(T, x):\n    g, d = 0, len(T) - 1\n    while g <= d:\n        m = (g + d) // 2\n        if T[m] == x:\n            return m\n        elif T[m] < x:\n            d = m - 1\n        else:\n            g = m + 1\n    return -1\nprint(dicho([3, 8, 12, 17, 23, 31, 40, 55], 40))",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qu'affiche le programme ?",
+     "kind": "exact",
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle est l'erreur ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "les bornes sont mises à jour dans le mauvais sens : si T[m] < x, il faut resserrer à droite (g ← m + 1)"
+      },
+      {
+       "id": "B",
+       "text": "le calcul de m est faux"
+      },
+      {
+       "id": "C",
+       "text": "la boucle while est fausse"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "inverser les deux mises à jour : T[m] < x → g = m + 1 ; T[m] > x → d = m - 1"
+      },
+      {
+       "id": "B",
+       "text": "remplacer // par /"
+      },
+      {
+       "id": "C",
+       "text": "retirer return -1"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "-1"
+     ],
+     "points": 4
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Bornes mises à jour dans le bon sens.",
+    "dicho(..., 40) renvoie 6 et dicho(..., 10) renvoie -1."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "-1",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "def dicho(T, x):\n    g, d = 0, len(T) - 1\n    while g <= d:\n        m = (g + d) // 2\n        if T[m] == x:\n            return m\n        elif T[m] < x:\n            g = m + 1\n        else:\n            d = m - 1\n    return -1\nprint(dicho([3, 8, 12, 17, 23, 31, 40, 55], 40))",
+   "explanation": "Si l'élément central est trop petit, la cible est à droite : g ← m + 1. Si trop grand, à gauche : d ← m - 1. Inverser les deux fait chercher dans la mauvaise moitié jusqu'à vider la zone (g > d) → -1.",
+   "common_mistakes": [
+    "Confondre les deux sens de mise à jour.",
+    "Écrire g = m (boucle possible infinie)."
+   ]
+  },
+  "tags": [
+   "debug",
+   "dichotomie"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SEA-011",
+  "title": "Indicateur jamais mis à jour (C)",
+  "module_id": "searching",
+  "type": "debug",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Le programme devrait afficher « Trouve a la position 2 » pour x = 45 :\nint T[5] = {12, 7, 45, 3, 28};\nint x = 45;\nint trouve = 0;\nint pos = -1;\nint i = 0;\nwhile (i < 5 && !trouve) {\n    if (T[i] == x)\n        pos = i;\n    i++;\n}\nif (trouve) printf(\"Trouve a la position %d\", pos);\nelse printf(\"Non trouve\");",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "int T[5] = {12, 7, 45, 3, 28};\nint x = 45;\nint trouve = 0;\nint pos = -1;\nint i = 0;\nwhile (i < 5 && !trouve) {\n    if (T[i] == x)\n        pos = i;\n    i++;\n}\nif (trouve) printf(\"Trouve a la position %d\", pos);\nelse printf(\"Non trouve\");",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Qu'affiche le programme ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle est l'erreur ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "trouve n'est jamais mis à 1 : la position est mémorisée mais pas le succès"
+      },
+      {
+       "id": "B",
+       "text": "pos n'est pas initialisée"
+      },
+      {
+       "id": "C",
+       "text": "le while ne s'exécute pas"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "ajouter trouve = 1; dans le if"
+      },
+      {
+       "id": "B",
+       "text": "supprimer trouve"
+      },
+      {
+       "id": "C",
+       "text": "changer la condition du while"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Que vaut pos après la boucle fautif ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "Non trouve"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "2"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "trouve = 1 dans le bloc de découverte.",
+    "Affichage « Trouve a la position 2 »."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "Non trouve",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "2",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "int T[5] = {12, 7, 45, 3, 28};\nint x = 45;\nint trouve = 0;\nint pos = -1;\nint i = 0;\nwhile (i < 5 && !trouve) {\n    if (T[i] == x) {\n        pos = i;\n        trouve = 1;\n    }\n    i++;\n}\nif (trouve) printf(\"Trouve a la position %d\", pos);\nelse printf(\"Non trouve\");",
+   "explanation": "pos est bien mise à jour (2) mais l'indicateur trouve reste 0 : le programme conclut « non trouvé ». Il faut mettre à jour les deux en même temps (d'où les accolades autour du bloc).",
+   "common_mistakes": [
+    "Mettre à jour pos mais pas trouve.",
+    "Mettre à jour trouve mais pas pos."
+   ]
+  },
+  "tags": [
+   "debug",
+   "c",
+   "booleen"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SEA-012",
+  "title": "Sentinelle : cas « absent » oublié",
+  "module_id": "searching",
+  "type": "debug",
+  "language": "python",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "La recherche avec sentinelle est fautive (chercher 7 dans [5, 9, 2] devrait renvoyer -1) :\ndef chercher_sentinelle(T, x):\n    T.append(x)      # sentinelle posée à la fin\n    i = 0\n    while T[i] != x:\n        i += 1\n    return i\nprint(chercher_sentinelle([5, 9, 2], 7))",
+  "instructions": [
+   "Lire le code fautif, exécuter mentalement ou repérer le message d'erreur.",
+   "Répondre à chaque question (catégorie, ligne, correction)."
+  ],
+  "content": {
+   "code": "def chercher_sentinelle(T, x):\n    T.append(x)      # sentinelle posée à la fin\n    i = 0\n    while T[i] != x:\n        i += 1\n    return i\nprint(chercher_sentinelle([5, 9, 2], 7))",
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Pourquoi la boucle s'arrête-t-elle toujours ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "la sentinelle T[n] = x garantit la rencontre de x au plus tard à l'indice n"
+      },
+      {
+       "id": "B",
+       "text": "le tableau est trié"
+      },
+      {
+       "id": "C",
+       "text": "i ne peut pas dépasser n-1"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Qu'affiche le programme ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Quelle est la faute ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "return i sans distinguer : i = 3 est la position de la sentinelle, donc x est absent"
+      },
+      {
+       "id": "B",
+       "text": "la sentinelle est mal posée"
+      },
+      {
+       "id": "C",
+       "text": "la boucle va trop vite"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "prompt": "Quelle correction ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "si i < len(T) - 1 : return i sinon return -1"
+      },
+      {
+       "id": "B",
+       "text": "return i - 1"
+      },
+      {
+       "id": "C",
+       "text": "retirer la sentinelle"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "3"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ],
+   "criteria": [
+    "Test i < n après la boucle.",
+    "Absence signalée par -1 (et non par n)."
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "3",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": "def chercher_sentinelle(T, x):\n    n = len(T)\n    T.append(x)      # sentinelle posée à la fin\n    i = 0\n    while T[i] != x:\n        i += 1\n    if i < n:\n        return i\n    return -1\nprint(chercher_sentinelle([5, 9, 2], 7))",
+   "explanation": "La sentinelle accélère la boucle (un seul test par tour) mais oblige à vérifier après coup : sortir avec i = n (la position de la sentinelle) signifie que x est absent. Ici 7 est absent : le code fautif renvoie 3.",
+   "common_mistakes": [
+    "Renvoyer n comme position valide.",
+    "Retirer la sentinelle sans remplacer le test d'arrêt."
+   ]
+  },
+  "tags": [
+   "debug",
+   "sentinelle"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SEA-013",
+  "title": "Compléter chercher",
+  "module_id": "searching",
+  "type": "code_completion",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les deux trous (structure F3 du cours).",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "def chercher(T, x):\n    for i in range(len(T)):\n        if T[i] == x:\n            return ____\n    return ____",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "valeur renvoyée quand x est trouvé",
+     "accepted": [
+      "i"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "hint": "valeur renvoyée quand x est absent",
+     "accepted": [
+      "-1"
+     ],
+     "points": 5
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "i"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "-1"
+     ],
+     "points": 5
+    }
+   ],
+   "criteria": [
+    "chercher([5, 9, 2], 9) renvoie 1 ; chercher([5, 9, 2], 7) renvoie -1."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "def chercher(T, x):\n    for i in range(len(T)):\n        if T[i] == x:\n            return i\n    return -1",
+   "explanation": "On renvoie l'indice i dès la première correspondance ; si la boucle se termine sans correspondance, le return final signale l'absence par -1.",
+   "common_mistakes": [
+    "Renvoyer x au lieu de i.",
+    "Renvoyer 0 pour l'absence."
+   ]
+  },
+  "tags": [
+   "completion",
+   "recherche-sequentielle"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SEA-014",
+  "title": "Compléter la dichotomie",
+  "module_id": "searching",
+  "type": "code_completion",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les deux trous de la recherche dichotomique.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "def dicho(T, x):\n    g = 0\n    d = len(T) - 1\n    while g <= d:\n        m = (g + d) // ____\n        if T[m] == x:\n            return m\n        elif T[m] < x:\n            ____ = m + 1\n        else:\n            d = m - 1\n    return -1",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "diviseur pour le milieu",
+     "accepted": [
+      "2"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "hint": "borne à resserrer quand T[m] < x",
+     "accepted": [
+      "g"
+     ],
+     "points": 5
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "2"
+     ],
+     "points": 5
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "g"
+     ],
+     "points": 5
+    }
+   ],
+   "criteria": [
+    "dicho([3, 8, 12, 17, 23, 31, 40, 55], 40) renvoie 6 ; dicho(..., 10) renvoie -1."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "def dicho(T, x):\n    g = 0\n    d = len(T) - 1\n    while g <= d:\n        m = (g + d) // 2\n        if T[m] == x:\n            return m\n        elif T[m] < x:\n            g = m + 1\n        else:\n            d = m - 1\n    return -1",
+   "explanation": "Le milieu se calcule avec une division entière (// 2). Si T[m] < x, la cible est à droite : g ← m + 1. Sinon elle est à gauche : d ← m - 1.",
+   "common_mistakes": [
+    "Diviser par 1 (boucle lente).",
+    "Resserrer la mauvaise borne."
+   ]
+  },
+  "tags": [
+   "completion",
+   "dichotomie"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SEA-015",
+  "title": "Recherche avec arrêt en C",
+  "module_id": "searching",
+  "type": "code_completion",
+  "language": "c",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Compléter les trois trous : la recherche s'arrête dès que x est trouvé.",
+  "instructions": [
+   "Remplacer chaque trou ____ par l'instruction ou le fragment correct.",
+   "Les variantes équivalentes (espaces) sont acceptées."
+  ],
+  "content": {
+   "starter_code": "int T[5] = {12, 7, 45, 3, 28};\nint x = 45;\nint pos = ____;\nint i = 0;\nwhile (i < 5 ____ pos == -1) {\n    if (T[i] == x)\n        pos = i;\n    ____;\n}\nprintf(\"%d\", pos);",
+   "blanks": [
+    {
+     "id": "b1",
+     "hint": "valeur de « non trouvé »",
+     "accepted": [
+      "-1"
+     ],
+     "points": 4
+    },
+    {
+     "id": "b2",
+     "hint": "opérateur logique entre les deux conditions",
+     "accepted": [
+      "&&"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "hint": "mise à jour du compteur",
+     "accepted": [
+      "i++",
+      "i ++",
+      "i = i + 1",
+      "i += 1"
+     ],
+     "points": 3
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "blank_fill",
+   "sub_answers": [
+    {
+     "id": "b1",
+     "accepted": [
+      "-1"
+     ],
+     "points": 4
+    },
+    {
+     "id": "b2",
+     "accepted": [
+      "&&"
+     ],
+     "points": 3
+    },
+    {
+     "id": "b3",
+     "accepted": [
+      "i++",
+      "i ++",
+      "i = i + 1",
+      "i += 1"
+     ],
+     "points": 3
+    }
+   ],
+   "criteria": [
+    "Sortie : 2 pour x = 45."
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "int T[5] = {12, 7, 45, 3, 28};\nint x = 45;\nint pos = -1;\nint i = 0;\nwhile (i < 5 && pos == -1) {\n    if (T[i] == x)\n        pos = i;\n    i++;\n}\nprintf(\"%d\", pos);",
+   "explanation": "pos démarre à -1 (convention « non trouvé ») ; la boucle continue tant qu'on n'a pas dépassé la fin et qu'on n'a pas trouvé ; i++ fait avancer le compteur.",
+   "common_mistakes": [
+    "Oublier i++ (boucle infinie).",
+    "Utiliser || au lieu de &&."
+   ]
+  },
+  "tags": [
+   "completion",
+   "c",
+   "recherche-sequentielle"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SEA-016",
+  "title": "Position d'un article dans l'inventaire",
+  "module_id": "searching",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "easy",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Lire n puis n entiers (codes d'articles), puis un code x cherché. Afficher la position de la première occurrence de x (les positions commencent à 0), ou -1 si absent.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : n ; puis n lignes : les entiers ; puis 1 ligne : x.",
+   "output_format": "1 ligne : la position de la première occurrence de x, ou -1."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "5\n12\n7\n45\n3\n28\n7\n",
+     "expected_output": "1"
+    },
+    {
+     "input": "4\n1\n2\n3\n4\n9\n",
+     "expected_output": "-1"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "1\n5\n5\n",
+     "expected_output": "0"
+    },
+    {
+     "input": "3\n4\n4\n4\n4\n",
+     "expected_output": "0"
+    },
+    {
+     "input": "3\n4\n4\n4\n5\n",
+     "expected_output": "-1"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\nT = []\nfor i in range(n):\n    T.append(int(input()))\nx = int(input())\n\npos = -1\nfor i in range(n):\n    if pos == -1 and T[i] == x:\n        pos = i\nprint(pos)",
+   "explanation": "Recherche séquentielle : parcourir en gardant la première position trouvée puis s'arrêter (ou sortir de la boucle à la découverte).",
+   "common_mistakes": [
+    "Renvoyer la dernière occurrence au lieu de la première.",
+    "Afficher « non trouvé » au lieu de -1."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "recherche-sequentielle"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SEA-017",
+  "title": "Toutes les positions d'une note",
+  "module_id": "searching",
+  "type": "coding",
+  "language": "python",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 12,
+  "statement": "Lire n puis n entiers (notes relevées), puis x. Afficher toutes les positions où x apparaît (séparées par des espaces), ou « aucune » si x est absent, puis le nombre d'occurrences.",
+  "instructions": [
+   "Écrire un programme Python complet, exécutable dans le navigateur (Pyodide).",
+   "Ne pas mettre de message d'invite dans input() : lire les entrées dans l'ordre indiqué.",
+   "Respecter exactement le format de sortie (une ligne par print)."
+  ],
+  "content": {
+   "input_format": "1 ligne : n ; puis n lignes : les entiers ; puis 1 ligne : x.",
+   "output_format": "1 ligne : les positions séparées par des espaces (ou « aucune »), puis « Occurrences : <k> »."
+  },
+  "evaluation": {
+   "method": "unit_tests",
+   "test_cases": [
+    {
+     "input": "6\n4\n2\n7\n4\n9\n4\n4\n",
+     "expected_output": "0 3 5 \nOccurrences : 3"
+    },
+    {
+     "input": "3\n1\n2\n3\n9\n",
+     "expected_output": "aucune\nOccurrences : 0"
+    }
+   ],
+   "hidden_test_cases": [
+    {
+     "input": "1\n5\n5\n",
+     "expected_output": "0 \nOccurrences : 1"
+    },
+    {
+     "input": "4\n7\n7\n7\n7\n7\n",
+     "expected_output": "0 1 2 3 \nOccurrences : 4"
+    }
+   ]
+  },
+  "solution": {
+   "answer": null,
+   "code": "n = int(input())\nT = []\nfor i in range(n):\n    T.append(int(input()))\nx = int(input())\n\npositions = []\nfor i in range(n):\n    if T[i] == x:\n        positions.append(i)\n\nif positions:\n    for p in positions:\n        print(p, end=\" \")\n    print()\nelse:\n    print(\"aucune\")\nprint(f\"Occurrences : {len(positions)}\")",
+   "explanation": "On parcourt tout le tableau (pas d'arrêt à la première occurrence) et on accumule les positions. La présence dans positions décide du message.",
+   "common_mistakes": [
+    "S'arrêter à la première occurrence.",
+    "Compter sans accumuler les positions."
+   ]
+  },
+  "tags": [
+   "python",
+   "pyodide",
+   "occurrences"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SEA-018",
+  "title": "Maximum et minimum en un seul parcours",
+  "module_id": "searching",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Concevoir l'algorithme qui détermine le maximum ET le minimum d'un tableau T de n éléments en un seul parcours.",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Avec quels candidats initialiser max et min ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle comparaison met à jour le maximum ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "T[i] > max"
+      },
+      {
+       "id": "B",
+       "text": "T[i] < max"
+      },
+      {
+       "id": "C",
+       "text": "T[i] = max"
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "prompt": "Combien de parcours du tableau sont nécessaires ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Pourquoi ne pas initialiser à 0 ?",
+     "kind": "choice",
+     "points": 2,
+     "options": [
+      {
+       "id": "A",
+       "text": "les valeurs peuvent être négatives : 0 serait un faux minimum"
+      },
+      {
+       "id": "B",
+       "text": "0 n'existe pas dans le tableau"
+      },
+      {
+       "id": "C",
+       "text": "pour économiser la mémoire"
+      }
+     ]
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "T[0]",
+      "T[0] pour les deux",
+      "T[0] et T[0]"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "1",
+      "un",
+      "un seul"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "A"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": [
+       "T[0]",
+       "T[0] pour les deux",
+       "T[0] et T[0]"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "1",
+       "un",
+       "un seul"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": "A",
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "max ← T[0] ; min ← T[0] ; pour i de 1 à n-1 : si T[i] > max alors max ← T[i] ; si T[i] < min alors min ← T[i]. Un seul parcours suffit ; le candidat initial est une vraie valeur du tableau.",
+   "common_mistakes": [
+    "Initialiser min à 0.",
+    "Faire deux parcours (correct mais moins efficace)."
+   ]
+  },
+  "tags": [
+   "construction",
+   "maximum",
+   "minimum"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SEA-019",
+  "title": "Compter les occurrences : étapes",
+  "module_id": "searching",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "medium",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "Remettre dans l'ordre les étapes de l'algorithme qui compte le nombre d'occurrences de x dans T (n éléments).",
+  "instructions": [
+   "Remettre les étapes dans l'ordre logique de l'algorithme.",
+   "Aucun intrus : toutes les étapes sont utilisées."
+  ],
+  "content": {
+   "steps": [
+    {
+     "id": "A",
+     "text": "c ← 0"
+    },
+    {
+     "id": "B",
+     "text": "pour i ← 0 à n-1 faire"
+    },
+    {
+     "id": "C",
+     "text": "si T[i] = x alors c ← c + 1 fin si"
+    },
+    {
+     "id": "D",
+     "text": "fin pour"
+    },
+    {
+     "id": "E",
+     "text": "Écrire(c)"
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "order_match",
+   "correct_answer": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "sub_answers": [
+    {
+     "id": "order",
+     "accepted": [
+      "A>B>C>D>E"
+     ],
+     "points": 10
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Ordre correct": "A → B → C → D → E",
+    "Corrigé": null,
+    "Intrus à écarter": null
+   },
+   "code": null,
+   "explanation": "Initialiser le compteur, parcourir toutes les cases, incrémenter sous condition, puis afficher. Contrairement à la recherche simple, on ne sort pas à la première occurrence.",
+   "common_mistakes": [
+    "Incrémenter avant le test.",
+    "Sortir de la boucle après la première occurrence."
+   ]
+  },
+  "tags": [
+   "construction",
+   "occurrences",
+   "pseudo-code"
+  ],
+  "status": "validated"
+ },
+ {
+  "id": "ALG-SEA-020",
+  "title": "Insérer dans un tableau trié (décalage)",
+  "module_id": "searching",
+  "type": "algorithm_construction",
+  "language": "algorithmique",
+  "difficulty": "hard",
+  "points": 10,
+  "estimated_time_minutes": 8,
+  "statement": "T est trié croissant avec n éléments et une case libre. Concevoir l'algorithme qui insère x en gardant le tri (principe du décalage).",
+  "instructions": [
+   "Concevoir la solution étape par étape avant de coder.",
+   "Répondre à chaque question par la valeur ou l'instruction exacte."
+  ],
+  "content": {
+   "questions": [
+    {
+     "id": "q1",
+     "prompt": "Depuis quel bout commence-t-on le décalage ?",
+     "kind": "choice",
+     "points": 3,
+     "options": [
+      {
+       "id": "A",
+       "text": "depuis la fin (i = n-1) vers la droite"
+      },
+      {
+       "id": "B",
+       "text": "depuis le début (i = 0)"
+      },
+      {
+       "id": "C",
+       "text": "depuis le milieu"
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "prompt": "Quelle condition déclenche le décalage d'une case ?",
+     "kind": "exact",
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "prompt": "Où place-t-on x à la fin ?",
+     "kind": "exact",
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "prompt": "Pour T = [1, 3, 5, 6] et x = 4, quel est le tableau final ?",
+     "kind": "exact",
+     "points": 2
+    }
+   ]
+  },
+  "evaluation": {
+   "method": "sub_answers_exact",
+   "sub_answers": [
+    {
+     "id": "q1",
+     "accepted": [
+      "A"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q2",
+     "accepted": [
+      "T[i] > x",
+      "T[i]≥x",
+      "T[i] ≥ x"
+     ],
+     "points": 3
+    },
+    {
+     "id": "q3",
+     "accepted": [
+      "T[i+1]",
+      "T[i + 1]",
+      "a la case suivante"
+     ],
+     "points": 2
+    },
+    {
+     "id": "q4",
+     "accepted": [
+      "1 3 4 5 6",
+      "1,3,4,5,6"
+     ],
+     "points": 2
+    }
+   ]
+  },
+  "solution": {
+   "answer": {
+    "Corrigé question par question": [
+     {
+      "id": "q1",
+      "expected": "A",
+      "explanation": ""
+     },
+     {
+      "id": "q2",
+      "expected": [
+       "T[i] > x",
+       "T[i]≥x",
+       "T[i] ≥ x"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q3",
+      "expected": [
+       "T[i+1]",
+       "T[i + 1]",
+       "a la case suivante"
+      ],
+      "explanation": ""
+     },
+     {
+      "id": "q4",
+      "expected": [
+       "1 3 4 5 6",
+       "1,3,4,5,6"
+      ],
+      "explanation": ""
+     }
+    ]
+   },
+   "code": null,
+   "explanation": "i ← n - 1 ; tant que i ≥ 0 et T[i] > x faire T[i+1] ← T[i] ; i ← i - 1 ; fin tant que ; T[i+1] ← x ; n ← n + 1. Pour [1, 3, 5, 6] et 4 : on décale 6 puis 5, x se place entre 3 et 5 → [1, 3, 4, 5, 6].",
+   "common_mistakes": [
+    "Décaler de gauche à droite (écrasement).",
+    "Oublier n ← n + 1 (l'insertion serait invisible)."
+   ]
+  },
+  "tags": [
+   "construction",
+   "decalage",
+   "insertion"
+  ],
+  "status": "validated"
+ }
+]
